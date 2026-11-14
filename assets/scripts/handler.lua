@@ -2,11 +2,11 @@ local handler = {}
 
 local phase = true
 
-function handler.getThing()
+function handler.getPhase()
     return phase
 end
 
-function handler.setThing(temp)
+function handler.setPhase(temp)
     phase = temp
 end
 

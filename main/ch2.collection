@@ -6,6 +6,22 @@ instances {
     y: 90.0
   }
 }
+instances {
+  id: "teleBox"
+  prototype: "/assets/gameObjects/teleBox.go"
+  position {
+    x: -115.0
+    y: 104.0
+  }
+}
+instances {
+  id: "teleBox1"
+  prototype: "/assets/gameObjects/teleBox.go"
+  position {
+    x: 84.0
+    y: 84.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "player"
@@ -176,9 +192,9 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "ch2Handler"
+  id: "interactables"
   data: "components {\n"
-  "  id: \"ch2\"\n"
+  "  id: \"ch1\"\n"
   "  component: \"/assets/scripts/ch2.script\"\n"
   "}\n"
   ""
@@ -266,4 +282,13 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
+}
+embedded_instances {
+  id: "boxes"
+  children: "teleBox"
+  children: "teleBox1"
+  data: ""
+  position {
+    z: 1.0
+  }
 }
