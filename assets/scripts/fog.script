@@ -14,9 +14,3 @@ function on_message(self, message_id, message, sender)
 		self.init = true
 	end
 end
-
-function on_reload(self)
-	-- Add reload-handling code here
-	-- Learn more: https://defold.com/manuals/hot-reload/
-	-- Remove this function if not needed
-end
