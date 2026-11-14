@@ -165,6 +165,7 @@ function fixed_update(self, dt)
 		move(velocity)
 	elseif text then
 		if npcs.offNpc(false) then
+			pprint("ran")
 			text = false
 		else
 			text = true
@@ -260,6 +261,10 @@ function on_input(self, action_id, action)
 			elseif interact[1] ~= "box" then
 				--Reminder to call msg.post("main:/gui#main", "talk", {interact}) from the script it calls rather than from here because some interactables don't have messages!
 				msg.post(interact[2], "interact", {phase, interact})
+				pprint(interact[1])
+				if interact[1] == "npc" then
+					text = true
+				end
 			end
 		elseif pickup then
 			dropBox()
