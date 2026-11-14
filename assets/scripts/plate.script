@@ -11,7 +11,11 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
+	
 	if message_id == hash("contact_point_response") then
-		self.held = true
+		local url = msg.url(nil, message.other_id, "box")
+		if not go.get(url, "pickup") then
+			self.held = true
+		end
 	end
 end
