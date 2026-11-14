@@ -3,6 +3,9 @@ emitters {
   mode: PLAY_MODE_LOOP
   duration: 1.0
   space: EMISSION_SPACE_WORLD
+  position {
+    z: -0.5
+  }
   tile_source: "/assets/imgbin/main.atlas"
   animation: "astral2"
   material: "/builtins/materials/particlefx.material"
@@ -12,7 +15,7 @@ emitters {
   properties {
     key: EMITTER_KEY_SPAWN_RATE
     points {
-      y: 5.0
+      y: 10.0
     }
   }
   properties {
@@ -42,7 +45,7 @@ emitters {
   properties {
     key: EMITTER_KEY_PARTICLE_SIZE
     points {
-      y: 5.0
+      y: 8.0
     }
   }
   properties {
@@ -66,7 +69,7 @@ emitters {
   properties {
     key: EMITTER_KEY_PARTICLE_ALPHA
     points {
-      y: 1.0
+      y: 0.4
     }
   }
   particle_properties {
