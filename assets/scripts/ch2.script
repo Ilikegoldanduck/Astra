@@ -36,10 +36,10 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
+	local temp = msg.url(sender).path
 	if message_id == hash("tele") then
 		self.frameCheckTele = false
 		if self.offTele then
-			local temp = msg.url(sender).path
 			self.offTele = false
 			if temp == hash("/teleBox") then
 				go.set_position(go.get_position("/teleBox1"), "/player")
@@ -47,10 +47,17 @@ function on_message(self, message_id, message, sender)
 				go.set_position(go.get_position("/teleBox"), "/player")
 			end
 		end
+	elseif message_id == hash("plates") then
+		if temp == hash("/playerPlate") then
+			if message[1] then
+				msg.post("/boxPortal", "enableCol")
+			else
+				msg.post("/boxPortal", "disableCol")
+			end
+		end
 	elseif message_id == hash("portal") then
 		self.frameCheckTele = false
 		if self.offTele then
-			local temp = msg.url(sender).path
 			self.offTele = false
 			if temp == hash("/portal1") then
 				go.set_position(go.get_position("/portal2"), "/player")

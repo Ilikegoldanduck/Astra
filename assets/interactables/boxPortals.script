@@ -1,5 +1,9 @@
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") then
+	if message_id == hash("enableCol") then
+		msg.post("#portalcol", "enable")
+	elseif message_id == hash("disableCol") then
+		msg.post("#portalcol", "disable")
+	elseif message_id == hash("contact_point_response") then
 		msg.post("/interactables#ch1", "portal", {message.other_id})
 	end
 end

@@ -37,7 +37,7 @@ instances {
   }
 }
 instances {
-  id: "playerPlates"
+  id: "playerPlate"
   prototype: "/assets/gameObjects/playerPlates.go"
   position {
     x: 110.0
@@ -45,7 +45,7 @@ instances {
   }
 }
 instances {
-  id: "boxPortals"
+  id: "boxPortal"
   prototype: "/assets/gameObjects/boxPortals.go"
   position {
     x: 185.0
