@@ -165,11 +165,9 @@ function fixed_update(self, dt)
 		move(velocity)
 	elseif text then
 		if npcs.offNpc(false) then
-			pprint("ran")
 			text = false
 		else
 			text = true
-			pprint("ran")
 		end
 	elseif roll then
 		move(velocity * 3 * moveMulti)

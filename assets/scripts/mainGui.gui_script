@@ -52,7 +52,6 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("menu") then
-		pprint(sender)
 		if message[1] then
 			mode = 1
 			openMenu()
@@ -60,7 +59,6 @@ function on_message(self, message_id, message, sender)
 			closeMenu()
 		end
 	elseif message_id == hash("talk") then
-		pprint(message)
 		mode = 2
 		index = 1
 		npc = npcs.getNpcs(message[1][2])
