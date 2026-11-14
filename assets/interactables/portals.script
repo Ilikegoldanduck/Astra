@@ -1,15 +1,8 @@
-go.property("p1", vmath.vector3())
-go.property("p2", vmath.vector3())
+go.property("p1", vmath.vector3(144, 0, 0))
+go.property("p2", vmath.vector3(320, 0, 0))
+go.property("cd", false)
 
 function init(self)
-	local temp = go.get("#portal1", "position")
-	self.p1.x = temp.x
-	self.p1.y = temp.y
-	self.p1.z = temp.z
-	temp = go.get("#portal2", "position")
-	self.p2.x = temp.x
-	self.p2.y = temp.y
-	self.p2.z = temp.z
 end
 
 function update(self, dt)
@@ -34,16 +27,16 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") then
-		pprint(message.position)
-		pprint(go.get("#portal1", "position"))
+	if message_id == hash("contact_point_response") and not self.cd then
+		self.cd = true
 		if vmath.length(message.position - self.p1) <= vmath.length(message.position - self.p2) then
-			pprint("p1")
-			msg.post(sender, "tp", {self.p2})
+			go.set_position(self.p2, "/player")
 		else
-			pprint("p2")
-			msg.post(sender, "tp", {self.p1})
+			go.set_position(self.p1, "/player")
 		end
+		timer.delay(1, false, function()
+			self.cd = false
+		end)
 	end
 end
 
