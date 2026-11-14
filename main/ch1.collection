@@ -119,6 +119,36 @@ instances {
     y: 546.0
   }
 }
+instances {
+  id: "sign3"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: 360.0
+    y: 472.0
+  }
+}
+instances {
+  id: "sign1"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: 561.0
+  }
+}
+instances {
+  id: "sign2"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: 1024.0
+    y: 119.0
+  }
+}
+instances {
+  id: "sign"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: 100.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "player"
@@ -352,6 +382,51 @@ embedded_instances {
   "  scale {\n"
   "    x: 1000.0\n"
   "    y: 600.0\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"tutorial1\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"arrow keys to move\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\\\\\'z\\\\\\\' to interact\\\"\\n"
+  "font: \\\"/assets/fonts/pixelify.font\\\"\\n"
+  "material: \\\"/builtins/fonts/debug/always_on_top_font.material\\\"\\n"
+  "font_size: 1.0\\n"
+  "\"\n"
+  "  position {\n"
+  "    y: 45.5\n"
+  "    z: 0.1\n"
+  "  }\n"
+  "  scale {\n"
+  "    x: 0.5\n"
+  "    y: 0.5\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"tutorial3\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"come here and press space again!\\\"\\n"
+  "font: \\\"/assets/fonts/pixelify.font\\\"\\n"
+  "material: \\\"/builtins/fonts/debug/always_on_top_font.material\\\"\\n"
+  "font_size: 1.0\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: -30.5\n"
+  "    y: 239.0\n"
+  "    z: -1.0\n"
+  "  }\n"
+  "  scale {\n"
+  "    x: 0.5\n"
+  "    y: 0.5\n"
   "  }\n"
   "}\n"
   ""
@@ -667,6 +742,10 @@ embedded_instances {
   children: "plate"
   children: "plate1"
   children: "plate2"
+  children: "sign"
+  children: "sign1"
+  children: "sign2"
+  children: "sign3"
   data: "components {\n"
   "  id: \"ch1\"\n"
   "  component: \"/assets/scripts/ch1.script\"\n"
