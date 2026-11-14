@@ -69,6 +69,9 @@ function on_message(self, message_id, message, sender)
 		gui.animate(gui.get_node("unable"), "color.w", 1, gui.EASING_LINEAR, .5, 0, function()
 			unabled = false
 		end, gui.PLAYBACK_ONCE_PINGPONG)
+	elseif message_id == hash("transition") then
+		gui.set(gui.get_node("trans"), "position.y", 960)
+		gui.animate(gui.get_node("trans"), "position.y", -320, gui.EASING_LINEAR, 1, 0)
 	end
 end
 
