@@ -1,0 +1,5 @@
+function on_message(self, message_id, message, sender)
+	if message_id == hash("interact") and message[1] then
+		msg.post("main:/gui#main", "talk", {message[2]})
+	end
+end

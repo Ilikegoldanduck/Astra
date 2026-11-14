@@ -341,7 +341,11 @@ embedded_instances {
 }
 embedded_instances {
   id: "baller"
-  data: "embedded_components {\n"
+  data: "components {\n"
+  "  id: \"npc\"\n"
+  "  component: \"/assets/scripts/npc.script\"\n"
+  "}\n"
+  "embedded_components {\n"
   "  id: \"collisionobject\"\n"
   "  type: \"collisionobject\"\n"
   "  data: \"type: COLLISION_OBJECT_TYPE_KINEMATIC\\n"
