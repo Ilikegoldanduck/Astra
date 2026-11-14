@@ -11,16 +11,6 @@ local interactables = {
 	hash("/plate1"),
 	hash("/plate2")
 }
-local boxes = {
-	hash("box"),
-	hash("box1"),
-	hash("box2"),
-	hash("box3"),
-	hash("box4"),
-	hash("box5"),
-	hash("box6"),
-	hash("box7"),
-}
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("interact") then
@@ -56,9 +46,6 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("unload") then
 		for i, v in ipairs(interactables) do
-			msg.post(v, "unload")
-		end
-		for i, v in ipairs(boxes) do
 			msg.post(v, "unload")
 		end
 	elseif message_id == hash("touched") then
