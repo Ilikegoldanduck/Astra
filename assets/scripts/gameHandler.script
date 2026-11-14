@@ -10,6 +10,9 @@ function on_message(self, message_id, message, sender)
 		msg.post(sender, "enable")
 		prevProxy = sender
 	elseif message_id == hash("load") then
+		if message[1] == "title" then
+			msg.post(msg.url(prevProxy.fragment, "/interactables", "ch1"), "unload")
+		end
 		msg.post(prevProxy, "unload")
 		msg.post("#" .. message[1], "load")
 	end

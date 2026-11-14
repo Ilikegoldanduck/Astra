@@ -3,6 +3,12 @@ go.property("set", true)
 go.property("checkers", 0)
 go.property("attempts", 0)
 
+go.property("origin", vmath.vector3())
+
+function init(self)
+	self.origin = go.get_position()
+end
+
 function on_message(self, message_id, message, sender)
 	if message_id == hash("pickup") then
 		self.attempts = 0
@@ -42,5 +48,7 @@ function on_message(self, message_id, message, sender)
 				self.checkers = self.checkers - 1
 			end)
 		end
+	elseif message_id == hash("unload") then
+		go.set_position(self.origin)
 	end 
 end

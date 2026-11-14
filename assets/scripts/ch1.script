@@ -2,6 +2,26 @@ local wall1 = {false, false, false}
 local wall2 = {false, false}
 local wall3 = {false, false}
 
+local interactables = {
+	hash("/lever1"),
+	hash("/lever"),
+	hash("/lever2"),
+	hash("/lever3"),
+	hash("/plate"),
+	hash("/plate1"),
+	hash("/plate2")
+}
+local boxes = {
+	hash("box"),
+	hash("box1"),
+	hash("box2"),
+	hash("box3"),
+	hash("box4"),
+	hash("box5"),
+	hash("box6"),
+	hash("box7"),
+}
+
 function init(self)
 	
 end
@@ -35,19 +55,19 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("interact") then
-		if sender.path == hash("/lever1") then
+		if sender.path == interactables[1] then
 			wall1[1] = message[1]
-		elseif sender.path == hash("/lever") then
+		elseif sender.path == interactables[2] then
 			wall1[2] = message[1]
-		elseif sender.path == hash("/lever2") then
+		elseif sender.path == interactables[3] then
 			wall1[3] = message[1]
-		elseif sender.path == hash("/lever3") then
+		elseif sender.path == interactables[4] then
 			wall3[1] = message[1]
-		elseif sender.path == hash("/plate") then
+		elseif sender.path == interactables[5] then
 			wall2[1] = message[1]
-		elseif sender.path == hash("/plate1") then
+		elseif sender.path == interactables[6] then
 			wall2[2] = message[1]
-		elseif sender.path == hash("/plate2") then
+		elseif sender.path == interactables[7] then
 			wall3[2] = message[1]
 		end
 		if wall1[1] and wall1[2] and wall1[3] then
@@ -64,6 +84,13 @@ function on_message(self, message_id, message, sender)
 			msg.post("/togWal3", "disable")
 		else
 			msg.post("/togWal3", "enable")
+		end
+	elseif message_id == hash("unload") then
+		for i, v in ipairs(interactables) do
+			msg.post(v, "unload")
+		end
+		for i, v in ipairs(boxes) do
+			msg.post(v, "unload")
 		end
 	end
 end

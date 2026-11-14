@@ -11,5 +11,9 @@ function on_message(self, message_id, message, sender)
 		else
 			sprite.play_flipbook(".", "leverDown")
 		end
+	elseif message_id == hash("unload") then
+		self.flipped = false
+		msg.post("/interactables#ch1", "interact", {self.flipped})
+		sprite.play_flipbook(".", "leverDown")
 	end
 end
