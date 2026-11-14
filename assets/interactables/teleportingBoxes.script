@@ -14,13 +14,17 @@ end
 
 function fixed_update(self, dt)
 	if handler.getPhase() then
-		msg.post("#collisionobject", "enable")
-		msg.post("#collisionobject1", "enable")
-		msg.post("#collisionobject2", "disable")
+		timer.delay(.2, false, function()
+			msg.post("#collisionobject", "enable")
+			msg.post("#collisionobject1", "enable")
+			msg.post("#collisionobject2", "disable")
+		end)
 	else
-		msg.post("#collisionobject", "disable")
-		msg.post("#collisionobject1", "disable")
-		msg.post("#collisionobject2", "enable")
+		timer.delay(.2, false, function()
+			msg.post("#collisionobject", "disable")
+			msg.post("#collisionobject1", "disable")
+			msg.post("#collisionobject2", "enable")
+		end)
 	end
 end
 
