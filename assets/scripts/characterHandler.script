@@ -139,6 +139,17 @@ function init(self)
 	msg.post(".", "acquire_input_focus")
 	velocity = vmath.vector3()
 	playerPos = vmath.vector3()
+	local index = 1
+	timer.delay(.5, false, function()
+		index = index + 1
+		if index > 3 then
+			index = 2
+			sprite.play_flipbook("#sprite1", "astral" .. tostring(index))
+			index = 0
+		else
+			sprite.play_flipbook("#sprite1", "astral" .. tostring(index))
+		end
+	end)
 end
 
 local inWall = false
