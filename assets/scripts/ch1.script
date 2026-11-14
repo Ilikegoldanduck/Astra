@@ -41,10 +41,14 @@ function on_message(self, message_id, message, sender)
 			wall1[2] = message[1]
 		elseif sender.path == hash("/lever2") then
 			wall1[3] = message[1]
+		elseif sender.path == hash("/lever3") then
+			wall3[3] = message[1]
 		elseif sender.path == hash("/plate") then
 			wall2[1] = message[1]
 		elseif sender.path == hash("/plate1") then
 			wall2[2] = message[1]
+		elseif sender.path == hash("/plate2") then
+			wall3[2] = message[1]
 		end
 		if wall1[1] and wall1[2] and wall1[3] then
 			msg.post("/togWal1", "disable")
@@ -55,6 +59,11 @@ function on_message(self, message_id, message, sender)
 			msg.post("/togWal2", "disable")
 		else
 			msg.post("/togWal2", "enable")
+		end
+		if wall3[1] and wall3[2] then
+			msg.post("/togWal3", "disable")
+		else
+			msg.post("/togWal3", "enable")
 		end
 	end
 end

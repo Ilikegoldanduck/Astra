@@ -111,6 +111,14 @@ instances {
     y: 112.0
   }
 }
+instances {
+  id: "lever3"
+  prototype: "/assets/gameObjects/lever.go"
+  position {
+    x: 98.0
+    y: 546.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "player"
@@ -627,6 +635,7 @@ embedded_instances {
   children: "lever"
   children: "lever1"
   children: "lever2"
+  children: "lever3"
   children: "plate"
   children: "plate1"
   children: "plate2"
