@@ -384,51 +384,6 @@ embedded_instances {
   "    y: 600.0\n"
   "  }\n"
   "}\n"
-  "embedded_components {\n"
-  "  id: \"tutorial1\"\n"
-  "  type: \"label\"\n"
-  "  data: \"size {\\n"
-  "  x: 128.0\\n"
-  "  y: 32.0\\n"
-  "}\\n"
-  "text: \\\"arrow keys to move\\\\n"
-  "\\\"\\n"
-  "  \\\"\\\\\\\'z\\\\\\\' to interact\\\"\\n"
-  "font: \\\"/assets/fonts/pixelify.font\\\"\\n"
-  "material: \\\"/builtins/fonts/debug/always_on_top_font.material\\\"\\n"
-  "font_size: 1.0\\n"
-  "\"\n"
-  "  position {\n"
-  "    y: 45.5\n"
-  "    z: 0.1\n"
-  "  }\n"
-  "  scale {\n"
-  "    x: 0.5\n"
-  "    y: 0.5\n"
-  "  }\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"tutorial3\"\n"
-  "  type: \"label\"\n"
-  "  data: \"size {\\n"
-  "  x: 128.0\\n"
-  "  y: 32.0\\n"
-  "}\\n"
-  "text: \\\"come here and press space again!\\\"\\n"
-  "font: \\\"/assets/fonts/pixelify.font\\\"\\n"
-  "material: \\\"/builtins/fonts/debug/always_on_top_font.material\\\"\\n"
-  "font_size: 1.0\\n"
-  "\"\n"
-  "  position {\n"
-  "    x: -30.5\n"
-  "    y: 239.0\n"
-  "    z: -1.0\n"
-  "  }\n"
-  "  scale {\n"
-  "    x: 0.5\n"
-  "    y: 0.5\n"
-  "  }\n"
-  "}\n"
   ""
   position {
     z: 0.1
@@ -480,8 +435,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: -87.0
-    y: 6.0
+    x: -1199.0
+    y: 869.0
     z: 1.0
   }
 }
