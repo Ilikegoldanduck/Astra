@@ -156,6 +156,12 @@ embedded_instances {
   "}\\n"
   "\"\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"boxfact\"\n"
+  "  type: \"factory\"\n"
+  "  data: \"prototype: \\\"/assets/gameObjects/box.go\\\"\\n"
+  "\"\n"
+  "}\n"
   ""
   position {
     x: -171.0
