@@ -56,6 +56,8 @@ function on_message(self, message_id, message, sender)
 				go.set_position(go.get_position("/portal2"), "/player")
 			elseif temp == hash("/portal2") then
 				go.set_position(go.get_position("/portal1"), "/player")
+			elseif temp == hash("/boxPortal") then
+				go.set_position(vmath.vector3(100, 50, 1), message[1])
 			end
 		end
 	end

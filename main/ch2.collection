@@ -18,8 +18,38 @@ instances {
   id: "teleBox1"
   prototype: "/assets/gameObjects/teleBox.go"
   position {
-    x: 84.0
-    y: 84.0
+    x: -173.0
+    y: 105.0
+  }
+}
+instances {
+  id: "portal1"
+  prototype: "/assets/gameObjects/portals.go"
+  position {
+    x: 144.0
+  }
+}
+instances {
+  id: "portal2"
+  prototype: "/assets/gameObjects/portals.go"
+  position {
+    x: 320.0
+  }
+}
+instances {
+  id: "playerPlates"
+  prototype: "/assets/gameObjects/playerPlates.go"
+  position {
+    x: 110.0
+    y: 113.0
+  }
+}
+instances {
+  id: "boxPortals"
+  prototype: "/assets/gameObjects/boxPortals.go"
+  position {
+    x: 185.0
+    y: 113.0
   }
 }
 scale_along_z: 0
@@ -200,51 +230,6 @@ embedded_instances {
   ""
 }
 embedded_instances {
-  id: "portal1"
-  data: "components {\n"
-  "  id: \"portals\"\n"
-  "  component: \"/assets/interactables/portals.script\"\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"portal1\"\n"
-  "  type: \"sprite\"\n"
-  "  data: \"default_animation: \\\"anim\\\"\\n"
-  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
-  "textures {\\n"
-  "  sampler: \\\"texture_sampler\\\"\\n"
-  "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
-  "}\\n"
-  "\"\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"portal1col\"\n"
-  "  type: \"collisionobject\"\n"
-  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
-  "mass: 0.0\\n"
-  "friction: 0.1\\n"
-  "restitution: 0.5\\n"
-  "group: \\\"interact\\\"\\n"
-  "mask: \\\"player\\\"\\n"
-  "embedded_collision_shape {\\n"
-  "  shapes {\\n"
-  "    shape_type: TYPE_SPHERE\\n"
-  "    position {\\n"
-  "    }\\n"
-  "    rotation {\\n"
-  "    }\\n"
-  "    index: 0\\n"
-  "    count: 1\\n"
-  "  }\\n"
-  "  data: 10.0\\n"
-  "}\\n"
-  "\"\n"
-  "}\n"
-  ""
-  position {
-    x: 144.0
-  }
-}
-embedded_instances {
   id: "boxes"
   children: "teleBox"
   children: "teleBox1"
@@ -254,51 +239,60 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "portal2"
-  data: "components {\n"
-  "  id: \"portals\"\n"
-  "  component: \"/assets/interactables/portals.script\"\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"portal2\"\n"
-  "  type: \"sprite\"\n"
-  "  data: \"default_animation: \\\"anim\\\"\\n"
-  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
-  "size {\\n"
-  "  x: 32.0\\n"
+  id: "textstuff"
+  data: "embedded_components {\n"
+  "  id: \"label\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
   "  y: 32.0\\n"
   "}\\n"
-  "textures {\\n"
-  "  sampler: \\\"texture_sampler\\\"\\n"
-  "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
-  "}\\n"
+  "text: \\\"portals\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
   "\"\n"
+  "  position {\n"
+  "    x: 234.0\n"
+  "    y: 42.0\n"
+  "  }\n"
   "}\n"
   "embedded_components {\n"
-  "  id: \"portal2col\"\n"
-  "  type: \"collisionobject\"\n"
-  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
-  "mass: 0.0\\n"
-  "friction: 0.1\\n"
-  "restitution: 0.5\\n"
-  "group: \\\"interact\\\"\\n"
-  "mask: \\\"player\\\"\\n"
-  "embedded_collision_shape {\\n"
-  "  shapes {\\n"
-  "    shape_type: TYPE_SPHERE\\n"
-  "    position {\\n"
-  "    }\\n"
-  "    rotation {\\n"
-  "    }\\n"
-  "    index: 0\\n"
-  "    count: 1\\n"
-  "  }\\n"
-  "  data: 10.0\\n"
+  "  id: \"label1\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
   "}\\n"
+  "text: \\\"teleboxes\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
   "\"\n"
+  "  position {\n"
+  "    x: -146.0\n"
+  "    y: 143.0\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"label2\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"playerplate & boxportal\\\\n"
+  "\\\"\\n"
+  "  \\\"put a box on the portal and step on the plate\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 151.0\n"
+  "    y: 147.0\n"
+  "  }\n"
   "}\n"
   ""
-  position {
-    x: 320.0
-  }
 }
