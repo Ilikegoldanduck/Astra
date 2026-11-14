@@ -1,6 +1,6 @@
 components {
   id: "plate"
-  component: "/assets/scripts/plate.script"
+  component: "/assets/interactables/plate.script"
 }
 embedded_components {
   id: "sprite"

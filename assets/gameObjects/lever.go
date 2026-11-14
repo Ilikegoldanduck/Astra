@@ -1,6 +1,6 @@
 components {
   id: "lever"
-  component: "/assets/scripts/lever.script"
+  component: "/assets/interactables/lever.script"
 }
 embedded_components {
   id: "collisionobject"
