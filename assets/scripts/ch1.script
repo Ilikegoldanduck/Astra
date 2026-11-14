@@ -12,6 +12,13 @@ local interactables = {
 	hash("/plate2")
 }
 
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+
 function on_message(self, message_id, message, sender)
 	if message_id == hash("interact") then
 		if sender.path == interactables[1] then
@@ -49,7 +56,8 @@ function on_message(self, message_id, message, sender)
 			msg.post(v, "unload")
 		end
 	elseif message_id == hash("touched") then
-		if sender.path == hash("/thing") then
+		if sender.path == hash("/thing") and not sceneChange then
+			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"ch2"})
 		end
 	end
