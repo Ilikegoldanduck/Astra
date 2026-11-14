@@ -1,10 +1,4 @@
 go.property("init", false)
-go.property("data", {type = physics.SHAPE_TYPE_BOX})
-
-function init(self)
-	self.data.dimensions = go.get_scale()
-	physics.set_shape("#collisionobject", "box", data)
-end
 
 function fixed_update(self, dt)
 	if self.init then
