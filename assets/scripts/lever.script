@@ -1,7 +1,9 @@
 go.property("flipped", false)
 
+local interactHash = hash("interact")
+
 function on_message(self, message_id, message, sender)
-	if message[1] and message_id == hash("interact") then
+	if message[1] and message_id == interactHash then
 		self.flipped = not self.flipped
 		msg.post("/interactables#ch1", "interact", {self.flipped})
 		if self.flipped then

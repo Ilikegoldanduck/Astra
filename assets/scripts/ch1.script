@@ -42,7 +42,7 @@ function on_message(self, message_id, message, sender)
 		elseif sender.path == hash("/lever2") then
 			wall1[3] = message[1]
 		elseif sender.path == hash("/lever3") then
-			wall3[3] = message[1]
+			wall3[1] = message[1]
 		elseif sender.path == hash("/plate") then
 			wall2[1] = message[1]
 		elseif sender.path == hash("/plate1") then

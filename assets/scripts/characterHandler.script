@@ -16,7 +16,7 @@ local npcs = require("assets.scripts.npcs")
 -- true = normal false = astral
 local phase = true
 
-local wallHashes = {hash("/normalWall"), hash("/astralWall"), hash("/wall")}
+local wallHashes = {hash("/normalWall"), hash("/astralWall")}
 
 local inputTable = {
 	false,
@@ -24,6 +24,7 @@ local inputTable = {
 	false,
 	false
 }
+
 local lastInput = "down"
 local currAnim = ""
 
@@ -300,10 +301,4 @@ function on_input(self, action_id, action)
 		end
 		--phase switch
 	end	
-end
-
-function on_reload(self)
-	-- Add reload-handling code here
-	-- Learn more: https://defold.com/manuals/hot-reload/
-	-- Remove this function if not needed
 end
