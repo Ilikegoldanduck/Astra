@@ -1,17 +1,5 @@
-go.property("p1", vmath.vector3(144, 0, 0))
-go.property("p2", vmath.vector3(320, 0, 0))
-go.property("cd", false)
-
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") and not self.cd then
-		self.cd = true
-		if vmath.length(message.position - self.p1) <= vmath.length(message.position - self.p2) then
-			go.set_position(self.p2, "/player")
-		else
-			go.set_position(self.p1, "/player")
-		end
-		timer.delay(1, false, function()
-			self.cd = false
-		end)
+	if message_id == hash("contact_point_response") then
+		msg.post("/interactables#ch1")
 	end
 end

@@ -200,7 +200,7 @@ embedded_instances {
   ""
 }
 embedded_instances {
-  id: "portal"
+  id: "portal1"
   data: "components {\n"
   "  id: \"portals\"\n"
   "  component: \"/assets/interactables/portals.script\"\n"
@@ -215,23 +215,6 @@ embedded_instances {
   "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
   "}\\n"
   "\"\n"
-  "  position {\n"
-  "    x: 144.0\n"
-  "  }\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"portal2\"\n"
-  "  type: \"sprite\"\n"
-  "  data: \"default_animation: \\\"anim\\\"\\n"
-  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
-  "textures {\\n"
-  "  sampler: \\\"texture_sampler\\\"\\n"
-  "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
-  "}\\n"
-  "\"\n"
-  "  position {\n"
-  "    x: 320.0\n"
-  "  }\n"
   "}\n"
   "embedded_components {\n"
   "  id: \"portal1col\"\n"
@@ -246,7 +229,6 @@ embedded_instances {
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"
   "    position {\\n"
-  "      x: 144.0\\n"
   "    }\\n"
   "    rotation {\\n"
   "    }\\n"
@@ -254,6 +236,41 @@ embedded_instances {
   "    count: 1\\n"
   "  }\\n"
   "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 144.0
+  }
+}
+embedded_instances {
+  id: "boxes"
+  children: "teleBox"
+  children: "teleBox1"
+  data: ""
+  position {
+    z: 1.0
+  }
+}
+embedded_instances {
+  id: "portal2"
+  data: "components {\n"
+  "  id: \"portals\"\n"
+  "  component: \"/assets/interactables/portals.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"portal2\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"anim\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 32.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
   "}\\n"
   "\"\n"
   "}\n"
@@ -270,7 +287,6 @@ embedded_instances {
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"
   "    position {\\n"
-  "      x: 320.0\\n"
   "    }\\n"
   "    rotation {\\n"
   "    }\\n"
@@ -282,13 +298,7 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
-}
-embedded_instances {
-  id: "boxes"
-  children: "teleBox"
-  children: "teleBox1"
-  data: ""
   position {
-    z: 1.0
+    x: 320.0
   }
 }
