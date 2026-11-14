@@ -1,4 +1,8 @@
 script: "/titleScreen/title.gui_script"
+fonts {
+  name: "pixelify"
+  font: "/assets/fonts/pixelify.font"
+}
 nodes {
   position {
     x: 470.0
@@ -12,6 +16,24 @@ nodes {
   id: "play"
   inherit_alpha: true
   size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "click or space to play\n"
+  ""
+  font: "pixelify"
+  id: "text"
+  parent: "play"
+  inherit_alpha: true
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
