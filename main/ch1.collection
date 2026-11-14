@@ -111,6 +111,18 @@ instances {
     y: 112.0
   }
 }
+instances {
+  id: "fog1"
+  prototype: "/assets/gameObjects/fog.go"
+  position {
+    x: -58.0
+    y: 519.0
+  }
+  scale3 {
+    x: 500.0
+    y: 300.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "player"
@@ -150,6 +162,7 @@ embedded_instances {
   "mask: \\\"npc\\\"\\n"
   "mask: \\\"box\\\"\\n"
   "mask: \\\"interact\\\"\\n"
+  "mask: \\\"fog\\\"\\n"
   "embedded_collision_shape {\\n"
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"
@@ -357,7 +370,6 @@ embedded_instances {
   "near_z: -1.0\\n"
   "far_z: 1.0\\n"
   "orthographic_projection: 1\\n"
-  "orthographic_zoom: 1.5\\n"
   "orthographic_mode: ORTHO_MODE_AUTO_COVER\\n"
   "\"\n"
   "}\n"
@@ -775,4 +787,9 @@ embedded_instances {
     x: 448.0
     y: 640.0
   }
+}
+embedded_instances {
+  id: "fog"
+  children: "fog1"
+  data: ""
 }

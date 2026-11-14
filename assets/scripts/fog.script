@@ -1,0 +1,28 @@
+go.property("init", false)
+go.property("data", {type = physics.SHAPE_TYPE_BOX})
+
+function init(self)
+	self.data.dimensions = go.get_scale()
+	physics.set_shape("#collisionobject", "box", data)
+end
+
+function fixed_update(self, dt)
+	if self.init then
+		self.init = false
+		msg.post("#sprite", "disable")
+	else
+		msg.post("#sprite", "enable")
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("contact_point_response") then
+		self.init = true
+	end
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end
