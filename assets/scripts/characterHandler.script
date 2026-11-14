@@ -269,7 +269,7 @@ function on_input(self, action_id, action)
 			dropBox()
 		end
 		--talking/interact
-	elseif action_id == actions[6] and action.pressed and not rollCd and not menu and not text then
+	elseif action_id == actions[6] and action.pressed and phase and not rollCd and not menu and not text then
 		roll = true
 		rollCd = true
 		msg.post("#sprite", "disable")
