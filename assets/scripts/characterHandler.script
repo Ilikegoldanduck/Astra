@@ -164,6 +164,7 @@ function fixed_update(self, dt)
 			text = false
 		else
 			text = true
+			pprint("ran")
 		end
 	elseif roll then
 		move(velocity * 3 * moveMulti)
@@ -235,8 +236,7 @@ function on_input(self, action_id, action)
 		elseif action.released then
 			inputTable[2] = false
 		end
-	end
-	if action_id == actions[3] then
+	elseif action_id == actions[3] then
 		if action.pressed then
 			inputTable[3] = true
 		elseif action.released then
@@ -275,7 +275,7 @@ function on_input(self, action_id, action)
 			rollCd = false
 		end)
 		--dash
-	elseif action_id == actions[7] and menuCd and not text then
+	elseif action_id == actions[7] and action.pressed and menuCd and not text then
 		menu = not menu
 		msg.post("main:/gui#main", "menu", {menu})
 		menuCd = false

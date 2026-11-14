@@ -10,6 +10,7 @@ local npcTable = {
 function npcs.offNpc(toggle)
     local temp = offNpc
     offNpc = toggle
+    pprint(temp)
     return temp
 end
 

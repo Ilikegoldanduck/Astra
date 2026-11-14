@@ -52,6 +52,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("menu") then
+		pprint(sender)
 		if message[1] then
 			mode = 1
 			openMenu()
