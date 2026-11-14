@@ -1,4 +1,13 @@
 images {
   image: "/assets/imgbin/box.png"
 }
+images {
+  image: "/assets/imgbin/astral1.png"
+}
+images {
+  image: "/assets/imgbin/astral2.png"
+}
+images {
+  image: "/assets/imgbin/astral3.png"
+}
 extrude_borders: 2
