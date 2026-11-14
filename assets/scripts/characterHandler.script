@@ -139,7 +139,6 @@ function init(self)
 	msg.post(".", "acquire_input_focus")
 	velocity = vmath.vector3()
 	playerPos = vmath.vector3()
-
 end
 
 local inWall = false
@@ -189,8 +188,6 @@ function on_message(self, message_id, message, sender)
 			if (message.other_id ~= hash("/normalWall") and message.other_id ~= hash("/astralWall")) or (phase and message.other_id == hash("/normalWall")) or (not phase and message.other_id == hash("/astralWall")) then
 				go.set_position(go.get_position() + (message.normal * message.distance))
 			end
-		else
-			inWall = false
 		end
 		if phase and message.group == hash("npc") then
 			interact[1] = "npc"
