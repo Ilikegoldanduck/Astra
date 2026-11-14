@@ -12,5 +12,6 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("contact_point_response") then
 		self.init = true
+		msg.post("/interactables#ch1", "touched", {message})
 	end
 end

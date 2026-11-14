@@ -22,37 +22,6 @@ local boxes = {
 	hash("box7"),
 }
 
-function init(self)
-	
-end
-
-function final(self)
-	-- Add finalization code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function update(self, dt)
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function late_update(self, dt)
-	-- This function is called at the end of update cycle but before render
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
-function fixed_update(self, dt)
-	-- This function is called if 'Fixed Update Frequency' is enabled in the Engine section of game.project
-	-- Can be coupled with fixed updates of the physics simulation if 'Use Fixed Timestep' is enabled in
-	-- Physics section of game.project
-	-- Add update code here
-	-- Learn more: https://defold.com/manuals/script/
-	-- Remove this function if not needed
-end
-
 function on_message(self, message_id, message, sender)
 	if message_id == hash("interact") then
 		if sender.path == interactables[1] then
@@ -91,6 +60,10 @@ function on_message(self, message_id, message, sender)
 		end
 		for i, v in ipairs(boxes) do
 			msg.post(v, "unload")
+		end
+	elseif message_id == hash("touched") then
+		if sender.path == hash("/thing") then
+			msg.post("main:/gameHandler#gameHandler", "load", {"ch2"})
 		end
 	end
 end
