@@ -10,18 +10,21 @@ go.property("origin", vmath.vector3())
 
 go.property("prevState", false)
 
+go.property("isTele", true)
+
 function init(self)
 	self.origin = go.get_position()
 end
 
 function fixed_update(self, dt)
-	pprint(handler.getPhase())
 	if handler.getPhase() == self.prevState then
 	else
 		if handler.getPhase() then
+			physics.set_maskbit("#collisionobject", "player", true)
 			physics.set_maskbit("#collisionobject1", "player", true)
 			msg.post("#collisionobject2", "disable")
 		else
+			physics.set_maskbit("#collisionobject", "player", false)
 			physics.set_maskbit("#collisionobject1", "player", false)
 			msg.post("#collisionobject2", "enable")
 		end

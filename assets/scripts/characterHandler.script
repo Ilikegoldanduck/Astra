@@ -115,16 +115,26 @@ local function dropBox(override)
 end
 
 local function move(vel)
+	local ok, isTele = nil
 	if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 then
 		if vel.x ~= 0 then
 			local xHit = physics.raycast(go.get_position(), go.get_position() + vmath.vector3(vel.x + (sign(vel.x) * 17), 0, 0), {hash("wall")})
-			if xHit and ((xHit.id ~= wallHashes[1] and xHit.id ~= wallHashes[2]) or (phase and xHit.id == wallHashes[1]) or (not phase and xHit.id == wallHashes[2])) then
+			if xHit then
+				url = msg.url(nil, xHit.id, "teleportingBoxes")
+				ok, isTele = pcall(go.get, url, "isTele")
+			end
+			pprint(isTele)
+			if xHit and not isTele and ((xHit.id ~= wallHashes[1] and xHit.id ~= wallHashes[2]) or (phase and xHit.id == wallHashes[1]) or (not phase and xHit.id == wallHashes[2])) then
 				vel.x = sign(vel.x) * ((math.abs(vel.x) + 10) * xHit.fraction - 10)
 			end
 		end
 		if vel.y ~= 0 then
 			local yHit = physics.raycast(go.get_position(), go.get_position() + vmath.vector3(0, vel.y + (sign(vel.y) * 17), 0), {hash("wall")})
-			if yHit and ((yHit.id ~= wallHashes[1] and yHit.id ~= wallHashes[2]) or (phase and yHit.id == wallHashes[1]) or (not phase and yHit.id == wallHashes[2])) then
+			if yHit then
+				url = msg.url(nil, yHit.id, "teleportingBoxes")
+				ok, isTele = pcall(go.get, url, "isTele")
+			end
+			if yHit and not isTele and ((yHit.id ~= wallHashes[1] and yHit.id ~= wallHashes[2]) or (phase and yHit.id == wallHashes[1]) or (not phase and yHit.id == wallHashes[2])) then
 				vel.y = sign(vel.y) * ((math.abs(vel.y) + 10) * yHit.fraction - 10)
 			end
 		end
