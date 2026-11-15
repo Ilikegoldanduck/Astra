@@ -82,7 +82,7 @@ local function dropBox(override)
 		else
 			override2 = true
 		end
-		if pCheck and not override2 then
+		if pCheck and not (override2 or pCheck.id == wallHashes[2])  then
 			pickup = true
 			if not phase and override == nil then
 				for i, v in ipairs({"left", "right", "up", "down"}) do
