@@ -75,5 +75,7 @@ function on_message(self, message_id, message, sender)
 		timer.delay(1, false, function()
 			self.cd = false
 		end)
+	elseif message_id == hash("reset") then
+		go.set_position(self.origin)
 	end 
 end
