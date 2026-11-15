@@ -13,9 +13,9 @@ end
 
 function fixed_update(self, dt)
 	if self.inAstral then
-		msg.post("#sprite1", "enable")
-	else
 		msg.post("#sprite1", "disable")
+	else
+		msg.post("#sprite1", "enable")
 	end
 	self.inAstral = false
 end
@@ -66,6 +66,10 @@ function on_message(self, message_id, message, sender)
 		go.set_position(self.origin)
 	end 
 	if message_id == hash("contact_point_response") and message.group == hash("wall") and message.other_id == hash("/astralWall") then
-		self.inAstral = true
+		local temp = physics.raycast(go.get_position() - vmath.vector3(16, 16, 0), go.get_position() + vmath.vector3(16, 16, 0), {hash("wall")})
+		pprint(not temp)
+		if not temp then
+			self.inAstral = true
+		end
 	end
 end
