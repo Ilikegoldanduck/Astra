@@ -70,3 +70,25 @@ embedded_components {
   "}\n"
   ""
 }
+embedded_components {
+  id: "sprite1"
+  type: "sprite"
+  data: "default_animation: \"boxAstral\"\n"
+  "material: \"/builtins/materials/sprite.material\"\n"
+  "size {\n"
+  "  x: 32.0\n"
+  "  y: 32.0\n"
+  "}\n"
+  "textures {\n"
+  "  sampler: \"texture_sampler\"\n"
+  "  texture: \"/assets/imgbin/main.atlas\"\n"
+  "}\n"
+  ""
+  position {
+    z: -1.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
+  }
+}

@@ -96,7 +96,7 @@ embedded_components {
 embedded_components {
   id: "sprite1"
   type: "sprite"
-  data: "default_animation: \"anim\"\n"
+  data: "default_animation: \"portal\"\n"
   "material: \"/builtins/materials/sprite.material\"\n"
   "size {\n"
   "  x: 32.0\n"
@@ -104,10 +104,14 @@ embedded_components {
   "}\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/builtins/graphics/particle_blob.tilesource\"\n"
+  "  texture: \"/assets/imgbin/main.atlas\"\n"
   "}\n"
   ""
   position {
     z: -1.0
+  }
+  scale {
+    x: 0.5
+    y: 0.5
   }
 }

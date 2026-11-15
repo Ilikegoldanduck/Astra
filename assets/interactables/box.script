@@ -5,8 +5,14 @@ go.property("attempts", 0)
 
 go.property("origin", vmath.vector3())
 
+go.property("inAstral", false)
+
 function init(self)
 	self.origin = go.get_position()
+end
+
+function fixed_update(self)
+
 end
 
 function on_message(self, message_id, message, sender)
@@ -22,12 +28,12 @@ function on_message(self, message_id, message, sender)
 		timer.delay(.1, false, function()
 			self.set = true
 		end)
-	elseif not self.pickup and message_id == hash("contact_point_response") and message.group == hash("wall") and math.floor(message.distance) > 0 then
+	elseif not self.pickup and message_id == hash("contact_point_response") and message.group == hash("wall") and math.floor(message.distance) > 0 and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
 		if script ~= nil and not script then
 			
-		elseif not self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
+		elseif not self.set then
 			if message.distance > 16 then
 				go.set_position(go.get_position() + (message.normal * 16))
 			else
@@ -38,7 +44,7 @@ function on_message(self, message_id, message, sender)
 				go.set_position(go.get_position() + (vmath.vector3(message.normal.y, message.normal.x, 0) * message.distance))
 				self.attempts = 0
 			end
-		elseif self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
+		elseif self.set then
 			self.checkers = self.checkers + 1
 			if self.checkers > 3 then
 				self.attempts = 0
@@ -54,4 +60,5 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("unload") then
 		go.set_position(self.origin)
 	end 
+	if message_id == hash("contact_point_response") and message.group == hash("wall") and message.other_id == hash("/astralWall")
 end
