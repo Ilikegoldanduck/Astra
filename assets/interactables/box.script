@@ -38,7 +38,8 @@ function on_message(self, message_id, message, sender)
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
 		if script ~= nil and not script then
-
+			self.set = true
+			self.attempts = 0
 		elseif not self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
 			if message.distance > 16 then
 				go.set_position(go.get_position() + (message.normal * 16))
