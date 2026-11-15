@@ -35,7 +35,11 @@ function on_message(self, message_id, message, sender)
 			self.set = true
 		end)
 	elseif not self.pickup and message_id == hash("contact_point_response") and message.group == hash("wall") and math.floor(message.distance) > 0 then
-		if not self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
+		local url = msg.url(nil, message.other_id, "box")
+		local ok, script = pcall(go.get, url, "set")
+		if script ~= nil and not script then
+
+		elseif not self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
 			if message.distance > 16 then
 				go.set_position(go.get_position() + (message.normal * 16))
 			else
@@ -43,9 +47,7 @@ function on_message(self, message_id, message, sender)
 			end
 			self.attempts = self.attempts + 1
 			if self.attempts > 3 then
-				pprint(message)
-				local sign = handler.alternate()
-				go.set_position(go.get_position() + (vmath.vector3(sign * message.normal.y / 2, sign * message.normal.x / 2, 0) * message.distance))
+				go.set_position(go.get_position() + (vmath.vector3(message.normal.y, message.normal.x, 0) * message.distance))
 				self.attempts = 0
 			end
 		elseif self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
