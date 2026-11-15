@@ -14,17 +14,11 @@ end
 
 function fixed_update(self, dt)
 	if handler.getPhase() then
-		timer.delay(.2, false, function()
-			msg.post("#collisionobject", "enable")
-			msg.post("#collisionobject1", "enable")
-			msg.post("#collisionobject2", "disable")
-		end)
+		physics.set_maskbit("#collisionobject1", "player", false)
+		msg.post("#collisionobject2", "disable")
 	else
-		timer.delay(.2, false, function()
-			msg.post("#collisionobject", "disable")
-			msg.post("#collisionobject1", "disable")
-			msg.post("#collisionobject2", "enable")
-		end)
+		physics.set_maskbit("#collisionobject1", "player", true)
+		msg.post("#collisionobject2", "enable")
 	end
 end
 
