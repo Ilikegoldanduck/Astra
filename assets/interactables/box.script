@@ -11,8 +11,13 @@ function init(self)
 	self.origin = go.get_position()
 end
 
-function fixed_update(self)
-
+function fixed_update(self, dt)
+	if self.inAstral then
+		msg.post("#sprite1", "enable")
+	else
+		msg.post("#sprite1", "disable")
+	end
+	self.inAstral = false
 end
 
 function on_message(self, message_id, message, sender)
@@ -60,5 +65,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("unload") then
 		go.set_position(self.origin)
 	end 
-	if message_id == hash("contact_point_response") and message.group == hash("wall") and message.other_id == hash("/astralWall")
+	if message_id == hash("contact_point_response") and message.group == hash("wall") and message.other_id == hash("/astralWall") then
+		self.inAstral = true
+	end
 end
