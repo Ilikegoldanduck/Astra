@@ -5,18 +5,6 @@ go.property("attempts", 0)
 
 go.property("origin", vmath.vector3())
 
-local handler = require("assets.scripts.handler")
-
-local function sign(n)
-	if n > 0 then
-		return 1
-	elseif n < 0 then
-		return -1
-	else
-		return 0
-	end
-end 
-
 function init(self)
 	self.origin = go.get_position()
 end
@@ -38,8 +26,7 @@ function on_message(self, message_id, message, sender)
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
 		if script ~= nil and not script then
-			self.set = true
-			self.attempts = 0
+			
 		elseif not self.set and message.other_id ~= hash("/astralWall") and message.other_id ~= hash(go.get_id()) then
 			if message.distance > 16 then
 				go.set_position(go.get_position() + (message.normal * 16))
