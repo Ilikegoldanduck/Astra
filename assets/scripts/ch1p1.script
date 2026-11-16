@@ -34,6 +34,7 @@ end
 
 
 function on_message(self, message_id, message, sender)
+	local temp = msg.url(sender).path
 	if message_id == hash("tele") then
 		self.frameCheckTele = false
 		if self.offTele then
@@ -46,7 +47,6 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[1] then
-			pprint(message[1])
 			if message[1] then
 				msg.post("/boxPortals", "enableCol")
 			else
