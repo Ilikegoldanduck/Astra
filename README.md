@@ -27,7 +27,7 @@ Puzzle mechanics:
  - Astral Walls: Walls that you can normally pass through but you can't in Astral
  - Normal Walls: Walls that you can't normally pass through but you can in Astral
  - Walls: Self explanatory
- - Fog: Currently only implemented in level 1 but it covers parts of a level unless you're in a certain region
+ - Fog: Covers parts of a level unless you're in a certain region
 
 Forms:
  - Normal:
