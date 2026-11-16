@@ -33,8 +33,8 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("interact") then
 		if temp == hash("/lever") and message[1] then
-			msg.post("/teleBox#teleportingBoxes", "reset")
-			msg.post("/teleBox1#teleportingBoxes", "reset")
+			msg.post("/teleBox#box", "reset")
+			msg.post("/teleBox1#box", "reset")
 		end
 	elseif message_id == hash("portal") then
 		self.frameCheckTele = false

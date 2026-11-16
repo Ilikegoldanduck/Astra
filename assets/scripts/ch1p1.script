@@ -59,7 +59,7 @@ function on_message(self, message_id, message, sender)
 		elseif sender.path == interactables[4] then
 			wall3[1] = message[1]
 		elseif sender.path == interactables[5] then
-			wall4[1] = message[2]
+			wall4[1] = message[1]
 		elseif sender.path == interactables[6] then
 			wall4[2] = message[1]
 		end
