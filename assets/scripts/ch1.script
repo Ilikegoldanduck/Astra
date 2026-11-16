@@ -58,7 +58,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("touched") then
 		if sender.path == hash("/thing") and not sceneChange then
 			sceneChange = true
-			msg.post("main:/gameHandler#gameHandler", "load", {"ch2"})
+			msg.post("main:/gameHandler#gameHandler", "load", {"ch1p2"})
 		end
 	end
 end
