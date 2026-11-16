@@ -36,9 +36,6 @@ Forms:
     - In your astral form, everything should be purple. You will gain a 1.5x speed multi. You won't be able to interact with most puzzle mechanics.
 
 Install Instructions:
- - Download from Releases
-   - Unzip folder
-   - Run .exe
  - Play in browser (via Itch.io)
 
 ---
