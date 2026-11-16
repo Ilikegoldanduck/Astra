@@ -813,7 +813,11 @@ embedded_instances {
   children: "plate2"
   children: "plate3"
   children: "plate4"
-  data: ""
+  data: "components {\n"
+  "  id: \"ch1p1\"\n"
+  "  component: \"/assets/scripts/ch1p1.script\"\n"
+  "}\n"
+  ""
   position {
     z: 0.2
   }
