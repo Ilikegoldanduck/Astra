@@ -1,13 +1,30 @@
-# Welcome to Defold
+# Astra
 
-This project was created from the "empty" project template.
+This project was made for Terra week 4.
 
-The settings in ["game.project"](defold://open?path=/game.project) are all the default. A bootstrap empty ["main.collection"](defold://open?path=/main/main.collection) is included.
+Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with it.
 
-Check out [the documentation pages](https://defold.com/learn) for examples, tutorials, manuals and API docs.
+There's only two levels at the moment and a dev testing environment. 
+Bugs may occur. 
 
-If you run into trouble, help is available in [our forum](https://forum.defold.com).
+Puzzle mechanics:
+ - Boxes: You can pick them up only in Normal
+ - Plates: Only boxes can activate
+ - Levers: You can toggle them on and off
+ - Teleboxes: Boxes that, in Astral, allows you to teleport to its connector
+ - Portals: Lets you teleport between them
+ - Box Portals: Sends boxes inside to a set location
+ - Button: Levers but shorter time on
+ - Player Plates: Plates but they look for players instead of boxes
+ - Astral Walls: Walls that you can normally pass through but you can't in Astral
+ - Normal Walls: Walls that you can't normally pass through but you can in Astral
+ - Walls: Self explanatory
+ 
 
-Happy Defolding!
+Install Instructions:
+ - Download from Releases
+   - Unzip folder
+   - Run .exe
+ - Play in browser (via Itch.io)
 
 ---

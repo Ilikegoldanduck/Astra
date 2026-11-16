@@ -91,6 +91,29 @@ instances {
     y: 1825.0
   }
 }
+instances {
+  id: "sign4"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    y: 102.0
+  }
+}
+instances {
+  id: "sign5"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: -236.0
+    y: 1343.0
+  }
+}
+instances {
+  id: "sign6"
+  prototype: "/assets/gameObjects/sign.go"
+  position {
+    x: 1372.0
+    y: 119.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "wall"
@@ -801,6 +824,9 @@ embedded_instances {
   children: "plate2"
   children: "plate3"
   children: "plate4"
+  children: "sign4"
+  children: "sign5"
+  children: "sign6"
   data: "components {\n"
   "  id: \"ch1\"\n"
   "  component: \"/assets/scripts/ch1p1.script\"\n"

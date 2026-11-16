@@ -93,11 +93,7 @@ function on_message(self, message_id, message, sender)
 		self.frameCheckTele = false
 		if self.offTele then
 			self.offTele = false
-			if temp == hash("/portal1") then
-				go.set_position(go.get_position("/portal2"), "/player")
-			elseif temp == hash("/portal2") then
-				go.set_position(go.get_position("/portal1"), "/player")
-			elseif temp == hash("/boxPortals") then
+			if temp == hash("/boxPortals") then
 				go.set_position(vmath.vector3(0, 640, go.get_position(message[1]).z), message[1])
 			end
 		end
