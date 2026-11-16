@@ -47,9 +47,9 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[1] then
 			if message[1] then
-				msg.post("/boxPortal", "enableCol")
+				msg.post("/boxPortals", "enableCol")
 			else
-				msg.post("/boxPortal", "disableCol")
+				msg.post("/boxPortals", "disableCol")
 			end
 		elseif sender.path == interactables[2] then
 			wall2[1] = message[1]

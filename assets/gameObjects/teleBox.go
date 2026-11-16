@@ -1,5 +1,5 @@
 components {
-  id: "teleportingBoxes"
+  id: "box"
   component: "/assets/interactables/teleportingBoxes.script"
 }
 embedded_components {
