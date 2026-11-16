@@ -46,7 +46,6 @@ function on_message(self, message_id, message, sender)
 			self.set = true
 		end)
 	elseif not self.pickup and message.other_id ~= hash(go.get_id()) and message_id == hash("contact_point_response") and message.group == hash("wall") and math.floor(message.distance) > 0 then
-		pprint(message)
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
 		if script ~= nil and not script then
