@@ -61,7 +61,7 @@ function on_message(self, message_id, message, sender)
 		elseif sender.path == interactables[5] then
 			wall4[1] = message[2]
 		elseif sender.path == interactables[6] then
-			wall3[2] = message[1]
+			wall4[2] = message[1]
 		end
 		if wall1[1] then
 			msg.post("/togWal1", "disable")
