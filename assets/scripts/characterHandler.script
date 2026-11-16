@@ -123,7 +123,6 @@ local function move(vel)
 				url = msg.url(nil, xHit.id, "teleportingBoxes")
 				ok, isTele = pcall(go.get, url, "isTele")
 			end
-			pprint(isTele)
 			if xHit and not isTele and ((xHit.id ~= wallHashes[1] and xHit.id ~= wallHashes[2]) or (phase and xHit.id == wallHashes[1]) or (not phase and xHit.id == wallHashes[2])) then
 				vel.x = sign(vel.x) * ((math.abs(vel.x) + 10) * xHit.fraction - 10)
 			end

@@ -1,0 +1,82 @@
+local wall1 = {false}
+local wall2 = {false, false}
+local wall3 = {false, false}
+
+local interactables = {
+	hash("/lever1"),
+	hash("/lever"),
+	hash("/lever2"),
+	hash("/lever3"),
+	hash("/plate"),
+	hash("/plate1"),
+	hash("/plate2")
+}
+
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("interact") then
+		if sender.path == interactables[1] then
+			wall1[1] = message[1]
+		elseif sender.path == interactables[2] then
+			wall1[2] = message[1]
+		elseif sender.path == interactables[3] then
+			wall1[3] = message[1]
+		elseif sender.path == interactables[4] then
+			wall3[1] = message[1]
+		elseif sender.path == interactables[5] then
+			wall2[1] = message[1]
+		elseif sender.path == interactables[6] then
+			wall2[2] = message[1]
+		elseif sender.path == interactables[7] then
+			wall3[2] = message[1]
+		end
+		if wall1[1] and wall1[2] and wall1[3] then
+			msg.post("/togWal1", "disable")
+		else
+			msg.post("/togWal1", "enable")
+		end
+		if wall2[1] and wall2[2] then
+			msg.post("/togWal2", "disable")
+		else
+			msg.post("/togWal2", "enable")
+		end
+		if wall3[1] and wall3[2] then
+			msg.post("/togWal3", "disable")
+		else
+			msg.post("/togWal3", "enable")
+		end
+	elseif message_id == hash("unload") then
+		for i, v in ipairs(interactables) do
+			msg.post(v, "unload")
+		end
+	elseif message_id == hash("touched") then
+		if sender.path == hash("/thing") and not sceneChange then
+			sceneChange = true
+			msg.post("main:/gameHandler#gameHandler", "load", {"ch2"})
+		end
+	end
+end
+
+function on_input(self, action_id, action)
+	-- Add input-handling code here. The game object this script is attached to
+	-- must have acquired input focus:
+	--
+	--    msg.post(".", "acquire_input_focus")
+	--
+	-- All mapped input bindings will be received. Mouse and touch input will
+	-- be received regardless of where on the screen it happened.
+	-- Learn more: https://defold.com/manuals/input/
+	-- Remove this function if not needed
+end
+
+function on_reload(self)
+	-- Add reload-handling code here
+	-- Learn more: https://defold.com/manuals/hot-reload/
+	-- Remove this function if not needed
+end
