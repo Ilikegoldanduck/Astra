@@ -46,6 +46,7 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[1] then
+			pprint(message[1])
 			if message[1] then
 				msg.post("/boxPortals", "enableCol")
 			else
@@ -98,7 +99,7 @@ function on_message(self, message_id, message, sender)
 				go.set_position(go.get_position("/portal2"), "/player")
 			elseif temp == hash("/portal2") then
 				go.set_position(go.get_position("/portal1"), "/player")
-			elseif temp == hash("/boxPortal") then
+			elseif temp == hash("/boxPortals") then
 				go.set_position(vmath.vector3(0, 640, go.get_position(message[1]).z), message[1])
 			end
 		end
