@@ -13,4 +13,10 @@ images {
 images {
   image: "/assets/imgbin/astral map.png"
 }
+images {
+  image: "/assets/imgbin/ch1p2 normal.png"
+}
+images {
+  image: "/assets/imgbin/ch1p2.png"
+}
 extrude_borders: 2

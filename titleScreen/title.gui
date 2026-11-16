@@ -5,8 +5,8 @@ fonts {
 }
 nodes {
   position {
-    x: 470.0
-    y: 232.0
+    x: 240.0
+    y: 147.0
   }
   size {
     x: 200.0
@@ -37,8 +37,8 @@ nodes {
 }
 nodes {
   position {
-    x: 470.0
-    y: 100.0
+    x: 718.0
+    y: 147.0
   }
   size {
     x: 200.0
@@ -66,6 +66,71 @@ nodes {
   id: "text1"
   parent: "play1"
   inherit_alpha: true
+}
+nodes {
+  position {
+    x: 480.0
+    y: 485.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 20.0
+    y: 20.0
+  }
+  type: TYPE_TEXT
+  text: "Astra"
+  font: "pixelify"
+  id: "text2"
+  inherit_alpha: true
+  font_size: 50.0
+}
+nodes {
+  position {
+    x: 480.0
+    y: 301.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 20.0
+    y: 20.0
+  }
+  type: TYPE_TEXT
+  text: "Main Menu"
+  font: "pixelify"
+  id: "text3"
+  inherit_alpha: true
+  font_size: 15.0
+}
+nodes {
+  position {
+    x: 480.0
+    y: 163.0
+  }
+  scale {
+    x: 4.0
+    y: 4.0
+  }
+  size {
+    x: 20.0
+    y: 20.0
+  }
+  type: TYPE_TEXT
+  text: "Controls\n"
+  "Arrow Keys to Move\n"
+  "\'Z\' to interact\n"
+  "\'X\' to Dash\n"
+  "\'C\' to Main Menu\n"
+  "\'Space\' to Switch Phase"
+  font: "pixelify"
+  id: "text4"
+  inherit_alpha: true
+  font_size: 5.0
 }
 material: "/builtins/materials/gui.material"
 adjust_reference: ADJUST_REFERENCE_PARENT
