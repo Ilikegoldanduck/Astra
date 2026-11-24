@@ -3,15 +3,7 @@ local wall2 = {false}
 local wall3 = {false}
 local wall4 = {false, false}
 
-local interactables = {
-	hash("/plate"),
-	hash("/plate1"),
-	hash("/plate2"),
-	hash("/plate3"),
-	hash("/plate4"),
-	hash("/lever"),
-	hash("/boxPortals")
-}
+local interactables
 
 local sceneChange = false
 
@@ -35,7 +27,19 @@ end
 
 function on_message(self, message_id, message, sender)
 	local temp = msg.url(sender).path
-	if message_id == hash("tele") then
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+			self.interact_id[hash("/plate")],
+			self.interact_id[hash("/plate1")],
+			self.interact_id[hash("/plate2")],
+			self.interact_id[hash("/plate3")],
+			self.interact_id[hash("/plate4")],
+			self.interact_id[hash("/level")],
+			self.interact_id[hash("/boxPortals")],
+			self.interact_id[hash("/thing")]
+		}
+	elseif message_id == hash("tele") then
 		self.frameCheckTele = false
 		if self.offTele then
 			self.offTele = false
@@ -64,28 +68,27 @@ function on_message(self, message_id, message, sender)
 			wall4[2] = message[1]
 		end
 		if wall1[1] then
-			msg.post("/togWal1", "disable")
+			msg.post(self.interact_id[hash("/togWal1")], "disable")
 		else
-			msg.post("/togWal1", "enable")
+			msg.post(self.interact_id[hash("/togWal1")], "enable")
 		end
 		if wall2[1] then
-			msg.post("/togWal", "disable")
+			msg.post(self.interact_id[hash("/togWal")], "disable")
 		else
-			msg.post("/togWal", "enable")
+			msg.post(self.interact_id[hash("/togWal")], "enable")
 		end
 		if wall3[1] then
-			msg.post("/togWal2", "disable")
+			msg.post(self.interact_id[hash("/togWal2")], "disable")
 		else
-			msg.post("/togWal2", "enable")
+			msg.post(self.interact_id[hash("/togWal2")], "enable")
 		end
 		if wall4[1] and wall4[2] then
-			msg.post("/togWal3", "disable")
+			msg.post(self.interact_id[hash("/togWal3")], "disable")
 		else
-			msg.post("/togWal3", "enable")
+			msg.post(self.interact_id[hash("/togWal3")], "enable")
 		end
-	elseif message_id == hash("unload") then
 	elseif message_id == hash("touched") then
-		if sender.path == hash("/thing") and not sceneChange then
+		if sender.path == interactables[7] and not sceneChange then
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"test"})
 		end

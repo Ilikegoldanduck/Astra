@@ -16,6 +16,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("load") then
 		msg.post("/gui#main", "transition")
 		timer.delay(.5, false, function()
+			go.set_position(vmath.vector3(), "/player")
 			if onTitle then
 				msg.post(prevProxy, "unload")
 			else
@@ -29,7 +30,7 @@ function on_message(self, message_id, message, sender)
 			else
 				collectionfactory.unload("#collectionfactory")
 				collectionfactory.set_prototype("#collectionfactory", "/assets/levelManager/" .. message[1] .. ".collectionc")
-				local ids = collectionfactory.create("#collectionfactory", vmath.vector3(0, 0, 0))
+				ids = collectionfactory.create("#collectionfactory", vmath.vector3(0, 0, 0))
 				local target_id = ids[hash("/interactables")]
 
 				for _, v in pairs(ids) do
@@ -39,6 +40,7 @@ function on_message(self, message_id, message, sender)
 						msg.post(v, "set_interact_id", {interact_id = ids})
 					end
 				end
+				onTitle = false
 			end
 		end)
 	end
