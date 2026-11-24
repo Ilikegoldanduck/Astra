@@ -34,6 +34,7 @@ embedded_instances {
   "  id: \"collectionfactory\"\n"
   "  type: \"collectionfactory\"\n"
   "  data: \"prototype: \\\"/assets/levelManager/dream1.collection\\\"\\n"
+  "dynamic_prototype: true\\n"
   "\"\n"
   "}\n"
   ""

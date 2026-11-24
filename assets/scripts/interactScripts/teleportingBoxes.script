@@ -1,5 +1,7 @@
 local handler = require("assets.scripts.handler")
 
+go.property("interact_id", hash(""))
+
 go.property("pickup", false)
 go.property("set", true)
 go.property("cd", false)
@@ -33,7 +35,9 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("pickup") then
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("pickup") then
 		self.attempts = 0
 		self.pickup = message[1]
 		if message[1] then
@@ -79,8 +83,9 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("unload") then
 		go.set_position(self.origin)
 	elseif message_id == hash("contact_point_response") and message.own_group == hash("interact") and not self.cd then
+		local url = msg.url(nil, self.interact_id, "handler")
 		self.cd = true
-		msg.post("/interactables#ch1", "tele")
+		msg.post(url, "tele")
 		timer.delay(1, false, function()
 			self.cd = false
 		end)

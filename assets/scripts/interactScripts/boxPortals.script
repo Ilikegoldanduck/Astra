@@ -1,9 +1,14 @@
+go.property("interact_id", hash(""))
+
 function on_message(self, message_id, message, sender)
-	if message_id == hash("enableCol") then
+	local url = msg.url(nil, self.interact_id, "handler")
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("enableCol") then
 		msg.post("#portalcol", "enable")
 	elseif message_id == hash("disableCol") then
 		msg.post("#portalcol", "disable")
 	elseif message_id == hash("contact_point_response") then
-		msg.post("/interactables#ch1", "portal", {message.other_id})
+		msg.post(url, "portal", {message.other_id})
 	end
 end

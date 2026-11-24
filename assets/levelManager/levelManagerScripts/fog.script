@@ -1,5 +1,7 @@
 go.property("init", false)
 
+go.property("interact_id", hash(""))
+
 function fixed_update(self, dt)
 	if self.init then
 		self.init = false
@@ -10,8 +12,13 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") then
+	local url = msg.url(nil, self.interact_id, "handler")
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	--[[
+	elseif message_id == hash("contact_point_response") then
 		self.init = true
-		msg.post("/interactables#ch1", "touched", {message})
+		msg.post(url, "touched", {message})
+	]]
 	end
 end

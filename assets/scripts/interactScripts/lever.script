@@ -2,10 +2,15 @@ go.property("flipped", false)
 
 local interactHash = hash("interact")
 
+go.property("interact_id", hash(""))
+
 function on_message(self, message_id, message, sender)
-	if message[1] and message_id == interactHash then
+	local url = msg.url(nil, self.interact_id, "handler")
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message[1] and message_id == interactHash then
 		self.flipped = not self.flipped
-		msg.post("/interactables#ch1", "interact", {self.flipped})
+		msg.post(url, "interact", {self.flipped})
 		if self.flipped then
 			sprite.play_flipbook(".", "leverUp")
 		else
@@ -13,7 +18,7 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("unload") then
 		self.flipped = false
-		msg.post("/interactables#ch1", "interact", {self.flipped})
+		msg.post(url, "interact", {self.flipped})
 		sprite.play_flipbook(".", "leverDown")
 	end
 end

@@ -225,7 +225,7 @@ embedded_instances {
   id: "interactables"
   data: "components {\n"
   "  id: \"ch1\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/ch2.script\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/test.script\"\n"
   "}\n"
   ""
 }

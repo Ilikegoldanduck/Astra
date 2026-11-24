@@ -895,8 +895,8 @@ embedded_instances {
   children: "sign5"
   children: "sign6"
   data: "components {\n"
-  "  id: \"ch1\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/ch1p1.script\"\n"
+  "  id: \"handler\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/dream2.script\"\n"
   "}\n"
   ""
   position {

@@ -1,5 +1,10 @@
+go.property("interact_id", hash(""))
+
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") then
-		msg.post("/interactables#ch1", "portal")
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("contact_point_response") then
+		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post(url, "portal")
 	end
 end

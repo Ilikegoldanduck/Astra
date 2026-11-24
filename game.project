@@ -15,7 +15,7 @@ input_method = HiddenInputField
 [physics]
 gravity_y = -1000.0
 scale = 0.01
-debug = 0
+debug = 1
 use_fixed_timestep = 1
 debug_alpha = 0.25
 

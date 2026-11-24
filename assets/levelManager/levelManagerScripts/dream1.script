@@ -18,6 +18,9 @@ function init(self)
 	sceneChange = false
 end
 
+function update(self, dt)
+	pprint(go.get_id())
+end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("interact") then
@@ -58,7 +61,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("touched") then
 		if sender.path == hash("/thing") and not sceneChange then
 			sceneChange = true
-			msg.post("main:/gameHandler#gameHandler", "load", {"ch1p2"})
+			msg.post("main:/gameHandler#gameHandler", "load", {"dream2"})
 		end
 	end
 end
