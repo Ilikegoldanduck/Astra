@@ -20,10 +20,6 @@ function init(self)
 	sceneChange = false
 end
 
-function update(self, dt)
-	pprint(go.get_id())
-end
-
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id

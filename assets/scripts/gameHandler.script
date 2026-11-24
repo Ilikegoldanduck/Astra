@@ -13,7 +13,6 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("proxy_loaded") then
 		msg.post(sender, "enable")
 		prevProxy = sender
-			pprint(prevProxy)
 	elseif message_id == hash("load") then
 		msg.post("/gui#main", "transition")
 		timer.delay(.5, false, function()
