@@ -1,6 +1,6 @@
 components {
   id: "npc"
-  component: "/assets/scripts/npc.script"
+  component: "/assets/scripts/interactScripts/npc.script"
 }
 embedded_components {
   id: "collisionobject"

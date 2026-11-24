@@ -1,6 +1,6 @@
 components {
   id: "box"
-  component: "/assets/interactables/teleportingBoxes.script"
+  component: "/assets/scripts/interactScripts/teleportingBoxes.script"
 }
 embedded_components {
   id: "collisionobject"

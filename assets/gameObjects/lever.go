@@ -1,6 +1,6 @@
 components {
   id: "lever"
-  component: "/assets/interactables/lever.script"
+  component: "/assets/scripts/interactScripts/lever.script"
 }
 embedded_components {
   id: "collisionobject"
@@ -36,7 +36,7 @@ embedded_components {
   "}\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/assets/imgbin/interacts.tilesource\"\n"
+  "  texture: \"/assets/imgbin/interactAssets/interacts.tilesource\"\n"
   "}\n"
   ""
   scale {

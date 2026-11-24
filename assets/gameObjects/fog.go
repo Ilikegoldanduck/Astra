@@ -1,6 +1,6 @@
 components {
   id: "fog"
-  component: "/assets/scripts/fog.script"
+  component: "/assets/levelManager/levelManagerScripts/fog.script"
 }
 embedded_components {
   id: "collisionobject"
@@ -39,7 +39,7 @@ embedded_components {
   "}\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/assets/imgbin/ch1.atlas\"\n"
+  "  texture: \"/assets/imgbin/maps/ch1.atlas\"\n"
   "}\n"
   ""
   position {

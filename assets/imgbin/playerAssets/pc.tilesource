@@ -1,4 +1,4 @@
-image: "/assets/imgbin/pc.png"
+image: "/assets/imgbin/playerAssets/pc.png"
 tile_width: 34
 tile_height: 34
 collision_groups: "default"

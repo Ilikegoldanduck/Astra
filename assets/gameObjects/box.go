@@ -1,6 +1,6 @@
 components {
   id: "box"
-  component: "/assets/interactables/box.script"
+  component: "/assets/scripts/interactScripts/box.script"
 }
 embedded_components {
   id: "collisionobject"

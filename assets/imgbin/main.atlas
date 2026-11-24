@@ -1,25 +1,25 @@
 images {
-  image: "/assets/imgbin/box.png"
+  image: "/assets/imgbin/interactAssets/box.png"
 }
 images {
-  image: "/assets/imgbin/astral1.png"
+  image: "/assets/imgbin/playerAssets/astral1.png"
 }
 images {
-  image: "/assets/imgbin/astral2.png"
+  image: "/assets/imgbin/playerAssets/astral2.png"
 }
 images {
-  image: "/assets/imgbin/astral3.png"
+  image: "/assets/imgbin/playerAssets/astral3.png"
 }
 images {
-  image: "/assets/imgbin/sign.png"
+  image: "/assets/imgbin/interactAssets/sign.png"
 }
 images {
-  image: "/assets/imgbin/boxAstral.png"
+  image: "/assets/imgbin/interactAssets/boxAstral.png"
 }
 images {
-  image: "/assets/imgbin/portal.png"
+  image: "/assets/imgbin/interactAssets/portal.png"
 }
 images {
-  image: "/assets/imgbin/tree.png"
+  image: "/assets/imgbin/interactAssets/tree.png"
 }
 extrude_borders: 2

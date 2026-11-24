@@ -1,6 +1,6 @@
 components {
   id: "portals"
-  component: "/assets/interactables/portals.script"
+  component: "/assets/scripts/interactScripts/portals.script"
 }
 embedded_components {
   id: "portal"

@@ -1,6 +1,6 @@
 components {
   id: "plate"
-  component: "/assets/interactables/plate.script"
+  component: "/assets/scripts/interactScripts/plate.script"
 }
 embedded_components {
   id: "sprite"
@@ -9,7 +9,7 @@ embedded_components {
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/assets/imgbin/interacts.tilesource\"\n"
+  "  texture: \"/assets/imgbin/interactAssets/interacts.tilesource\"\n"
   "}\n"
   ""
   scale {
