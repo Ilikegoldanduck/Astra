@@ -22,17 +22,15 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/lever3")],
 			self.interact_id[hash("/plate")],
 			self.interact_id[hash("/plate1")],
-			self.interact_id[hash("/plate2")]
+			self.interact_id[hash("/plate2")],
+			self.interact_id[hash("/thing")]
 		}
 	elseif message_id == hash("interact") and self.interact_id then
 		if sender.path == interactables[1] then
-			pprint("hit")
 			wall1[1] = message[1]
 		elseif sender.path == interactables[2] then
-			pprint("hit")
 			wall1[2] = message[1]
 		elseif sender.path == interactables[3] then
-			pprint("hit")
 			wall1[3] = message[1]
 		elseif sender.path == interactables[4] then
 			wall3[1] = message[1]
@@ -63,7 +61,7 @@ function on_message(self, message_id, message, sender)
 			msg.post(v, "unload")
 		end
 	elseif message_id == hash("touched") then
-		if sender.path == hash("/thing") and not sceneChange then
+		if sender.path == interactables[8] and not sceneChange then
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"dream2"})
 		end
