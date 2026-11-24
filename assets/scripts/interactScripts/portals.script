@@ -3,8 +3,8 @@ go.property("interact_id", hash(""))
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
-	elseif message_id == hash("contact_point_response") then
+	elseif message_id == hash("contact_point_response") and self.interact_id then
 		local url = msg.url(nil, self.interact_id, "handler")
-		msg.post(url, "portal")
+		msg.post(url, "interact", {self.held})
 	end
 end

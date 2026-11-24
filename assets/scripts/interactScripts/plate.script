@@ -3,13 +3,15 @@ go.property("held", false)
 go.property("interact_id", hash(""))
 
 function fixed_update(self, dt)
-	local url = msg.url(nil, self.interact_id, "handler")
 	if self.held then
 		sprite.play_flipbook(".", "plateDown")
 	else
 		sprite.play_flipbook(".", "plateUp")
 	end
-	msg.post(url, "interact", {self.held})
+	if self.interact_id then
+		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post(url, "interact", {self.held})
+	end
 	self.held = false
 end
 

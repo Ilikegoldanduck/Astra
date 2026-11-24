@@ -1,3 +1,5 @@
+go.property("interact_id", hash(""))
+
 local wall1 = {false, false, false}
 local wall2 = {false, false}
 local wall3 = {false, false}
@@ -23,7 +25,9 @@ function update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("interact") then
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("interact") then
 		if sender.path == interactables[1] then
 			wall1[1] = message[1]
 		elseif sender.path == interactables[2] then
@@ -40,19 +44,25 @@ function on_message(self, message_id, message, sender)
 			wall3[2] = message[1]
 		end
 		if wall1[1] and wall1[2] and wall1[3] then
-			msg.post("/togWal1", "disable")
+			local url = msg.url(nil, "togWall1", nil)
+			msg.post(url, "disable")
 		else
-			msg.post("/togWal1", "enable")
+			local url = msg.url(nil, "togWall1", nil)
+			msg.post(url, "enable")
 		end
 		if wall2[1] and wall2[2] then
-			msg.post("/togWal2", "disable")
+			local url = msg.url(nil, self.interact_id, "togWal2")
+			msg.post(url, "disable")
 		else
-			msg.post("/togWal2", "enable")
+			local url = msg.url(nil, self.interact_id, "togWal2")
+			msg.post(url, "enable")
 		end
 		if wall3[1] and wall3[2] then
-			msg.post("/togWal3", "disable")
+			local url = msg.url(nil, self.interact_id, "togWal3")
+			msg.post(url, "disable")
 		else
-			msg.post("/togWal3", "enable")
+			local url = msg.url(nil, self.interact_id, "togWal3")
+			msg.post(url, "enable")
 		end
 	elseif message_id == hash("unload") then
 		for i, v in ipairs(interactables) do
