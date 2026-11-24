@@ -94,6 +94,8 @@ embedded_instances {
   "mask: \\\"box\\\"\\n"
   "mask: \\\"interact\\\"\\n"
   "mask: \\\"fog\\\"\\n"
+  "mask: \\\"normalWall\\\"\\n"
+  "mask: \\\"astralWall\\\"\\n"
   "embedded_collision_shape {\\n"
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"

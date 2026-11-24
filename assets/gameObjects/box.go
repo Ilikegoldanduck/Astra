@@ -13,6 +13,7 @@ embedded_components {
   "mask: \"player\"\n"
   "mask: \"wall\"\n"
   "mask: \"interact\"\n"
+  "mask: \"normalWall\"\n"
   "embedded_collision_shape {\n"
   "  shapes {\n"
   "    shape_type: TYPE_BOX\n"

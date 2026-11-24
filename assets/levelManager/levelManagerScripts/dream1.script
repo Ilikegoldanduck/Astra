@@ -4,15 +4,7 @@ local wall1 = {false, false, false}
 local wall2 = {false, false}
 local wall3 = {false, false}
 
-local interactables = {
-	hash("/lever1"),
-	hash("/lever"),
-	hash("/lever2"),
-	hash("/lever3"),
-	hash("/plate"),
-	hash("/plate1"),
-	hash("/plate2")
-}
+local interactables
 
 local sceneChange = false
 
@@ -23,12 +15,24 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
-	elseif message_id == hash("interact") then
+		interactables = {
+			self.interact_id[hash("/lever1")],
+			self.interact_id[hash("/lever")],
+			self.interact_id[hash("/lever2")],
+			self.interact_id[hash("/lever3")],
+			self.interact_id[hash("/plate")],
+			self.interact_id[hash("/plate1")],
+			self.interact_id[hash("/plate2")]
+		}
+	elseif message_id == hash("interact") and self.interact_id then
 		if sender.path == interactables[1] then
+			pprint("hit")
 			wall1[1] = message[1]
 		elseif sender.path == interactables[2] then
+			pprint("hit")
 			wall1[2] = message[1]
 		elseif sender.path == interactables[3] then
+			pprint("hit")
 			wall1[3] = message[1]
 		elseif sender.path == interactables[4] then
 			wall3[1] = message[1]
