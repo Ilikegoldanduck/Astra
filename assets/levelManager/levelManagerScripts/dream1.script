@@ -44,25 +44,19 @@ function on_message(self, message_id, message, sender)
 			wall3[2] = message[1]
 		end
 		if wall1[1] and wall1[2] and wall1[3] then
-			local url = msg.url(nil, "togWall1", nil)
-			msg.post(url, "disable")
+			msg.post(self.interact_id[hash("/togWal1")], "disable")
 		else
-			local url = msg.url(nil, "togWall1", nil)
-			msg.post(url, "enable")
+			msg.post(self.interact_id[hash("/togWal1")], "enable")
 		end
 		if wall2[1] and wall2[2] then
-			local url = msg.url(nil, self.interact_id, "togWal2")
-			msg.post(url, "disable")
+			msg.post(self.interact_id[hash("/togWal2")], "disable")
 		else
-			local url = msg.url(nil, self.interact_id, "togWal2")
-			msg.post(url, "enable")
+			msg.post(self.interact_id[hash("/togWal2")], "enable")
 		end
 		if wall3[1] and wall3[2] then
-			local url = msg.url(nil, self.interact_id, "togWal3")
-			msg.post(url, "disable")
+			msg.post(self.interact_id[hash("/togWal3")], "disable")
 		else
-			local url = msg.url(nil, self.interact_id, "togWal3")
-			msg.post(url, "enable")
+			msg.post(self.interact_id[hash("/togWal3")], "enable")
 		end
 	elseif message_id == hash("unload") then
 		for i, v in ipairs(interactables) do
