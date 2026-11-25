@@ -153,7 +153,6 @@ end
 
 function init(self)
 	msg.post("/go#camera", "acquire_camera_focus")
-	msg.post(".", "acquire_input_focus")
 	velocity = vmath.vector3()
 	playerPos = vmath.vector3()
 	local index = 1
@@ -214,7 +213,17 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("contact_point_response") then
+	if message_id == hash("forcedrop") then
+		if box ~= nil then
+			dropbox()
+		end
+	elseif message_id == hash("inputs") then
+		if message[1] then
+			msg.post(".", "acquire_input_focus")
+		else
+			msg.post(".", "release_input_focus")
+		end
+	elseif message_id == hash("contact_point_response") then
 		if (message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0 then
 			inWall = true
 			if ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
