@@ -5,6 +5,12 @@ local wall4 = {false, false}
 
 local interactables
 
+local npcs = {
+	hash("/sign4"),
+	hash("/sign5"),
+	hash("/sign6")
+}
+
 local sceneChange = false
 
 function init(self)
@@ -41,6 +47,10 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/teleBox1")],
 			self.interact_id[hash("/teleBox")]
 		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
 	elseif message_id == hash("tele") then
 		self.frameCheckTele = false
 		if self.offTele then

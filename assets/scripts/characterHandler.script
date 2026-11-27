@@ -101,6 +101,7 @@ local function dropBox(override)
 							msg.post(box, "pickup", {pickup})
 							box = nil
 							pickup = false
+							pprint("done!")
 							break
 						end
 					end
@@ -216,7 +217,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("forcedrop") then
 		pprint(box)
 		if box ~= nil then
-			dropbox()
+			dropBox()
 		end
 	elseif message_id == hash("inputs") then
 		if message[1] then
