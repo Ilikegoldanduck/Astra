@@ -1,5 +1,10 @@
+go.property("npc_id", "/temp")
+
 function on_message(self, message_id, message, sender)
-	if message_id == hash("interact") and message[1] then
-		msg.post("main:/gui#main", "talk", {message[2]})
+	if message_id == hash("init") then
+		self.npc_id = message[1]
+	elseif message_id == hash("interact") and message[1] then
+		pprint(self.npc_id)
+		msg.post("main:/gui#main", "talk", {self.npc_id})
 	end
 end

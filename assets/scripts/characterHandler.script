@@ -188,7 +188,7 @@ function fixed_update(self, dt)
 		velocity.x = 0
 		velocity.y = 0
 		if inputTable[1] and inputTable[2] then
-
+			
 		elseif inputTable[1] then
 			velocity.y = velocity.y + 3
 			lastInput = "up"
@@ -214,6 +214,7 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("forcedrop") then
+		pprint(box)
 		if box ~= nil then
 			dropbox()
 		end

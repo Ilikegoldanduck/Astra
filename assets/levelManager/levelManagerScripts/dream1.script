@@ -6,6 +6,13 @@ local wall3 = {false, false}
 
 local interactables
 
+local npcs = {
+	hash("/sign"),
+	hash("/sign1"),
+	hash("/sign2"),
+	hash("/sign3")
+}
+
 local sceneChange = false
 
 function init(self)
@@ -25,6 +32,10 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/plate2")],
 			self.interact_id[hash("/thing")]
 		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
 	elseif message_id == hash("interact") and self.interact_id then
 		if sender.path == interactables[1] then
 			wall1[1] = message[1]
