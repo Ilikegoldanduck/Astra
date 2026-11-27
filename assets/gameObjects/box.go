@@ -12,6 +12,8 @@ embedded_components {
   "group: \"box\"\n"
   "mask: \"player\"\n"
   "mask: \"wall\"\n"
+  "mask: \"normalWall\"\n"
+  "mask: \"astralWall\"\n"
   "mask: \"interact\"\n"
   "mask: \"normalWall\"\n"
   "embedded_collision_shape {\n"
