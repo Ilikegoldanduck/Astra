@@ -127,6 +127,7 @@ local function move(vel)
 				end
 				if xHit and not isTele and (v[2] == nil or v[2] == phase) then
 					vel.x = sign(vel.x) * ((math.abs(vel.x) + 10) * xHit.fraction - 10)
+					break
 				end
 			end
 		end
@@ -139,6 +140,7 @@ local function move(vel)
 				end
 				if yHit and not isTele and (v[2] == nil or v[2] == phase) then
 					vel.y = sign(vel.y) * ((math.abs(vel.y) + 10) * yHit.fraction - 10)
+					break
 				end
 			end
 		end
