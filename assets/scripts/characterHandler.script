@@ -123,7 +123,7 @@ local function move(vel)
 				local xHit = physics.raycast(go.get_position(), go.get_position() + vmath.vector3(vel.x + (sign(vel.x) * 17), 0, 0), {v[1]})
 				if xHit then
 					url = msg.url(nil, xHit.id, "teleportingBoxes")
-					ok, isTele = pcall(go.get, url, "isTele")
+					isTele, ok = pcall(go.get, url, "isTele")
 				end
 				if xHit and not isTele and (v[2] == nil or v[2] == phase) then
 					vel.x = sign(vel.x) * ((math.abs(vel.x) + 10) * xHit.fraction - 10)
@@ -136,7 +136,7 @@ local function move(vel)
 				local yHit = physics.raycast(go.get_position(), go.get_position() + vmath.vector3(0, vel.y + (sign(vel.y) * 17), 0), {v[1]})
 				if yHit then
 					url = msg.url(nil, yHit.id, "teleportingBoxes")
-					ok, isTele = pcall(go.get, url, "isTele")
+					isTele, ok = pcall(go.get, url, "isTele")
 				end
 				if yHit and not isTele and (v[2] == nil or v[2] == phase) then
 					vel.y = sign(vel.y) * ((math.abs(vel.y) + 10) * yHit.fraction - 10)
@@ -174,7 +174,6 @@ end
 local inWall = false
 
 function fixed_update(self, dt)
-	collisionCount = 0
 	if menu then
 		velocity.x = 0
 		velocity.y = 0
