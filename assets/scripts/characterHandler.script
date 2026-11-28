@@ -92,7 +92,6 @@ local function dropBox(override)
 					end
 				end
 				if pickup then
-					pprint(go.get_position(box))
 					for i, v in ipairs(corners) do
 						bCheck = physics.raycast(go.get_position(), go.get_position() + (v * 32), {hash("wall")})
 						if bCheck then
@@ -106,7 +105,6 @@ local function dropBox(override)
 							break
 						end
 					end
-					pprint(go.get_position(box))
 				end
 			end
 		else
@@ -176,7 +174,7 @@ end
 local inWall = false
 
 function fixed_update(self, dt)
-	if menu then
+	if menu or text then
 		velocity.x = 0
 		velocity.y = 0
 		move(velocity)
@@ -247,6 +245,7 @@ function on_message(self, message_id, message, sender)
 		text = message[1]
 	elseif message_id == hash("textDone") then
 		text = false
+		pprint(text)
 	end
 end
 
