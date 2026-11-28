@@ -80,7 +80,7 @@ function on_input(self, action_id, action)
 			closeMenu()
 		end
 	elseif mode == 2 then
-		if action_id == hash("action1") and action.pressed then
+		if action_id == hash("action1") and action.pressed and textDone then
 			index = index + 1
 			if index ~= #npc then
 				setText(npc, index)
