@@ -55,10 +55,10 @@ function on_message(self, message_id, message, sender)
 		self.frameCheckTele = false
 		if self.offTele then
 			self.offTele = false
-			if temp == hash("/teleBox") then
-				go.set_position(interactables[9], "/player")
-			elseif temp == hash("/teleBox1") then
-				go.set_position(interactables[10], "/player")
+			if temp == interactables[10] then
+				go.set_position(go.get_position(interactables[9]), "/player")
+			elseif temp == interactables[9] then
+				go.set_position(go.get_position(interactables[10]), "/player")
 			end
 		end
 	elseif message_id == hash("interact") then
