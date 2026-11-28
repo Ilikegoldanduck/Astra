@@ -1,5 +1,6 @@
 local npcs = {}
 
+--Effects ig: 1. 
 local npcTable = {
     [hash("/dream1")] = {"Me", "Where am I?", "This.. seems familiar..?"},
     [hash("/sign")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "idk, uhh have fun :p"},
@@ -12,7 +13,14 @@ local npcTable = {
     [hash("/start1")] = {"Alarm", "*Ring Ring Ring*"},
     [hash("/bed")] = {"Bed", "I sleep there."},
     [hash("/stool")] = {"Stool", "Uncomfortable"},
-    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"}
+    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},
+    [hash("/door1")] = {"Door", "My home"},
+    [hash("/door2")] = {"Door", "My neighbors home"},
+    [hash("/door3")] = {"Door", "IT's a door"},
+    [hash("/door4")] = {"Door", "I think someone's home"},
+    [hash("/door5")] = {"Door", "Why am I checking these doors?"},
+    [hash("/door6")] = {"Door", "Another door"},
+    [hash("/door7")] = {"Door", "I need to go to school"}
 }
 
 function npcs.offNpc(toggle)
