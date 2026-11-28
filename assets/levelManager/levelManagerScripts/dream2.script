@@ -41,7 +41,7 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/plate2")],
 			self.interact_id[hash("/plate3")],
 			self.interact_id[hash("/plate4")],
-			self.interact_id[hash("/level")],
+			self.interact_id[hash("/lever")],
 			self.interact_id[hash("/boxPortals")],
 			self.interact_id[hash("/thing")],
 			self.interact_id[hash("/teleBox1")],
