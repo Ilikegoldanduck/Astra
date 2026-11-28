@@ -1,0 +1,7 @@
+images {
+  image: "/assets/gui/horizontal.png"
+}
+images {
+  image: "/assets/gui/veritcal.png"
+}
+extrude_borders: 2
