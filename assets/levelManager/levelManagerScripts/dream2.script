@@ -102,7 +102,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[7] and not sceneChange then
 			sceneChange = true
-			msg.post("main:/gameHandler#gameHandler", "load", {"test"})
+			msg.post("main:/gameHandler#gameHandler", "load", {"start1"})
 		end
 	elseif message_id == hash("portal") then
 		self.frameCheckTele = false

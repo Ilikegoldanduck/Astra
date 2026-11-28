@@ -218,7 +218,6 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("forcedrop") then
-		pprint(box)
 		if box ~= nil then
 			dropBox()
 		end
@@ -243,6 +242,9 @@ function on_message(self, message_id, message, sender)
 			interact[2] = message.other_id
 		elseif message.group == hash("box") and not pickup then
 			interact[1] = "box"
+			interact[2] = message.other_id
+		elseif message.group == hash("cutscene") and phase then
+			interact[1] = "cutscene"
 			interact[2] = message.other_id
 		end
 	elseif message_id == hash("text") then

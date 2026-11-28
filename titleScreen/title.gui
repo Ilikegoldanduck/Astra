@@ -61,7 +61,8 @@ nodes {
   }
   type: TYPE_TEXT
   text: "click here to go \n"
-  "to dev world"
+  "to dev world\n"
+  "(Doesn\'t work)"
   font: "pixelify"
   id: "text1"
   parent: "play1"

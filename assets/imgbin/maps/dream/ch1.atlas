@@ -1,0 +1,22 @@
+images {
+  image: "/assets/imgbin/maps/dream/ch1Normal.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/toggleWall West.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/toggleWall North.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/ch1Fog.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/astral map.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/ch1p2 normal.png"
+}
+images {
+  image: "/assets/imgbin/maps/dream/ch1p2.png"
+}
+extrude_borders: 2

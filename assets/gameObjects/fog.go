@@ -39,7 +39,7 @@ embedded_components {
   "}\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/assets/imgbin/maps/ch1.atlas\"\n"
+  "  texture: \"/assets/imgbin/maps/dream/ch1.atlas\"\n"
   "}\n"
   ""
   position {

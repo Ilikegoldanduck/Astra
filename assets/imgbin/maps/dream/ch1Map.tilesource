@@ -1,4 +1,4 @@
-image: "/assets/imgbin/maps/ch1Map.png"
+image: "/assets/imgbin/maps/dream/ch1Map.png"
 tile_width: 32
 tile_height: 32
 collision_groups: "default"

@@ -1,0 +1,4 @@
+images {
+  image: "/assets/imgbin/maps/start/house.png"
+}
+extrude_borders: 2

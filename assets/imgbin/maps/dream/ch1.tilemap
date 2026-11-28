@@ -1,4 +1,4 @@
-tile_set: "/assets/imgbin/maps/ch1Map.tilesource"
+tile_set: "/assets/imgbin/maps/dream/ch1Map.tilesource"
 layers {
   id: "layer1"
   z: 0.0
