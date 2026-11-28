@@ -1,6 +1,6 @@
 local npcs = {}
 
---Effects ig: 1. 
+--Effects ig: 1. change name
 local npcTable = {
     [hash("/dream1")] = {"Me", "Where am I?", "This.. seems familiar..?"},
     [hash("/sign")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "idk, uhh have fun :p"},
@@ -10,7 +10,7 @@ local npcTable = {
     [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should use astral on the boxes.", "I'll... show up later in the puzzle! See ya!"},
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did in the last puzzle?", "I hope you did! This one's the same concept somewhat :p", "Just remember to do the other room :p"},
     [hash("/sign6")] = {"Sign", "Just a rant but why my konjac snack stinky :("},
-    [hash("/start1")] = {"Alarm", "*Ring Ring Ring*"},
+    [hash("/start1")] = {"Alarm", "*Ring Ring Ring*", {1, "Me"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {"Bed", "I sleep there."},
     [hash("/stool")] = {"Stool", "Uncomfortable"},
     [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},

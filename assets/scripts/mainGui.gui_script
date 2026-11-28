@@ -30,20 +30,31 @@ function closeText()
 end
 
 function setText(text, order)
-	textDone = false
-	gui.set_text(gui.get_node("name"), text[1])
-	local textLabel = ""
-	local index = 1
 
-	timer.delay(.01, true, function(self, handle)
-		textLabel = textLabel .. string.sub(text[order + 1], index, index)
+	pprint(type(npc[order + 1]))
+	if type(npc[order + 1]) == "string" then
+		textDone = false
+		local textLabel = ""
+		local textIndex = 1
+
+		timer.delay(.01, true, function(self, handle)
+			textLabel = textLabel .. string.sub(text[order + 1], textIndex, textIndex)
+			textIndex = textIndex + 1
+			gui.set_text(gui.get_node("text"), textLabel)
+			if textIndex > #text[order + 1] then
+				timer.cancel(handle)
+				textDone = true
+			end
+		end)
+	elseif type(npc[order + 1] == "table") then
+		local temptemp = npc[order + 1]
 		index = index + 1
-		gui.set_text(gui.get_node("text"), textLabel)
-		if index > #text[order + 1] then
-			timer.cancel(handle)
-			textDone = true
+		if temptemp[1] == 1 then
+			gui.set_text(gui.get_node("name"), temptemp[2])
+			setText(npc, index)
 		end
-	end)
+
+	end
 end
 
 function on_message(self, message_id, message, sender)
@@ -60,6 +71,7 @@ function on_message(self, message_id, message, sender)
 		index = 1
 		pprint(message)
 		npc = npcs.getNpcs(message[1])
+		gui.set_text(gui.get_node("name"), npc[1])
 		setText(npc, index)
 		openText()
 	elseif message_id == hash("unable") and not unabled then
