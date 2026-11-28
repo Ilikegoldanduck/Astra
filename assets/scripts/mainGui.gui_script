@@ -6,6 +6,8 @@ local npcs = require("assets.scripts.npcs")
 local unabled = false
 local index = 1
 
+local textDone = false
+
 function openMenu()
 	gui.set(gui.get_node("menu"), "position.x", 150)
 	msg.post(".", "acquire_input_focus")
@@ -28,8 +30,20 @@ function closeText()
 end
 
 function setText(text, order)
+	textDone = false
 	gui.set_text(gui.get_node("name"), text[1])
-	gui.set_text(gui.get_node("text"), text[order + 1])
+	local textLabel = ""
+	local index = 1
+
+	timer.delay(.01, true, function(self, handle)
+		textLabel = textLabel .. string.sub(text[order + 1], index, index)
+		index = index + 1
+		gui.set_text(gui.get_node("text"), textLabel)
+		if index > #text[order + 1] then
+			timer.cancel(handle)
+			textDone = true
+		end
+	end)
 end
 
 function on_message(self, message_id, message, sender)
