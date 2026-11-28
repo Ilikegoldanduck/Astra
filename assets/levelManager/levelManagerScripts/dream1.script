@@ -10,7 +10,8 @@ local npcs = {
 	hash("/sign"),
 	hash("/sign1"),
 	hash("/sign2"),
-	hash("/sign3")
+	hash("/sign3"),
+	hash("/dream1")
 }
 
 local sceneChange = false

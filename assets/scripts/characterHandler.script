@@ -180,12 +180,6 @@ function fixed_update(self, dt)
 		velocity.x = 0
 		velocity.y = 0
 		move(velocity)
-	elseif text then
-		if npcs.offNpc(false) then
-			text = false
-		else
-			text = true
-		end
 	elseif roll then
 		move(velocity * 3 * moveMulti)
 	else
@@ -246,9 +240,13 @@ function on_message(self, message_id, message, sender)
 		elseif message.group == hash("cutscene") and phase then
 			interact[1] = "cutscene"
 			interact[2] = message.other_id
+			msg.post(interact[2], "interact", {phase, interact})
+			text = true
 		end
 	elseif message_id == hash("text") then
 		text = message[1]
+	elseif message_id == hash("textDone") then
+		text = false
 	end
 end
 

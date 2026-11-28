@@ -24,7 +24,7 @@ end
 function closeText()
 	gui.set_enabled(gui.get_node("talking"), false)
 	msg.post(".", "release_input_focus")
-	npcs.offNpc(true)
+	msg.post("/player#characterHandler", "textDone")
 end
 
 function setText(text, order)
@@ -44,6 +44,7 @@ function on_message(self, message_id, message, sender)
 		pprint(message)
 		mode = 2
 		index = 1
+		pprint(message)
 		npc = npcs.getNpcs(message[1])
 		setText(npc, index)
 		openText()

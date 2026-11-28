@@ -102,6 +102,7 @@ embedded_instances {
   "mask: \\\"fog\\\"\\n"
   "mask: \\\"normalWall\\\"\\n"
   "mask: \\\"astralWall\\\"\\n"
+  "mask: \\\"cutscene\\\"\\n"
   "embedded_collision_shape {\\n"
   "  shapes {\\n"
   "    shape_type: TYPE_SPHERE\\n"
