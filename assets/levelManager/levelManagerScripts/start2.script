@@ -22,7 +22,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			hash("/thing")
+			self.interact_id[hash("/thing")]
 		}
 
 		for i, v in ipairs(npcs) do
