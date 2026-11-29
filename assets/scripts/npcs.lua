@@ -2,7 +2,7 @@ local npcs = {}
 
 local doorsIndex = 0
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy
 local npcTable = {
     [hash("/dream1")] = {"Me", "Where am I?", "This.. seems familiar..?"},
     [hash("/sign")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "idk, uhh have fun :p"},
@@ -18,10 +18,10 @@ local npcTable = {
     [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},
     [hash("/door1")] = {"Door", "My home", {4, "click"}, {3, {"start1", 2}}},
     [hash("/doors")] = {{"Door", "Not my home."}, {"Door", "It's a door."}, {"Door", "I think someone's home."}, {"Door", "Why am I checking these doors?"}, {"Door", "I need to go to school, not check thesse doors."}, {"Door", "Another door"}},
-    [hash("/Trevor")] = {"Trevor", "Good morning!"},
+    [hash("/Trevor")] = {"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}},
     [hash("/start3FlowerVase")] = {"Flowers", "They were given to Trevor by May."},
     --The wall that is Start4 
-    [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave", 0}}}},
+    [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave", 0}}}}, 
     [hash("/Botanica")] = {"Shop?", "I live here"},
     [hash("/School")] = {"Apartment", "I live here"}
 }

@@ -6,6 +6,9 @@ local npcs = require("assets.scripts.npcs")
 local unabled = false
 local index = 1
 
+local onChoice = false
+local choice = 1
+
 local textDone = false
 
 function openMenu()
@@ -29,7 +32,33 @@ function closeText()
 	msg.post("/player#characterHandler", "textDone")
 end
 
+function choiceTime(c)
+	choice = c
+	pprint(choice)
+	if choice == 1 then
+		gui.set_position(gui.get_node("choice1"), vmath.vector3(-250, 10, 0))
+		gui.set_position(gui.get_node("choice2"), vmath.vector3(250, 0, 0))
+	elseif choice == 2 then
+		gui.set_position(gui.get_node("choice1"), vmath.vector3(-250, 0, 0))
+		gui.set_position(gui.get_node("choice2"), vmath.vector3(250, 10, 0))
+	end
+end
+
+function confirmChoice()
+	onChoice = false
+	local temptemp = npc[index + 1][2][choice][2]
+	if temptemp then
+		onText()
+	else
+		closeText()
+	end
+end
+
 function setText(text, order)
+	gui.set_visible(gui.get_node("name"), true)
+	gui.set_visible(gui.get_node("text"), true)
+	gui.set_visible(gui.get_node("choice1"), false)
+	gui.set_visible(gui.get_node("choice2"), false)
 	if type(npc[order + 1]) == "string" then
 		textDone = false
 		local textLabel = ""
@@ -71,6 +100,15 @@ function setText(text, order)
 			msg.post("/soundHandler#soundHandler", "playSound", {temptemp[2]})
 			index = index + 1
 			setText(npc, index)
+		elseif temptemp[1] == 5 then
+			onChoice = true
+			gui.set_visible(gui.get_node("name"), false)
+			gui.set_visible(gui.get_node("text"), false)
+			gui.set_visible(gui.get_node("choice1"), true)
+			gui.set_visible(gui.get_node("choice2"), true)
+
+			gui.set_text(gui.get_node("choice1"), temptemp[2][1][1])
+			gui.set_text(gui.get_node("choice2"), temptemp[2][2][1])
 		end
 	end
 end
@@ -108,7 +146,15 @@ function on_input(self, action_id, action)
 			closeMenu()
 		end
 	elseif mode == 2 then
-		if action_id == hash("action1") and action.pressed and textDone then
+		pprint(action_id)
+		pprint(onChoice)
+		if onChoice then
+			if action_id == hash("left") and action.pressed then
+				choiceTime(1)
+			elseif action_id == hash("right") and action.pressed then
+				choiceTime(2)
+			end
+		elseif action_id == hash("action1") and action.pressed and textDone then
 			index = index + 1
 			if index ~= #npc then
 				setText(npc, index)

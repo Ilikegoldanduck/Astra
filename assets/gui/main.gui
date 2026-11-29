@@ -119,6 +119,56 @@ nodes {
 }
 nodes {
   position {
+    x: -250.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 225.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "-text-"
+  font: "pixelify"
+  id: "choice1"
+  parent: "talking"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
+    x: 250.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 200.0
+    y: 100.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "-text-"
+  font: "pixelify"
+  id: "choice2"
+  parent: "talking"
+  inherit_alpha: true
+  visible: false
+}
+nodes {
+  position {
     x: 480.0
     y: 530.0
   }
