@@ -3,13 +3,14 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/Trevor")
+	hash("/Trevor"),
+	hash("/start3FlowerVase")
 }
 
 local sceneChange = false
 
 function init(self)
-	sceneChange = false
+
 end
 
 function on_message(self, message_id, message, sender)

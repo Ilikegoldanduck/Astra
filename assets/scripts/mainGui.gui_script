@@ -67,6 +67,10 @@ function setText(text, order)
 			setText(npc, index)
 		elseif temptemp[1] == 3 then
 			msg.post("/player#characterHandler", "teleport", temptemp[2])
+		elseif temptemp[1] == 4 then
+			msg.post("/soundHandler#soundHandler", "playSound", {temptemp[4]})
+			index = index + 1
+			setText(npc, index)
 		end
 	end
 end
