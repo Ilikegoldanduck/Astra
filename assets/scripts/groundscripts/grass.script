@@ -1,5 +1,7 @@
 function on_message(self, message_id, message, sender)
 	if message_id == hash("playSound") then
-		msg.post("Main://soundHandler#soundHandler", "playSound", {"grassFootsteps"})
+		msg.post("main:/soundHandler#soundHandler", "playSound", {"grassFootsteps"})
+	elseif message_id == hash("endSound") then
+		msg.post("main:/soundHandler#soundHandler", "endSound", {"grassFootsteps"})
 	end
 end

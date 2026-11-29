@@ -28,21 +28,11 @@ function fixed_update(self, dt)
 end
 
 function on_message(self, message_id, message, sender)
+	pprint(message)
 	if message_id == hash("playSound") then
-		if message[1] == "footsteps" then
-			if not footstepsPlaying then
-				footstepsPlaying = true
-				sound.play("#" .. message[1])
-				timer.delay(.5, false, function()
-					sound.stop("#" .. message[1])
-					footstepsPlaying = false
-				end)
-			end
-		else
-			sound.play("#" .. msesage[1])
-		end
+		sound.play("#" .. message[1])
 	elseif message_id == hash("endSound") then
-
+		sound.stop("#" .. message[1])
 	end
 end
 

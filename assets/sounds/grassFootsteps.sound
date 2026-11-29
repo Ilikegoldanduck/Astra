@@ -1,4 +1,3 @@
 sound: "/assets/sounds/joentnt-walk-on-grass-1-291984.wav"
-looping: 1
 gain: 0.1
-speed: 1.3
+speed: 1.1
