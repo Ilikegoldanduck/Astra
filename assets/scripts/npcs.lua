@@ -15,11 +15,11 @@ local npcTable = {
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {"Bed", "I sleep there."},
     [hash("/stool")] = {"Stool", "Uncomfortable"},
-    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"}, 
+    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},
     [hash("/door1")] = {"Door", "My home", {4, "click"}, {3, {"start1", 2}}},
     [hash("/doors")] = {{"Door", "Not my home."}, {"Door", "It's a door."}, {"Door", "I think someone's home."}, {"Door", "Why am I checking these doors?"}, {"Door", "I need to go to school, not check thesse doors."}, {"Door", "Another door"}},
     [hash("/Trevor")] = {"Trevor", "Good morning!"},
-    [hash("/start3FlowerVase")] = {"Flowers", "They were given to Trevor by May.", "Really pretty."}
+    [hash("/start3FlowerVase")] = {"Flowers", "They were given to Trevor by May."}
 }
 
 function npcs.offNpc(toggle)

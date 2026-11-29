@@ -20,7 +20,19 @@ Install Instructions:
 
 ## Week 6:
 
-
+Added:
+   - SFX:
+      - Footstep Sounds
+      - Interaction Sounds
+      - Astral Sounds
+   - Levels:
+      - 3 New Levels:
+         - Start1: Bedroom
+         - Start2: Hallway
+         - Start3: Bar
+   - Gui has a small remake
+      - Gui effects added
+   - 
 
 ## Week 4:
 
