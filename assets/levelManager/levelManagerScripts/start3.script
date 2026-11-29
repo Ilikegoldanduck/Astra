@@ -1,0 +1,35 @@
+go.property("interact_id", hash(""))
+
+local interactables
+
+local npcs = {
+	hash("/Trevor")
+}
+
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+			self.interact_id[hash("/thing")],
+			self.interact_id[hash("/thing1")]
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
+	elseif message_id == hash("touched") then
+		if sender.path == interactables[1] and not sceneChange then
+			sceneChange = true
+			msg.post("main:/gameHandler#gameHandler", "load", {"start2", 1})
+		elseif sender.path == interactables[2] and not sceneChange then
+			sceneChange = true
+			msg.post("main:/gameHandler#gameHandler", "load", {"start4"})
+		end
+	end
+end
