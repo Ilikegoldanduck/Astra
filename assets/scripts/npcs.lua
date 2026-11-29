@@ -1,5 +1,7 @@
 local npcs = {}
 
+local doorsIndex = 0
+
 --Effects ig: 1. change name, 2. Shakey Shakey
 local npcTable = {
     [hash("/dream1")] = {"Me", "Where am I?", "This.. seems familiar..?"},
@@ -13,24 +15,27 @@ local npcTable = {
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {"Bed", "I sleep there."},
     [hash("/stool")] = {"Stool", "Uncomfortable"},
-    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},
+    [hash("/wardrobe")] = {"Wardrobe", "I only own purple"}, 
     [hash("/door1")] = {"Door", "My home", {3, {"start1", 2}}},
-    [hash("/door2")] = {"Door", "My neighbors home"},
-    [hash("/door3")] = {"Door", "IT's a door"},
-    [hash("/door4")] = {"Door", "I think someone's home"},
-    [hash("/door5")] = {"Door", "Why am I checking these doors?"},
-    [hash("/door6")] = {"Door", "Another door"},
-    [hash("/door7")] = {"Door", "I need to go to school"}
+    [hash("/doors")] = {{"Door", "Not my home."}, {"Door", "It's a door."}, {"Door", "I think someone's home."}, {"Door", "Why am I checking these doors?"}, {"Door", "I need to go to school, not check thesse doors."}, {"Door", "Another door"}}
 }
 
 function npcs.offNpc(toggle)
     local temp = offNpc
     offNpc = toggle
+    
     return temp
 end
 
-function npcs.getNpcs(npc) 
-    return npcTable[npc]
+function npcs.getNpcs(npc)
+    if npc == hash("/doors") then
+        if doorsIndex ~= #npcTable[hash("/doors")] then
+            doorsIndex = doorsIndex + 1
+        end
+        return npcTable[npc][doorsIndex]
+    else
+        return npcTable[npc]
+    end
 end
 
 return npcs

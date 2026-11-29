@@ -4,12 +4,7 @@ local interactables
 
 local npcs = {
 	hash("/door1"),
-	hash("/door2"),
-	hash("/door3"),
-	hash("/door4"),
-	hash("/door5"),
-	hash("/door6"),
-	hash("/door7")
+	hash("/doors")
 }
 
 local sceneChange = false

@@ -46,7 +46,6 @@ function on_message(self, message_id, message, sender)
 				end
 				onTitle = false
 			end
-			pprint(message)
 			if message[2] then
 				if message[1] == "start1" then
 					msg.post(ids[hash("/start1")], "disable")
