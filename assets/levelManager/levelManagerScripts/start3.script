@@ -2,6 +2,8 @@ go.property("interact_id", hash(""))
 
 local interactables
 
+local map = nil
+
 local npcs = {
 	hash("/Trevor"),
 	hash("/start3FlowerVase")
@@ -10,7 +12,23 @@ local npcs = {
 local sceneChange = false
 
 function init(self)
-
+	timer.delay(.1, true, function(self, handle)
+		if map then
+			timer.cancel(handle)
+			timer.delay(2, true, function()
+				sprite.play_flipbook(map, "1")
+				timer.delay(.8, false, function()
+					sprite.play_flipbook(map, "2")
+				end)
+				timer.delay(1, false, function()
+					sprite.play_flipbook(map, "3")
+				end)
+				timer.delay(1.8, false, function()
+					sprite.play_flipbook(map, "4")
+				end)
+			end)
+		end
+	end)
 end
 
 function on_message(self, message_id, message, sender)
@@ -24,12 +42,16 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
+
+		map = self.interact_id[hash("/go#sprite")]
+
+		pprint(map)
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start2", 1})
 		elseif sender.path == interactables[2] and not sceneChange then
-			sceneChange = true
+			sceneChange = true 
 			msg.post("main:/gameHandler#gameHandler", "load", {"start4"})
 		end
 	end

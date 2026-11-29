@@ -13,7 +13,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("proxy_loaded") then
 		msg.post(sender, "enable")
 		prevProxy = sender
-	elseif message_id == hash("load") then
+	elseif message_id == hash("load") then 
 		if message[1] == "title" then
 			msg.post("/player#characterHandler", "inputs", {false})
 		end
@@ -50,6 +50,8 @@ function on_message(self, message_id, message, sender)
 				if message[1] == "start1" then
 					msg.post(ids[hash("/start1")], "disable")
 					go.set_position(vmath.vector3(120, -20, 0), "/player")
+				elseif message[1] == "start2" then
+					go.set_position(vmath.vector3(780, -20, 0), "/player")
 				end
 			else
 				go.set_position(vmath.vector3(), "/player")

@@ -3,11 +3,23 @@ tile_width: 64
 tile_height: 80
 collision_groups: "default"
 animations {
-  id: "anim"
+  id: "1"
   playback: PLAYBACK_NONE
   frames: 1
+}
+animations {
+  id: "2"
+  playback: PLAYBACK_NONE
   frames: 2
+}
+animations {
+  id: "3"
+  playback: PLAYBACK_NONE
   frames: 3
+}
+animations {
+  id: "4"
+  playback: PLAYBACK_NONE
   frames: 4
 }
 extrude_borders: 2
