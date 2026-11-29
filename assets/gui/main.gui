@@ -157,22 +157,6 @@ nodes {
   size_mode: SIZE_MODE_AUTO
 }
 nodes {
-  scale {
-    x: 3.0
-    y: 3.0
-  }
-  size {
-    x: 200.0
-    y: 100.0
-  }
-  type: TYPE_TEXT
-  text: "Hi! :D"
-  font: "pixelify"
-  id: "text1"
-  parent: "trans"
-  inherit_alpha: true
-}
-nodes {
   size {
     x: 200.0
     y: 100.0
