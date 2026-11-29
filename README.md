@@ -1,6 +1,6 @@
 # Astra
 
-This project was made for Terra week 4.
+
 
 Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with it.
 
@@ -14,6 +14,15 @@ Controls:
     - 'X' to roll
     - 'C' to open menu
     - 'space' to switch phases
+
+Install Instructions:
+ - Play in browser (via Itch.io)
+
+## Week 6:
+
+
+
+## Week 4:
 
 Puzzle mechanics:
  - Boxes: You can pick them up only in Normal
@@ -34,8 +43,5 @@ Forms:
     - In your normal form, well everything looks normal. You have no speed multi. You can interact with most puzzle mechanics
  - Astral:
     - In your astral form, everything should be purple. You will gain a 1.5x speed multi. You won't be able to interact with most puzzle mechanics.
-
-Install Instructions:
- - Play in browser (via Itch.io)
 
 ---

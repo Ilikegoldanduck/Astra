@@ -1,0 +1,5 @@
+function on_message(self, message_id, message, sender)  -- Reminder to find alternative sounds for these guys
+	if message_id == hash("playSound") then
+		msg.post("Main://soundHandler#soundHandler", "playSound", {"footsteps"})
+	end
+end
