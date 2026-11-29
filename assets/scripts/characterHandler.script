@@ -145,6 +145,9 @@ local function move(vel)
 			end
 		end
 		go.set_position(go.get_position() + vel)
+		if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 then
+			msg.post("/soundHandler#soundHandler", "playSound", {"footsteps"})
+		end
 		if pickup then
 			go.set_position(go.get_position() + offset, box)
 		end

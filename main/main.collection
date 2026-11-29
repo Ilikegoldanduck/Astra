@@ -157,3 +157,23 @@ embedded_instances {
   "}\n"
   ""
 }
+embedded_instances {
+  id: "soundHandler"
+  data: "components {\n"
+  "  id: \"soundHandler\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/soundHandler.script\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"chimes\"\n"
+  "  component: \"/assets/sounds/chimes.sound\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"click\"\n"
+  "  component: \"/assets/sounds/click.sound\"\n"
+  "}\n"
+  "components {\n"
+  "  id: \"footsteps\"\n"
+  "  component: \"/assets/sounds/footsteps.sound\"\n"
+  "}\n"
+  ""
+}

@@ -48,9 +48,9 @@ function setText(text, order)
 		end)
 	elseif type(npc[order + 1] == "table") then
 		local temptemp = npc[order + 1]
-		index = index + 1
 		if temptemp[1] == 1 then
 			gui.set_text(gui.get_node("name"), temptemp[2])
+			index = index + 1
 			setText(npc, index)
 		end
 
