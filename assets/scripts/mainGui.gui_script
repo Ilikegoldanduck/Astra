@@ -102,6 +102,7 @@ function setText(text, order)
 			setText(npc, index)
 		elseif temptemp[1] == 5 then
 			onChoice = true
+			
 			gui.set_visible(gui.get_node("name"), false)
 			gui.set_visible(gui.get_node("text"), false)
 			gui.set_visible(gui.get_node("choice1"), true)

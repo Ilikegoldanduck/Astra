@@ -26,13 +26,18 @@ Added:
       - Interaction Sounds
       - Astral Sounds
    - Levels:
-      - 3 New Levels:
+      - 4 New Levels:
          - Start1: Bedroom
          - Start2: Hallway
          - Start3: Bar
+         - Start4: City
    - Gui has a small remake
-      - Gui effects added
-   - 
+      - Gui effects added:
+         - Name change 
+         - Shaking 
+         - Moving between levels
+         - Play sounds
+         - Choice
 
 ## Week 4:
 
