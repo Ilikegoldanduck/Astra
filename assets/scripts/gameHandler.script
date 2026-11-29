@@ -20,7 +20,6 @@ function on_message(self, message_id, message, sender)
 		msg.post("/player#characterHandler", "forcedrop", {})
 		msg.post("/gui#main", "transition")
 		timer.delay(.5, false, function()
-			go.set_position(vmath.vector3(), "/player")
 			if onTitle then
 				msg.post(prevProxy, "unload")
 			else
@@ -32,7 +31,7 @@ function on_message(self, message_id, message, sender)
 				msg.post("#" .. message[1], "load")
 				onTitle = true
 			else
-				msg.post("/player#characterHandler", "inputs", {true})
+				msg.post("/player#characterHandler", "inputs", {true}) 
 				collectionfactory.unload("#collectionfactory")
 				collectionfactory.set_prototype("#collectionfactory", "/assets/levelManager/" .. message[1] .. ".collectionc")
 				ids = collectionfactory.create("#collectionfactory", vmath.vector3(0, 0, 0))
@@ -46,6 +45,15 @@ function on_message(self, message_id, message, sender)
 					end
 				end
 				onTitle = false
+			end
+			pprint(message)
+			if message[2] then
+				if message[1] == "start1" then
+					msg.post(ids[hash("/start1")], "disable")
+					go.set_position(vmath.vector3(120, -20, 0), "/player")
+				end
+			else
+				go.set_position(vmath.vector3(), "/player")
 			end
 		end)
 	end

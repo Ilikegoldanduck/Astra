@@ -61,14 +61,16 @@ function setText(text, order)
 					end)
 				end)
 				temp = temp + 1
-				if temp == 5 then
+				if temp == temptemp[2] then
 					timer.cancel(handle)
 				end
 			end)
 			index = index + 1
-			setText(npc, index) 
+			setText(npc, index)
+		elseif temptemp[1] == 3 then
+			pprint(temptemp[2])
+			msg.post("/player#characterHandler", "teleport", temptemp[2])
 		end
-
 	end
 end
 

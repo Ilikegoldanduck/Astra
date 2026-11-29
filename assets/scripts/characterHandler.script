@@ -248,7 +248,10 @@ function on_message(self, message_id, message, sender)
 		text = message[1]
 	elseif message_id == hash("textDone") then
 		text = false
-		pprint(text)
+	elseif message_id == hash("teleport") then
+		text = false
+		pprint(message)
+		msg.post("gameHandler#gameHandler", "load", message)
 	end
 end
 

@@ -39,7 +39,7 @@ function on_message(self, message_id, message, sender)
 				end)
 			end
 		else
-			sound.play("#" .. message[1])
+			sound.play("#" .. msesage[1])
 		end
 	elseif message_id == hash("endSound") then
 
