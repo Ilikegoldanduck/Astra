@@ -145,7 +145,7 @@ local function move(vel)
 			end
 		end
 		go.set_position(go.get_position() + vel)
-		if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 then
+		if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 and phase then
 			msg.post("/soundHandler#soundHandler", "playSound", {"footsteps"})
 		end
 		if pickup then
@@ -254,6 +254,19 @@ end
 
 --inputTable 1 = up 2 = down 3 = left 4 = right
 
+function startChimes(self)
+	local delay = math.random() * .2 + .1
+	pprint(delay)
+	timer.delay(delay, false, function()
+		msg.post("/soundHandler#soundHandler", "playSound", {"chimes"})
+		if phase then
+			
+		else
+			startChimes(self)
+		end
+	end)
+end
+
 local actions = {hash("up"), hash("down"), hash("left"), hash("right"), hash("action1"), hash("action2"), hash("action3"), hash("phase")}
 
 function on_input(self, action_id, action)
@@ -332,6 +345,7 @@ function on_input(self, action_id, action)
 				particlefx.play("#trail")
 				go.set_position(vmath.vector3(0, 0, -1), "/go")
 				moveMulti = 1.5
+				startChimes()
 			end
 		else
 			msg.post("main:/gui#main", "unable", {})
