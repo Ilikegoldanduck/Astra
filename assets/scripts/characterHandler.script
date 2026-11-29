@@ -300,15 +300,19 @@ function on_input(self, action_id, action)
 				pickup = true
 				box = interact[2]
 				go.set_position(go.get_position() + offset, box)
+				msg.post("/soundHandler#soundHandler", "playSound", {"click"})
 				msg.post(box, "pickup", {pickup})
 			elseif interact[1] ~= "box" then
 				--Reminder to call msg.post("main:/gui#main", "talk", {interact}) from the script it calls rather than from here because some interactables don't have messages!
 				msg.post(interact[2], "interact", {phase, interact})
 				if interact[1] == "npc" then
 					text = true
+				else
+					msg.post("/soundHandler#soundHandler", "playSound", {"click"})
 				end
 			end
 		elseif pickup then
+			msg.post("/soundHandler#soundHandler", "playSound", {"click"})
 			dropBox() 
 		end
 		--talking/interact
