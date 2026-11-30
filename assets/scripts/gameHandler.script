@@ -6,7 +6,7 @@ function init(self)
 	onTitle = true
 end
 
-local prevProxy = ""
+local prevProxy = "" 
 local ids
 
 function on_message(self, message_id, message, sender)

@@ -24,7 +24,7 @@ embedded_instances {
   "}\\n"
   "\"\n"
   "  position {\n"
-  "    z: -1.0\n"
+  "    z: -0.1\n"
   "  }\n"
   "  scale {\n"
   "    x: 30.0\n"

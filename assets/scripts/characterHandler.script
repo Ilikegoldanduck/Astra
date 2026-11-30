@@ -186,6 +186,11 @@ end
 local inWall = false
 
 function fixed_update(self, dt)
+	if interact[1] == "npc" or interact[1] == "interact" then
+		msg.post("main:/gui#main", "interact", {true})
+	else
+		msg.post("main:/gui#main", "interact", {false})
+	end
 	if menu or text then
 		velocity.x = 0
 		velocity.y = 0
