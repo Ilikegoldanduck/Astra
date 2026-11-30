@@ -46,7 +46,7 @@ end
 
 function confirmChoice()
 	onChoice = false
-	local temptemp = npc[index + 1][2][choice][2]
+	local temptemp = npc[index + 1][2][choice]
 	if temptemp then
 		setText(temptemp, 1)
 	else 
@@ -96,6 +96,7 @@ function setText(text, order)
 			index = index + 1
 			setText(text, index)
 		elseif temptemp[1] == 3 then
+			closeText()
 			msg.post("/player#characterHandler", "teleport", temptemp[2])
 		elseif temptemp[1] == 4 then
 			msg.post("/soundHandler#soundHandler", "playSound", {temptemp[2]})

@@ -460,7 +460,7 @@ embedded_instances {
   children: "Apartment"
   children: "Botanica"
   children: "School"
-  children: "start1"
+  children: "end of map"
   data: "components {\n"
   "  id: \"handler\"\n"
   "  component: \"/assets/levelManager/levelManagerScripts/start4.script\"\n"
@@ -547,7 +547,7 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "start1"
+  id: "end of map"
   data: "components {\n"
   "  id: \"cutscene\"\n"
   "  component: \"/assets/scripts/interactScripts/cutscene.script\"\n"
