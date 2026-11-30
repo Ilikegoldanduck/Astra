@@ -24,8 +24,9 @@ Install Instructions:
 Added:
    - SFX:
       - Footstep Sounds
+         - Changes with ground material
       - Interaction Sounds
-      - Astral Sounds
+      - Astral Chimes Sounds
    - Levels:
       - 4 New Levels:
          - Start1: Bedroom

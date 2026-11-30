@@ -53,7 +53,7 @@ function confirmChoice()
 	local temptemp = npc[index + 1][2][choice]
 	if temptemp[2] then
 		setText(temptemp, 1)
-	else 
+	else
 		closeText()
 	end
 end
@@ -82,13 +82,13 @@ function setText(text, order)
 		if temptemp[1] == 1 then
 			gui.set_text(gui.get_node("name"), temptemp[2])
 			index = index + 1
-			setText(text, index) 
+			setText(text, index)
 		elseif temptemp[1] == 2 then
 			local temp = 1
 			timer.delay(.2, true, function(self, handle)
 				gui.animate(gui.get_node("talking"), "euler.z", 2, gui.EASING_LINEAR, .05, 0, function()
 					gui.animate(gui.get_node("talking"), "euler.z", -2, gui.EASING_LINEAR, .1, 0, function()
-						gui.animate(gui.get_node("talking"), "euler.z", 0, gui.EASING_LINEAR, .05, 0)	
+						gui.animate(gui.get_node("talking"), "euler.z", 0, gui.EASING_LINEAR, .05, 0)
 					end)
 				end)
 				temp = temp + 1
@@ -136,9 +136,13 @@ function on_message(self, message_id, message, sender)
 		setText(npc, index)
 	elseif message_id == hash("unable") and not unabled then
 		unabled = true
-		gui.animate(gui.get_node("unable"), "color.w", 1, gui.EASING_LINEAR, .5, 0, function()
-			unabled = false
-		end, gui.PLAYBACK_ONCE_PINGPONG)
+		gui.animate(gui.get_node("unable"), "color.w", 1, gui.EASING_LINEAR, .4, 0, function()
+			timer.delay(.2, false, function()
+				gui.animate(gui.get_node("unable"), "color.w", 0, gui.EASING_LINEAR, .4, 0, function()
+					unabled = false
+				end)
+			end)
+		end)
 	elseif message_id == hash("interact") and not (mode == 2 or mode == 1) then
 		gui.set_visible(gui.get_node("interact"), message[1])
 	elseif message_id == hash("transition") then
