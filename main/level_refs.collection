@@ -38,5 +38,11 @@ embedded_instances {
   "  data: \"collection: \\\"/assets/levelManager/start3.collection\\\"\\n"
   "\"\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"start4\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/assets/levelManager/start4.collection\\\"\\n"
+  "\"\n"
+  "}\n"
   ""
 }
