@@ -45,6 +45,10 @@ Added:
       - Typewriter effect for talking
       - Cutscenes: Just npcs without pressing 'Z'
 
+Fixes:
+   - Teleboxes now won't clip into normal walls
+   - Fix to softlocking in Non-Astral areas
+
 Other changes:
    - Changed Astra to use collection factories rather than collection proxies
 
