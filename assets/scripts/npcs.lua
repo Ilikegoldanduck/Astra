@@ -30,7 +30,7 @@ local npcTable = {
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
     [hash("/Botanica")] = {"May's Shop", "Should I take a visit?", {5, {{"Yeah", {"Wait this doesn't work"}}, {"Maybe later."}}}},
     [hash("/end of map")] = {"Dev", "Hi! Uhhh just to let you know, the map ends here :p"},
-    [hash("/School")] = {"School", "That's school", "Should I go inside?", {5, {{"Yeah", {3, {"School"}}}, {"Maybe later."}}}} 
+    [hash("/School")] = {"School", "That's school", "Should I go inside?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}} 
 }
 
 function npcs.offNpc(toggle)

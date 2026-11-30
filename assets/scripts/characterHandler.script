@@ -154,7 +154,6 @@ local function dropBox(override)
 						pickup = false
 						go.set_position(go.get_position() + boxVel, box)
 						msg.post(box, "pickup", {pickup})
-						pprint(go.get_position(box))
 						box = nil
 						break
 					end
