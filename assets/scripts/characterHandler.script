@@ -130,6 +130,15 @@ local function dropBox(override)
 					end
 				end
 			else
+				if (override or lastInput) == "left" then
+					boxVel.x = -32
+				elseif (override or lastInput) == "down" then
+					boxVel.y = -32
+				elseif (override or lastInput) == "up" then
+					boxVel.y = 32
+				else
+					boxVel.x = 32
+				end
 				for i, v in ipairs({-1, 1}) do
 					if boxVel.x == 0 then
 						boxVel.x = 32*v
@@ -138,12 +147,16 @@ local function dropBox(override)
 					end
 
 					local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")})
-					local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")})
 
-					pprint(bCheck)
-
-					if not pCheck then
-						pprint(pCheck)
+					if bCheck then
+						
+					else
+						pickup = false
+						go.set_position(go.get_position() + boxVel, box)
+						msg.post(box, "pickup", {pickup})
+						pprint(go.get_position(box))
+						box = nil
+						break
 					end
 				end
 			end
