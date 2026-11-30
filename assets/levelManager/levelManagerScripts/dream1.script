@@ -7,7 +7,6 @@ local wall3 = {false, false}
 local interactables
 
 local npcs = {
-	hash("/sign"),
 	hash("/sign1"),
 	hash("/sign2"),
 	hash("/sign3"),

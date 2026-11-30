@@ -45,7 +45,6 @@ function on_message(self, message_id, message, sender)
 		end
 
 		map = self.interact_id[hash("/go")]
-		pprint(map)
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			sceneChange = true

@@ -46,7 +46,7 @@ end
 function confirmChoice()
 	onChoice = false
 	local temptemp = npc[index + 1][2][choice]
-	if temptemp then
+	if temptemp[2] then
 		setText(temptemp, 1)
 	else 
 		closeText()
