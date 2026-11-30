@@ -31,7 +31,7 @@ Added:
          - Start1: Bedroom
          - Start2: Hallway
          - Start3: Bar
-         - Start4: City
+         - Start4: City (Not finished)
    - Gui has a small remake
       - Gui effects added:
          - Name change 

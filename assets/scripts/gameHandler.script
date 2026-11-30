@@ -36,7 +36,6 @@ function on_message(self, message_id, message, sender)
 				collectionfactory.set_prototype("#collectionfactory", "/assets/levelManager/" .. message[1] .. ".collectionc")
 				ids = collectionfactory.create("#collectionfactory", vmath.vector3(0, 0, 0))
 				local target_id = ids[hash("/interactables")]
-
 				for _, v in pairs(ids) do
 					if v ~= target_id then
 						msg.post(v, "set_interact_id", {interact_id = target_id})
