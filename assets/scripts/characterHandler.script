@@ -98,9 +98,9 @@ local function dropBox(override)
 		else
 			boxVel.x = 32
 		end
-		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")})
-		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")})
-		if bCheck and bCheck.id ~= wallHashes[2] then
+		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
+		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("normalWall")})
+		if bCheck and bCheck.id ~= wallHashes[2] then 
 			boxVel.x = boxVel.x * bCheck.fraction
 			boxVel.y = boxVel.y * bCheck.fraction
 		else
@@ -117,7 +117,7 @@ local function dropBox(override)
 				end
 				if pickup then
 					for i, v in ipairs(corners) do
-						bCheck = physics.raycast(go.get_position(), go.get_position() + (v * 32), {hash("wall")})
+						bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
 						if bCheck then
 
 						else
@@ -146,8 +146,8 @@ local function dropBox(override)
 						boxVel.y = 32*v
 					end
 
-					local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")})
-
+					local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
+					
 					if bCheck then
 						
 					else
