@@ -25,6 +25,7 @@ Added:
    - SFX:
       - Footstep Sounds
          - Changes with ground material
+         - There's grass, wood, and stone
       - Interaction Sounds
       - Astral Chimes Sounds
    - Levels:
@@ -39,8 +40,13 @@ Added:
          - Shaking
          - Moving between levels
          - Play sounds
-         - Choice
+         - Choices while talking
          - Moving the textbox
+      - Typewriter effect for talking
+      - Cutscenes: Just npcs without pressing 'Z'
+
+Other changes:
+   - Changed Astra to use collection factories rather than collection proxies
 
 ## Week 4:
 

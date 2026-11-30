@@ -53,6 +53,8 @@ function on_message(self, message_id, message, sender)
 					go.set_position(vmath.vector3(780, -20, 0), "/player")
 				elseif message[1] == "start3" then
 					go.set_position(vmath.vector3(190, -20, 0), "/player")
+				elseif message[1] == "start4" then
+					--Ok so there'll be like two of them here (1 is from Botanica thing, 2 is from the school) This is happening next week
 				end
 			else
 				go.set_position(vmath.vector3(), "/player")

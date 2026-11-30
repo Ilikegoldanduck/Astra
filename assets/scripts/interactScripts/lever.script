@@ -6,13 +6,10 @@ go.property("interact_id", hash(""))
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
-		pprint(message.interact_id)
 		self.interact_id = message.interact_id
 	elseif message[1] and message_id == interactHash then
 		self.flipped = not self.flipped
 		local url = msg.url(nil, self.interact_id, "handler")
-		pprint(url)
-		pprint("hit")
 		msg.post(url, "interact", {self.flipped})
 		if self.flipped then
 			sprite.play_flipbook(".", "leverUp")

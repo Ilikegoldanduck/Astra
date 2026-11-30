@@ -12,7 +12,7 @@ local npcs = {
 local sceneChange = false
 
 function init(self)
-	
+	sceneChange = false
 end
 
 function on_message(self, message_id, message, sender)
@@ -28,9 +28,6 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			
-		elseif sender.path == interactables[2] and not sceneChange then
-			sceneChange = true 
-			msg.post("main:/gameHandler#gameHandler", "load", {"school"})
 		end
 	end 
 end

@@ -60,9 +60,9 @@ nodes {
     z: 0.0
   }
   type: TYPE_TEXT
-  text: "click here to go \n"
-  "to dev world\n"
-  "(Doesn\'t work)"
+  text: "I think \n"
+  "this goes \n"
+  "to start1"
   font: "pixelify"
   id: "text1"
   parent: "play1"

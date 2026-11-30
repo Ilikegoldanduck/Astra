@@ -12,6 +12,7 @@ local npcs = {
 local sceneChange = false
 
 function init(self)
+	sceneChange = false
 	timer.delay(.1, true, function(self, handle)
 		if map then
 			timer.cancel(handle)
