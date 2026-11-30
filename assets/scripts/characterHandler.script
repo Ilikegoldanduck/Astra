@@ -100,9 +100,12 @@ local function dropBox(override)
 		end
 		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
 		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("normalWall")})
+		
+		pprint(bCheck)
+
 		if bCheck and bCheck.id ~= wallHashes[2] then 
-			boxVel.x = boxVel.x * bCheck.fraction
-			boxVel.y = boxVel.y * bCheck.fraction
+			boxVel.x = boxVel.x * bCheck.fraction + (bCheck.normal.x * 16)
+			boxVel.y = boxVel.y * bCheck.fraction + (bCheck.normal.y * 16)
 		else
 			override2 = true
 		end
