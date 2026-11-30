@@ -16,6 +16,8 @@ local handler = require("assets.scripts.handler")
 
 local ground = nil
 
+local window
+
 -- true = normal false = astral
 local phase = true
 
@@ -29,6 +31,8 @@ local inputTable = {
 	false,
 	false
 }
+
+local area = ""
 
 local lastInput = "down"
 local currAnim = ""
@@ -52,6 +56,22 @@ local function changeAnim(input)
 	elseif not phase then
 
 	end
+end
+
+local areaTable = { -- Uhm I think this is like a thingy thing where if the area is in the table, you won't get a Astral notif
+	"start1",
+	"start2",
+	"start3",
+	"start4"
+}
+
+local function checkArea()
+	for i, v in ipairs(areaTable) do
+		if v == area then
+			return false
+		end
+	end
+	return true
 end
 
 local boxVel = vmath.vector3()
@@ -268,6 +288,8 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("teleport") then
 		text = false
 		msg.post("gameHandler#gameHandler", "load", message)
+	elseif message_id == hash("area") then
+		area = message[1]
 	end
 end
 
@@ -370,7 +392,9 @@ function on_input(self, action_id, action)
 				startChimes()
 			end
 		else
-			msg.post("main:/gui#main", "unable", {})
+			if checkArea() then
+				msg.post("main:/gui#main", "unable", {})
+			end
 		end
 		--phase switch
 	end	

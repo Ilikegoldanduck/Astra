@@ -12,26 +12,29 @@ local choice = 1
 local textDone = false
 
 function openMenu()
+	mode = 1
 	gui.set(gui.get_node("menu"), "position.x", 150)
 	msg.post(".", "acquire_input_focus")
 end
 
 function closeMenu()
+	mode = 0
 	msg.post(".", "release_input_focus")
 	gui.set(gui.get_node("menu"), "position.x", -150)
-	mode = 0
 end
 
 function openText()
+	mode = 2
+	index = 1
 	gui.set_enabled(gui.get_node("talking"), true)
 	msg.post(".", "acquire_input_focus")
 end
 
 function closeText()
+	mode = 0
 	gui.set_enabled(gui.get_node("talking"), false)
 	msg.post(".", "release_input_focus")
 	msg.post("/player#characterHandler", "textDone")
-	mode = 0
 end
 
 function choiceTime(c)
@@ -120,28 +123,23 @@ function setText(text, order)
 end
 
 function on_message(self, message_id, message, sender)
-	pprint(mode)
 	if message_id == hash("menu") then
 		if message[1] then
-			mode = 1
 			openMenu()
 		else
 			closeMenu()
 		end
 	elseif message_id == hash("talk") then
-		mode = 2
-		index = 1
+		openText()
 		npc = npcs.getNpcs(message[1])
 		gui.set_text(gui.get_node("name"), npc[1])
 		setText(npc, index)
-		openText()
 	elseif message_id == hash("unable") and not unabled then
 		unabled = true
 		gui.animate(gui.get_node("unable"), "color.w", 1, gui.EASING_LINEAR, .5, 0, function()
 			unabled = false
 		end, gui.PLAYBACK_ONCE_PINGPONG)
 	elseif message_id == hash("interact") and not (mode == 2 or mode == 1) then
-		pprint("s")
 		gui.set_visible(gui.get_node("interact"), message[1])
 	elseif message_id == hash("transition") then
 		gui.set(gui.get_node("trans"), "position.y", 960)

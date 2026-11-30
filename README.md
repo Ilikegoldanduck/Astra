@@ -34,11 +34,12 @@ Added:
          - Start4: City (Not finished)
    - Gui has a small remake
       - Gui effects added:
-         - Name change 
-         - Shaking 
+         - Name change
+         - Shaking
          - Moving between levels
          - Play sounds
          - Choice
+         - Moving the textbox
 
 ## Week 4:
 

@@ -57,7 +57,7 @@ function on_message(self, message_id, message, sender)
 			else
 				go.set_position(vmath.vector3(), "/player")
 			end
-			--Next steps: Create specific ground scripts to send messages on what ground they are (grass creates grass footsteps stone creates stone footsteps etc etc)
+			msg.post("/player#characterHandler", "area", message) 
 		end)
 	end
 end
