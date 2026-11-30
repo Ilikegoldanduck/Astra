@@ -22,11 +22,11 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message.interact_id
 	elseif message_id == hash("contact_point_response") then
 		local url = msg.url(nil, message.other_id, "box")
-		if not self.pressed then
-			msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
-			self.pressed = true
-		end
 		if not go.get(url, "pickup") then
+			if not self.pressed then
+				msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
+				self.pressed = true
+			end
 			self.held = true
 		end
 	end
