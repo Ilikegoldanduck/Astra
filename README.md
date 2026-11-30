@@ -1,10 +1,8 @@
 # Astra
 
-
-
 Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with it.
 
-There's only two levels at the moment and a dev testing environment. 
+There's only six levels with two puzzle levels and four environmental levels at the moment. 
 Bugs may occur. 
 
 Controls:
@@ -12,14 +10,16 @@ Controls:
     - Arrow keys
  - Action keys:
     - 'Z' to interact
-    - 'X' to roll
-    - 'C' to open menu
-    - 'Space' to switch phases
+    - 'X' to dash
+    - 'C' to open/close menu
+    - 'Space' to switch to the Astral/Normal phase
 
 Install Instructions:
  - Play in browser (via Itch.io)
 
 ## Week 6:
+
+Basically just environmental updates (barely any gameplay)
 
 Added:
    - SFX:
@@ -30,13 +30,13 @@ Added:
       - Astral Chimes Sounds
    - Levels:
       - 4 New Levels:
-         - Start1: Bedroom
+         - Start1: Apartment room
          - Start2: Hallway
-         - Start3: Bar
+         - Start3: Apartment entrance
          - Start4: City (Not finished)
    - Gui has a small remake
       - Gui effects added:
-         - Name change
+         - Name changing
          - Shaking
          - Moving between levels
          - Play sounds
@@ -53,6 +53,8 @@ Other changes:
    - Changed Astra to use collection factories rather than collection proxies
 
 ## Week 4:
+
+Basically the tutorial things.
 
 Puzzle mechanics:
  - Boxes: You can pick them up only in Normal
