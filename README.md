@@ -8,12 +8,13 @@ There's only two levels at the moment and a dev testing environment.
 Bugs may occur. 
 
 Controls:
- - Movement: Arrow keys
+ - Movement: 
+    - Arrow keys
  - Action keys:
     - 'Z' to interact
     - 'X' to roll
     - 'C' to open menu
-    - 'space' to switch phases
+    - 'Space' to switch phases
 
 Install Instructions:
  - Play in browser (via Itch.io)

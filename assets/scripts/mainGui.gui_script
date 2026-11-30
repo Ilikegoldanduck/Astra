@@ -34,7 +34,6 @@ end
 
 function choiceTime(c)
 	choice = c
-	pprint(choice)
 	if choice == 1 then
 		gui.set_position(gui.get_node("choice1"), vmath.vector3(-250, 10, 0))
 		gui.set_position(gui.get_node("choice2"), vmath.vector3(250, 0, 0))
@@ -59,7 +58,6 @@ function setText(text, order)
 	gui.set_visible(gui.get_node("text"), true)
 	gui.set_visible(gui.get_node("choice1"), false)
 	gui.set_visible(gui.get_node("choice2"), false)
-	pprint(text[order + 1])
 	if type(text[order + 1]) == "string" then
 		textDone = false
 		local textLabel = ""

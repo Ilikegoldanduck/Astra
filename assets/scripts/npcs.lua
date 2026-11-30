@@ -1,8 +1,9 @@
 local npcs = {}
 
 local doorsIndex = 0
+local TrevorIndex = 0
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. 
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Inventory I guess..?
 local npcTable = {
     [hash("/dream1")] = {"Me", "Where am I?", "This.. seems familiar..?"},
     [hash("/sign")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "idk, uhh have fun :p"},
@@ -16,16 +17,16 @@ local npcTable = {
     [hash("/bed")] = {"Bed", "I sleep there."},
     [hash("/stool")] = {"Stool", "Uncomfortable"},
     [hash("/wardrobe")] = {"Wardrobe", "I only own purple"},
-    [hash("/door1")] = {"Door", "My home", {4, "click"}, {3, {"start1", 2}}},
+    [hash("/door1")] = {"Door", "My home", "Should I go inside?", {5, {{"Enter", {3, {"start1", 1}}}, {"Stay"}}}},
     [hash("/doors")] = {{"Door", "Not my home."}, {"Door", "It's a door."}, {"Door", "I think someone's home."}, {"Door", "Why am I checking these doors?"}, {"Door", "I need to go to school, not check thesse doors."}, {"Door", "Another door"}},
-    [hash("/Trevor")] = {"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}},
-    [hash("/start3FlowerVase")] = {"Flowers", "They were given to Trevor by May."},
+    [hash("/Trevor")] = {{"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}}, {"Trevor", "Can you believe it?", "You're still the only customer.", "Buisness sucks nowadayas"}, {"Trevor", "Don't you have to go?", "See you later!"}},
+    [hash("/start3FlowerVase")] = {"Flowers", "They were given to Trevor by May."}, 
     --The wall that is Start4 
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}}, 
-    [hash("/Botanica")] = {"Shop?", "I live here"},
-    [hash("/end of map")] = {"Dev", "Hi! Uhhh just to let you know, the map ends here :p"},
-    [hash("/School")] = {"Apartment", "I live here"}
-}
+    [hash("/Botanica")] = {"May's Shop", "Should I take a visit?", {5, {{"Yeah", {3, {"Botanica"}}}, {"Maybe later."}}}}, 
+    [hash("/end of map")] = {"Dev", "Hi! Uhhh just to let you know, the map ends here :p"}, 
+    [hash("/School")] = {"School", "That's school", "Should I go inside?", {5, {{"Yeah", {3, {"School"}}}, {"Maybe later."}}}} 
+} 
 
 function npcs.offNpc(toggle)
     local temp = offNpc
@@ -34,12 +35,17 @@ function npcs.offNpc(toggle)
     return temp
 end
 
-function npcs.getNpcs(npc)
+function npcs.getNpcs(npc) 
     if npc == hash("/doors") then
         if doorsIndex ~= #npcTable[hash("/doors")] then
             doorsIndex = doorsIndex + 1
         end
         return npcTable[npc][doorsIndex]
+    elseif npc == hash("/Trevor") then
+        if TrevorIndex ~= #npcTable[hash("/Trevor")] then
+            TrevorIndex = TrevorIndex + 1
+        end
+        return npcTable[npc][TrevorIndex]
     else
         return npcTable[npc]
     end

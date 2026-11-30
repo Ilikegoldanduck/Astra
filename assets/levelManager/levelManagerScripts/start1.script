@@ -31,4 +31,4 @@ function on_message(self, message_id, message, sender)
 			msg.post("main:/gameHandler#gameHandler", "load", {"start2"})
 		end
 	end
-end
+end 
