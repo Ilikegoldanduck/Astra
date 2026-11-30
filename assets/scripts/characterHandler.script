@@ -129,6 +129,23 @@ local function dropBox(override)
 						end
 					end
 				end
+			else
+				for i, v in ipairs({-1, 1}) do
+					if boxVel.x == 0 then
+						boxVel.x = 32*v
+					else
+						boxVel.y = 32*v
+					end
+
+					local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")})
+					local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")})
+
+					pprint(bCheck)
+
+					if not pCheck then
+						pprint(pCheck)
+					end
+				end
 			end
 		else
 			go.set_position(go.get_position() + boxVel, box)

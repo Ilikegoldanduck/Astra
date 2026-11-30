@@ -1,10 +1,14 @@
 go.property("held", false)
+go.property("pressed", false)
 
 go.property("interact_id", hash(""))
 
 function fixed_update(self, dt)
 	local url = msg.url(nil, self.interact_id, "handler")
 	msg.post(url, "plates", {self.held})
+	if not self.held then
+		self.pressed = false
+	end
 	self.held = false
 end
 
@@ -12,6 +16,10 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 	elseif message_id == hash("contact_point_response") then
+		if not self.pressed then
+			msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
+			self.pressed = true
+		end
 		self.held = true
 	end
 end
