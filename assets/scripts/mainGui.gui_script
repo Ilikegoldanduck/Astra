@@ -111,6 +111,8 @@ function setText(text, order)
 
 			gui.set_text(gui.get_node("choice1"), temptemp[2][1][1])
 			gui.set_text(gui.get_node("choice2"), temptemp[2][2][1])
+		elseif temptemp[1] == 6 then
+			gui.animate(gui.get_node("talking"), "position.y", 520, gui.EASING_LINEAR, 2, 0, nil, gui.PLAYBACK_ONCE_PINGPONG)
 		end
 	end
 end

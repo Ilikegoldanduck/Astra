@@ -9,7 +9,7 @@ local npcIndex = {
     [hash("/start3FlowerVase")] = 0
 }
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Probably like 
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Probably like idk moving up and down because silly
 local npcTable = {
     [hash("/dream1")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "You should also press \"Z\" to talk to interact things!", {1, "Me"}, "Where am I?", "This.. seems familiar..?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {5, {{"Yes I understand!"}, {"No i understand!"}}}},
     [hash("/sign1")] = {"Sign", "Did you know, \"Z\" can be used to interact with objects?", "Try it out on those levers behind you!"},
@@ -20,12 +20,12 @@ local npcTable = {
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "yes you heard that right."}},
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {{"Bed", "I sleep there."}, {"Bed", "Not now. I have school"}},
-    [hash("/stool")] = {"Stool", "Uncomfortable"},
-    [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 5}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},
+    [hash("/stool")] = {"Stool", "Uncomfortable"}, 
+    [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},
     [hash("/door1")] = {"Door", "My home", "Should I go inside?", {5, {{"Enter", {3, {"start1", 1}}}, {"Stay"}}}},
     [hash("/doors")] = {{"Door", "Not my home."}, {"Door", "It's a door."}, {"Door", "I think someone's home."}, {"Door", "Why am I checking these doors?"}, {"Door", "I need to go to school, not check thesse doors."}, {"Door", "Another door"}},
     [hash("/Trevor")] = {{"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}}, {"Trevor", "Can you believe it?", "You're still the only customer.", "Buisness sucks nowadayas"}, {"Trevor", "Don't you have to go?", "See you later!"}},
-    [hash("/start3FlowerVase")] = {{"Flowers", "They were given to Trevor by May."}, {"Flowers", "Pretty"}}
+    [hash("/start3FlowerVase")] = {{"Flowers", "They were given to Trevor by May."}, {"Flowers", "Pretty"}},
     --The wall that is Start4 
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
     [hash("/Botanica")] = {"May's Shop", "Should I take a visit?", {5, {{"Yeah", {3, {"Botanica"}}}, {"Maybe later."}}}},
