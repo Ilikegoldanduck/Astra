@@ -11,6 +11,7 @@ function on_message(self, message_id, message, sender)
 		self.flipped = not self.flipped
 		local url = msg.url(nil, self.interact_id, "handler")
 		msg.post(url, "interact", {self.flipped})
+		msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
 		if self.flipped then
 			sprite.play_flipbook(".", "leverUp")
 		else
