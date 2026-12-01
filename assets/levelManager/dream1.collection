@@ -1169,9 +1169,6 @@ embedded_instances {
   "\"\n"
   "}\n"
   ""
-  position {
-    y: -108.0
-  }
 }
 embedded_instances {
   id: "grassGround"
