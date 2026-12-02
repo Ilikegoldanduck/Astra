@@ -1,8 +1,10 @@
+go.property("interact_id", hash(""))
+
 function on_message(self, message_id, message, sender)
-	if message_id == hash("interact") then
-		local temp = physics.raycast(go.get_position(), go.get_position() + vmath.vector3(48, 0, 0), {hash("box")})
-		if temp == nil then
-			factory.create("#boxfact", go.get_position() + vmath.vector3(32, 0, 0), nil, nil, 1)
-		end
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("interact") then
+		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post(url, "interact", {true})
 	end
 end
