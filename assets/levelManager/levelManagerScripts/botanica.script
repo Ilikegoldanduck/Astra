@@ -1,0 +1,35 @@
+--Ok so what to do hmm
+--Uhh probably have to add a shop mechanic 
+--The storyline is the main thing--uhh we can do "oh they just attacked botanica out of nowhere and you have to save no that's cringe"
+--hmm uhhhh we could do 
+--Ok no custom shop stuff we'll just do a "hi check around the shop for stuff" and then a "hi again! you brought nothing? i'll give you something!" and that ends the interaction
+go.property("interact_id", hash(""))
+
+local interactables
+
+local npcs = {
+	
+}
+
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
+	elseif message_id == hash("touched") then
+		if sender.path == interactables[1] and not sceneChange then
+			
+		end
+	end 
+end
