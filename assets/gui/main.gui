@@ -338,7 +338,7 @@ nodes {
   type: TYPE_TEXT
   text: "Task: "
   font: "pixelify"
-  id: "text1"
+  id: "task"
   pivot: PIVOT_NE
   inherit_alpha: true
 }
@@ -353,7 +353,7 @@ nodes {
   }
   type: TYPE_TEXT
   font: "pixelify"
-  id: "text2"
+  id: "taskText"
   pivot: PIVOT_NE
   inherit_alpha: true
 }
