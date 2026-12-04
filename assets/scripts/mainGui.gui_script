@@ -58,6 +58,10 @@ function confirmChoice()
 	end
 end
 
+function assignTask(text)
+	gui.set_text(gui.get_node("taskText"), text)
+end
+
 function setText(text, order)
 	gui.set_visible(gui.get_node("name"), true)
 	gui.set_visible(gui.get_node("text"), true)
@@ -118,6 +122,8 @@ function setText(text, order)
 			gui.set_text(gui.get_node("choice2"), temptemp[2][2][1])
 		elseif temptemp[1] == 6 then
 			gui.animate(gui.get_node("talking"), "position.y", 520, gui.EASING_LINEAR, 2, 0, nil, gui.PLAYBACK_ONCE_PINGPONG)
+		elseif temptemp[1] == 7 then
+			assignTask(temptemp[2])
 		end
 	end
 end

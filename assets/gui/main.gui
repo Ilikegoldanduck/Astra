@@ -322,6 +322,41 @@ nodes {
   inherit_alpha: true
   visible: false
 }
+nodes {
+  position {
+    x: 960.0
+    y: 640.0
+  }
+  scale {
+    x: 2.0
+    y: 2.0
+  }
+  size {
+    x: 100.0
+    y: 30.0
+  }
+  type: TYPE_TEXT
+  text: "Task: "
+  font: "pixelify"
+  id: "text1"
+  pivot: PIVOT_NE
+  inherit_alpha: true
+}
+nodes {
+  position {
+    x: 955.0
+    y: 600.0
+  }
+  size {
+    x: 100.0
+    y: 30.0
+  }
+  type: TYPE_TEXT
+  font: "pixelify"
+  id: "text2"
+  pivot: PIVOT_NE
+  inherit_alpha: true
+}
 layers {
   name: "top"
 }
