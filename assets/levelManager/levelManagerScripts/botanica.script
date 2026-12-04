@@ -3,6 +3,7 @@
 --The storyline is the main thing--uhh we can do "oh they just attacked botanica out of nowhere and you have to save no that's cringe"
 --hmm uhhhh we could do 
 --Ok no custom shop stuff we'll just do a "hi check around the shop for stuff" and then a "hi again! you brought nothing? i'll give you something!" and that ends the interaction
+
 go.property("interact_id", hash(""))
 
 local interactables

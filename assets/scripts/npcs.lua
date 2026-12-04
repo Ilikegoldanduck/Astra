@@ -28,10 +28,14 @@ local npcTable = {
     [hash("/start3FlowerVase")] = {{"Flowers", "They were given to Trevor by May."}, {"Flowers", "Pretty"}},
     --The wall that is Start4 (Next week that is!)
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
-    [hash("/Botanica")] = {"May's Shop", "Should I take a visit?", {5, {{"Yeah", {"Wait this doesn't work"}}, {"Maybe later."}}}},
+    [hash("/Botanica")] = {"May's Shop", "Enter?", {5, {{"Yeah", {3, {"botanica"}}}, {"Maybe later."}}}},
     [hash("/end of map")] = {"Dev", "Hi! Uhhh just to let you know, the map ends here :p"},
-    [hash("/School")] = {"School", "That's school", "Should I go inside?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
-    {hash("/start4doors")} = ("Door", "It's a door.", "I don't think I'm supposed to go in there.")
+    [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
+    [hash("/start4doors")] = ("Door", "It's a door.", "I don't think I'm supposed to go in there.")
+
+    [hash("/May")] = {"May", "Hi :D", "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}
+
+    
 }
 
 function npcs.offNpc(toggle)
