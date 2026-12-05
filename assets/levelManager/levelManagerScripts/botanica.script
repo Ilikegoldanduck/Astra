@@ -9,7 +9,15 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	
+	hash("/May"),
+	hash("/BotanicaObject"),
+	hash("/BotanicaObject1"),
+	hash("/BotanicaObject2"),
+	hash("/BotanicaObject3"),
+	hash("/BotanicaObject4"),
+	hash("/BotanicaObject5"),
+	hash("/BotanicaObject6"),
+	hash("/BotanicaObject7")
 }
 
 local sceneChange = false
@@ -40,13 +48,16 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			
+			hash("/thing")
 		}
 
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
 	elseif message_id == hash("touched") then
-		
+		if sender.path == interactables[1] and not sceneChange then
+			sceneChange = true
+			msg.post("main:/gameHandler#gameHandler", "load", {"start4", 1})
+		end
 	end 
 end
