@@ -7,13 +7,14 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message.interact_id 
 	elseif message_id == hash("init") then
 		self.npc_id = message[1]
-	elseif message_id == hash("done") then
+	elseif message_id == hash("interaction") then
+		local url = msg.url(nil, self.interact_id, "handler")
 		msg.post(url, "cutsceneInteraction", {self.npc_id, message[1], message[2]})
 	elseif message_id == hash("interact") and self.npc_id ~= "/temp" and message[1] then
 		pprint(self.npc_id)
 		local url = msg.url(nil, self.interact_id, "handler")
 		msg.post(url, "cutscene", {self.npc_id})
 		msg.post("#cutsceneCol", "disable")
-		msg.post("main:/gui#main", "talk", {self.npc_id, self.interact_id})
+		msg.post("main:/gui#main", "talk", {self.npc_id, go.get_id()})
 	end
 end

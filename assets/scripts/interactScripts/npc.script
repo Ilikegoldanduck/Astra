@@ -7,9 +7,9 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message.interact_id 
 	elseif message_id == hash("init") then
 		self.npc_id = message[1]
-	elseif message_id == hash("done") then
+	elseif message_id == hash("interaction") then
 		msg.post(url, "npcInteraction", {self.npc_id, message[1], message[2]})
 	elseif message_id == hash("interact") and message[1] then
-		msg.post("main:/gui#main", "talk", {self.npc_id, self.interact_id})
+		msg.post("main:/gui#main", "talk", {self.npc_id, go.get_id()})
 	end
 end

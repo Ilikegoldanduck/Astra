@@ -44,7 +44,7 @@ local npcTable = {
     [hash("/BotanicaObject5")] = {"Me", "Nothing's here"},
     [hash("/BotanicaObject6")] = {"Potion", "I honestly don't even know", {1, "Me"}, "Why is th- Why am I even asking"},
     [hash("/BotanicaObject7")] = {"Potion", "Roots! Fertilizer for your crops! 50 gold!", {1, "Me"}, "I don't even want to touch this."},
-    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!"}, 
+    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}}, 
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4"}}}, {"No"}}}}
 } 
 

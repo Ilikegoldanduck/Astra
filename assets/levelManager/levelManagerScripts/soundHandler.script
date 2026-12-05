@@ -4,4 +4,4 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("endSound") then
 		sound.stop("#" .. message[1])
 	end
-end
+end 
