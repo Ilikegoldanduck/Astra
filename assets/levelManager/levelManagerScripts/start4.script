@@ -3,7 +3,7 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/end of map"),
+	hash("/Botanica TaskBoard"),
 	hash("/Apartment"),
 	hash("/Botanica"),
 	hash("/School")
@@ -11,7 +11,7 @@ local npcs = {
 
 local sceneChange = false
 
-function init(self)
+function init(self) 
 	sceneChange = false
 end
 
@@ -30,4 +30,4 @@ function on_message(self, message_id, message, sender)
 			
 		end
 	end 
-end
+end   

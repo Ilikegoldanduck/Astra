@@ -17,7 +17,9 @@ local npcs = {
 	hash("/BotanicaObject4"),
 	hash("/BotanicaObject5"),
 	hash("/BotanicaObject6"),
-	hash("/BotanicaObject7")
+	hash("/BotanicaObject7"),
+	hash("/Botanica Exit Disable"), 
+	hash("/Botanica Exit Enable") 
 }
 
 local sceneChange = false
@@ -48,7 +50,6 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			hash("/thing")
 		}
 
 		for i, v in ipairs(npcs) do
