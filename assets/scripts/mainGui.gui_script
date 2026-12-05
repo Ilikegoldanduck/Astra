@@ -34,6 +34,7 @@ end
 
 function closeText()
 	mode = 0
+	gui.set_text(gui.get_node("text"), "")
 	gui.set_enabled(gui.get_node("talking"), false)
 	msg.post(".", "release_input_focus")
 	msg.post("/player#characterHandler", "textDone")
