@@ -57,7 +57,7 @@ function on_message(self, message_id, message, sender)
 		end
 		
 		msg.post(self.interact_id[npcs[11]], "disable")
-	elseif message_id == hash("cutscene") then
+	elseif message_id == hash("cutsceneDone") then
 		if message == self.interact_id[npcs[10]] then
 			msg.post(npcs[10], "disable")
 			msg.post(npcs[11], "enable")

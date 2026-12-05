@@ -1,6 +1,7 @@
 local mode = 0
 -- 0 = none, 1 = menu, 2 = talking
 local npc = {}
+local npcID = nil
 local npcs = require("assets.scripts.npcs")
 
 local unabled = false
@@ -122,8 +123,14 @@ function setText(text, order)
 			gui.set_text(gui.get_node("choice2"), temptemp[2][2][1])
 		elseif temptemp[1] == 6 then
 			gui.animate(gui.get_node("talking"), "position.y", 520, gui.EASING_LINEAR, 2, 0, nil, gui.PLAYBACK_ONCE_PINGPONG)
+			index = index + 1
+			setText(text, index)
 		elseif temptemp[1] == 7 then
 			assignTask(temptemp[2])
+			index = index + 1
+			setText(text, index)
+		elseif temptemp[1] == 8 then
+			msg.post(npcID, "interaction", {index})
 			index = index + 1
 			setText(text, index)
 		end
@@ -139,8 +146,9 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("talk") then
 		openText()
+		npcID = message[2]
 		npc = npcs.getNpcs(message[1])
-		gui.set_text(gui.get_node("name"), npc[1])
+		gui.set_text(gui.get_node("name"), npc[1]) 
 		setText(npc, index)
 	elseif message_id == hash("unable") and not unabled then
 		unabled = true

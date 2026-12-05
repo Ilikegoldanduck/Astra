@@ -11,7 +11,7 @@ local npcIndex = {
     [hash("/May")] = 0
 }
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction
 local npcTable = {
     [hash("/dream1")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "You should also press \"Z\" to talk to interact things!", {1, "Me"}, "Where am I?", "This.. seems familiar..?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
     [hash("/sign1")] = {"Sign", "Did you know, \"Z\" can be used to interact with objects?", "Try it out on those levers behind you!"},
@@ -35,7 +35,7 @@ local npcTable = {
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
 
-    [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, "Oh yeah! Isn't it already time for you to go to school? You should go right now! Bye!!!"}, {"May", "What are you doing? Go to school!"}},
+    [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, {8}, "Oh yeah! Isn't it already time for you to go to school?\nYou should go right now!\nBye!!!"}, {"May", "What are you doing? Go to school!"}},
     [hash("/BotanicaObject")] = {"Potion", "5 minutes underwater! Only 5 gold!", "Why would I even buy this? \nThere isn't any water anyways."},
     [hash("/BotanicaObject1")] = {"Potion", "Breathe out fire! 10 gold!!", {1, "Me"}, "Fire hazard."},
     [hash("/BotanicaObject2")] = {"Potion", "Instant sleep medicine. 3 gold!", {1, "Me"}, "Why would I buy this?"},

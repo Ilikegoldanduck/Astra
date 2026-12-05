@@ -117,7 +117,7 @@ local function dropBox(override)
 					if not pickup then
 						break
 					end
-				end
+				end 
 				if pickup then
 					for i, v in ipairs(corners) do
 						bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
