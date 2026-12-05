@@ -35,15 +35,14 @@ local npcTable = {
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
 
     [hash("/May")] = {{"May", "Hi :D", "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this."}},
-    [hash("/BotanicaObject")] = {"Potion", "5 minutes underwater! Only 5 gold!", "I can't afford this."},
-    [hash("/BotanicaObject1")] = {"Potion", "Breathe out fire! 10 gold!!", "I can't afford this."},
-    [hash("/BotanicaObject2")] = {"Potion", "Instant sleep medicine. 3 gold!", "Why would I buy this?"},
-    [hash("/BotanicaObject3")] = {"Potion", "Evasion! Dodge anything! 200 gold!", "Why is this so expensive???"},
-    [hash("/BotanicaObject4")] = {"Potion", "Pocket earth! Pour out the earth. 40 gold", "Isn't this just dirt in a bottle?"},
-    [hash("/BotanicaObject5")] = {"Empty Shelf", "Nothing's here"},
-    [hash("/BotanicaObject6")] = {"Potion", "", ""},
-    [hash("/BotanicaObject7")] = {"Potion", "", ""}
-
+    [hash("/BotanicaObject")] = {"Potion", "5 minutes underwater! Only 5 gold!", "Why would I even buy this? \nThere isn't any water anyways."},
+    [hash("/BotanicaObject1")] = {"Potion", "Breathe out fire! 10 gold!!", {1, "Me"}, "Fire hazard."},
+    [hash("/BotanicaObject2")] = {"Potion", "Instant sleep medicine. 3 gold!", {1, "Me"}, "Why would I buy this?"},
+    [hash("/BotanicaObject3")] = {"Potion", "Evasion! Dodge anything! 200 gold!", {1, "Me"}, "Why is this so expensive???"},
+    [hash("/BotanicaObject4")] = {"Potion", "Pocket earth! Pour out the earth. 40 gold", {1, "Me"}, "Isn't this just dirt in a bottle?"},
+    [hash("/BotanicaObject5")] = {"Me", "Nothing's here"},
+    [hash("/BotanicaObject6")] = {"Potion", "I honestly don't even know", {1, "Me"}, "Why is th- Why am I even asking"},
+    [hash("/BotanicaObject7")] = {"Potion", "Roots! Fertilizer for your crops! 50 gold!", {1, "Me"}, "I don't even want to touch this."}
 }
 
 function npcs.offNpc(toggle)
