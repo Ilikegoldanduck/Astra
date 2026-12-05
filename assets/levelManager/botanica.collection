@@ -274,6 +274,8 @@ embedded_instances {
 }
 embedded_instances {
   id: "interactables"
+  children: "Botanica Exit Disable"
+  children: "Botanica Exit Enable"
   children: "BotanicaObject"
   children: "BotanicaObject1"
   children: "BotanicaObject2"
@@ -283,7 +285,6 @@ embedded_instances {
   children: "BotanicaObject6"
   children: "BotanicaObject7"
   children: "May"
-  children: "thing"
   data: "components {\n"
   "  id: \"handler\"\n"
   "  component: \"/assets/levelManager/levelManagerScripts/botanica.script\"\n"
@@ -357,19 +358,19 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "thing"
+  id: "Botanica Exit Disable"
   data: "components {\n"
-  "  id: \"fog\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/fog.script\"\n"
+  "  id: \"cutscene\"\n"
+  "  component: \"/assets/scripts/interactScripts/cutscene.script\"\n"
   "}\n"
   "embedded_components {\n"
-  "  id: \"collisionobject\"\n"
+  "  id: \"cutsceneCol\"\n"
   "  type: \"collisionobject\"\n"
   "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
   "mass: 0.0\\n"
   "friction: 0.1\\n"
   "restitution: 0.5\\n"
-  "group: \\\"fog\\\"\\n"
+  "group: \\\"cutscene\\\"\\n"
   "mask: \\\"player\\\"\\n"
   "embedded_collision_shape {\\n"
   "  shapes {\\n"
@@ -918,5 +919,60 @@ embedded_instances {
   position {
     x: 271.0
     y: 343.0
+  }
+}
+embedded_instances {
+  id: "Botanica Exit Enable"
+  data: "components {\n"
+  "  id: \"cutscene\"\n"
+  "  component: \"/assets/scripts/interactScripts/cutscene.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"cutsceneCol\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"cutscene\\\"\\n"
+  "mask: \\\"player\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 25.0\\n"
+  "  data: 50.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"ch1Fog\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 1.0\\n"
+  "  y: 1.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/assets/imgbin/maps/dream/ch1.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "  position {\n"
+  "    z: -100.0\n"
+  "  }\n"
+  "}\n"
+  ""
+  position {
+    x: 271.0
+    y: -356.0
   }
 }
