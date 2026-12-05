@@ -8,7 +8,7 @@ local npcIndex = {
     [hash("/Trevor")] = 0, 
     [hash("/start3FlowerVase")] = 0,
     [hash("/Botanica TaskBoard")] = 0,
-    [hash("/May")] = 0
+    [hash("/May")] = 1
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction

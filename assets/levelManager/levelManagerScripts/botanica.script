@@ -47,7 +47,6 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
-	pprint(message_id)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
@@ -60,8 +59,7 @@ function on_message(self, message_id, message, sender)
 		msg.post(self.interact_id[npcs[11]], "disable")
 	elseif message_id == hash("npcInteraction") then
 		pprint(message)
-		
-		if message[1] == self.interact_id[npcs[1]] then
+		if message[1] == npcs[1] then
 			msg.post(self.interact_id[npcs[10]], "disable") 
 			msg.post(self.interact_id[npcs[11]], "enable")
 		end
