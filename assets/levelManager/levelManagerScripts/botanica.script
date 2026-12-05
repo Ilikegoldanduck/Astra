@@ -19,7 +19,7 @@ local npcs = {
 	hash("/BotanicaObject6"),
 	hash("/BotanicaObject7"),
 	hash("/Botanica Exit Disable"), 
-	hash("/Botanica Exit Enable") 
+	hash("/Botanica Exit Enable")
 }
 
 local sceneChange = false
