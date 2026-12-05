@@ -55,7 +55,7 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
-		
+
 		msg.post(self.interact_id[npcs[11]], "disable")
 	elseif message_id == hash("npcInteraction") then
 		pprint(message)

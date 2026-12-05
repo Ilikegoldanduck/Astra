@@ -158,7 +158,8 @@ function on_message(self, message_id, message, sender)
 		npcID = message[2]
 		npc = npcs.getNpcs(message[1])
 		npcIndex = npcs.getNpcsIndex(message[1])
-		gui.set_text(gui.get_node("name"), npc[1]) 
+		pprint(npc)
+		gui.set_text(gui.get_node("name"), npc[1])
 		setText(npc, index)
 	elseif message_id == hash("unable") and not unabled then
 		unabled = true

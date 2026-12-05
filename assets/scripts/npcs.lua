@@ -7,7 +7,7 @@ local npcIndex = {
     [hash("/doors")] = 0,
     [hash("/Trevor")] = 0, 
     [hash("/start3FlowerVase")] = 0,
-    [hash("/Botanica TaskBoard")] = 0,
+    [hash("/BotanicaTaskBoard")] = 0,
     [hash("/May")] = 1
 }
 
@@ -31,7 +31,7 @@ local npcTable = {
     --The wall that is Start4 (Next week that is!) 
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
     [hash("/Botanica")] = {"May's Shop", "Enter?", {5, {{"Yeah", {3, {"botanica"}}}, {"Maybe later."}}}},
-    [hash("/Botanica TaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!"}, {"Me", "I have to say \"hi\" to May first."}},
+    [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
 
@@ -44,7 +44,7 @@ local npcTable = {
     [hash("/BotanicaObject5")] = {"Me", "Nothing's here"},
     [hash("/BotanicaObject6")] = {"Potion", "I honestly don't even know", {1, "Me"}, "Why is th- Why am I even asking"},
     [hash("/BotanicaObject7")] = {"Potion", "Roots! Fertilizer for your crops! 50 gold!", {1, "Me"}, "I don't even want to touch this."},
-    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}}, 
+    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}}
 } 
 

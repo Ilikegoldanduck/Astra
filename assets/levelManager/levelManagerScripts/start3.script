@@ -51,7 +51,7 @@ function on_message(self, message_id, message, sender)
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start2", 1})
 		elseif sender.path == interactables[2] and not sceneChange then
-			sceneChange = true 
+			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start4"})
 		end
 	end

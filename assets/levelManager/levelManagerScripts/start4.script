@@ -3,7 +3,7 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/Botanica TaskBoard"),
+	hash("/BotanicaTaskBoard"),
 	hash("/Apartment"),
 	hash("/Botanica"),
 	hash("/School")
@@ -16,6 +16,8 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
+	pprint(message_id)
+	pprint(message)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
@@ -29,9 +31,16 @@ function on_message(self, message_id, message, sender)
 		if message[1] == npcs[3] then
 			msg.post(npcs[1], "disable")
 		end
+	elseif message_id == hash("cutsceneInteraction") then
+		if message[1] == npcs[1] then
+			timer.delay(5, false, function()
+				local url = msg.url(nil, self.interact_id[message[1]], "cutsceneCol")
+				msg.post(url, "enable")
+			end)
+		end
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			
 		end
-	end 
-end   
+	end
+end
