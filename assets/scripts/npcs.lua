@@ -19,7 +19,7 @@ local npcTable = {
     [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should use astral on the boxes.", "I'll... show up later in the puzzle! See ya!"},
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did in the last puzzle?", "I hope you did! This one's the same concept somewhat :p", "Just remember to do the other room :p"},
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "yes you heard that right."}},
-    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, "Oh shoot it's already 7:30, I have to go to school.", {7, "Go to school"}},
+    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {{"Bed", "I sleep there."}, {"Bed", "Not now. I have school"}},
     [hash("/stool")] = {"Stool", "Uncomfortable"}, 
     [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},
@@ -34,7 +34,7 @@ local npcTable = {
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
 
-    [hash("/May")] = {{"May", "Hi :D", "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this."}},
+    [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this."}},
     [hash("/BotanicaObject")] = {"Potion", "5 minutes underwater! Only 5 gold!", "Why would I even buy this? \nThere isn't any water anyways."},
     [hash("/BotanicaObject1")] = {"Potion", "Breathe out fire! 10 gold!!", {1, "Me"}, "Fire hazard."},
     [hash("/BotanicaObject2")] = {"Potion", "Instant sleep medicine. 3 gold!", {1, "Me"}, "Why would I buy this?"},
