@@ -8,7 +8,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("init") then
 		self.npc_id = message[1]
 	elseif message_id == hash("done") then
-		msg.post(url, "cutsceneInteraction", {self.npc_id, message[1]})
+		msg.post(url, "cutsceneInteraction", {self.npc_id, message[1], message[2]})
 	elseif message_id == hash("interact") and self.npc_id ~= "/temp" and message[1] then
 		pprint(self.npc_id)
 		local url = msg.url(nil, self.interact_id, "handler")

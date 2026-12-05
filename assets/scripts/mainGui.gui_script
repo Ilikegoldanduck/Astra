@@ -2,6 +2,7 @@ local mode = 0
 -- 0 = none, 1 = menu, 2 = talking
 local npc = {}
 local npcID = nil
+local npcIndex = 1
 local npcs = require("assets.scripts.npcs")
 
 local unabled = false
@@ -130,7 +131,7 @@ function setText(text, order)
 			index = index + 1
 			setText(text, index)
 		elseif temptemp[1] == 8 then
-			msg.post(npcID, "interaction", {index})
+			msg.post(npcID, "interaction", {index, })
 			index = index + 1
 			setText(text, index)
 		end
@@ -148,6 +149,7 @@ function on_message(self, message_id, message, sender)
 		openText()
 		npcID = message[2]
 		npc = npcs.getNpcs(message[1])
+		npcIndex = npcs.getNpcsIndex(message[1])
 		gui.set_text(gui.get_node("name"), npc[1]) 
 		setText(npc, index)
 	elseif message_id == hash("unable") and not unabled then

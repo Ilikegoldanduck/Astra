@@ -66,4 +66,8 @@ function npcs.getNpcs(npc)
     end
 end
 
+function npcs.getNpcsIndex(npc)
+    return npcIndex[npc] or 1
+end
+
 return npcs
