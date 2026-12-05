@@ -8,7 +8,8 @@ local npcIndex = {
     [hash("/Trevor")] = 0, 
     [hash("/start3FlowerVase")] = 0,
     [hash("/BotanicaTaskBoard")] = 0,
-    [hash("/May")] = 1
+    [hash("/May")] = 1,
+    [hash("/Botanica")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction
@@ -30,7 +31,7 @@ local npcTable = {
     [hash("/start3FlowerVase")] = {{"Flowers", "They were given to Trevor by May."}, {"Flowers", "Pretty"}},
     --The wall that is Start4 (Next week that is!) 
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
-    [hash("/Botanica")] = {"May's Shop", "Enter?", {5, {{"Yeah", {3, {"botanica"}}}, {"Maybe later."}}}},
+    [hash("/Botanica")] = {{"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}, {"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}},
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
@@ -67,7 +68,7 @@ function npcs.getNpcs(npc)
 end
 
 function npcs.getNpcsIndex(npc)
-    return npcIndex[npc] or 1
+    return npcIndex[npc] or 0
 end
 
 return npcs

@@ -2,6 +2,8 @@ go.property("interact_id", hash(""))
 
 local interactables
 
+local npcMod = require("assets.scripts.npcs")
+
 local npcs = {
 	hash("/BotanicaTaskBoard"),
 	hash("/Apartment"),
@@ -16,8 +18,6 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
-	pprint(message_id)
-	pprint(message)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
@@ -27,9 +27,15 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
+
+		if npcMod.getNpcsIndex(hash("/Botanica")) == 1 then
+			msg.post(self.interact_id[npcs[1]], "disable")
+		end
 	elseif message_id == hash("npcInteraction") then
 		if message[1] == npcs[3] then
-			msg.post(npcs[1], "disable")
+			BotanicaTaskBoard = true
+			msg.post(self.interact_id[npcs[1]], "disable")
+			msg.post("main:/gameHandler#gameHandler", "load", {"botanica"})
 		end
 	elseif message_id == hash("cutsceneInteraction") then
 		if message[1] == npcs[1] then
