@@ -1,0 +1,21 @@
+image: "/assets/imgbin/maps/botanica/botanica.png"
+tile_width: 256
+tile_height: 256
+collision_groups: "default"
+animations {
+  id: "1"
+  frames: 1
+}
+animations {
+  id: "2"
+  frames: 2
+}
+animations {
+  id: "3"
+  frames: 3
+}
+animations {
+  id: "4"
+  frames: 4
+}
+extrude_borders: 2

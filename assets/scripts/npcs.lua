@@ -6,7 +6,8 @@ local npcIndex = {
     [hash("/wardrobe")] = 0,
     [hash("/doors")] = 0,
     [hash("/Trevor")] = 0, 
-    [hash("/start3FlowerVase")] = 0
+    [hash("/start3FlowerVase")] = 0,
+    [hash("/May")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task
@@ -33,8 +34,16 @@ local npcTable = {
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {"Wait this also doesn't work"}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
 
-    [hash("/May")] = {"May", "Hi :D", "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}
-    
+    [hash("/May")] = {{"May", "Hi :D", "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this."}},
+    [hash("/BotanicaObject")] = {"Potion", "5 minutes underwater! Only 5 gold!", "I can't afford this."},
+    [hash("/BotanicaObject1")] = {"Potion", "Breathe out fire! 10 gold!!", "I can't afford this."},
+    [hash("/BotanicaObject2")] = {"Potion", "Instant sleep medicine. 3 gold!", "Why would I buy this?"},
+    [hash("/BotanicaObject3")] = {"Potion", "Evasion! Dodge anything! 200 gold!", "Why is this so expensive???"},
+    [hash("/BotanicaObject4")] = {"Potion", "Pocket earth! Pour out the earth. 40 gold", "Isn't this just dirt in a bottle?"},
+    [hash("/BotanicaObject5")] = {"Empty Shelf", "Nothing's here"},
+    [hash("/BotanicaObject6")] = {"Potion", "", ""},
+    [hash("/BotanicaObject7")] = {"Potion", "", ""}
+
 }
 
 function npcs.offNpc(toggle)
