@@ -91,7 +91,7 @@ local npcTable = {
     [hash("/CafeteriaFrost")] = {"Frost", "Finally done. Now I can take in the breeze."},
     [hash("/CafeteriaCoy")] =   {"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."},
     [hash("/CafeteriaStella")] = {"Stella", "Okay, let's see that potion.", "Ooh... it's so..... black.\nIs it sparkling?", "I don't know... you should drink it!\nI mean May did give you it.", {1, "Me"}, "I really do have a bad feeling about this...", {1, "Stella"}, "What's the worst that can happen?", "You explode?", {1, "Me"}, "Yeah.", {1, "Stella"}, "Come onnn. You know she won't do that.", "She wouldn't hurt her own daughter like that..", {1, "Me"}, "ugh whatever here goes", {9, true}, {1, ""}, ".........", "..................", "....................", {9, false}, {1, "Stella"}, "So, did anything happen?", {1, "Me"}, "No.", {1, "Stella"}, "Aw, bummer.", {8}},
-    [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "Ring! Ringgg!", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to."}
+    [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "Ring! Ringgg!", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to.", {9, true}, {1, "Dev"}, "Current end of the game."}
 }
 
 function npcs.offNpc(toggle)

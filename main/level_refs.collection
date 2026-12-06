@@ -62,5 +62,11 @@ embedded_instances {
   "  data: \"collection: \\\"/assets/levelManager/school1.collection\\\"\\n"
   "\"\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"cafeteria\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/assets/levelManager/cafeteria.collection\\\"\\n"
+  "\"\n"
+  "}\n"
   ""
 }
