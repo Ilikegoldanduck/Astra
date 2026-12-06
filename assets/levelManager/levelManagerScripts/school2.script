@@ -1,0 +1,36 @@
+go.property("interact_id", hash(""))
+
+local interactables
+
+local npcMod = require("assets.scripts.npcs")
+
+local npcs = {
+	hash("/school2Exit")
+}
+
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
+		msg.post(self.interact_id[npcs[18]], "disable")
+	elseif message_id == hash("npcInteraction") then
+		if message[1] == npcs[4] then
+			msg.post(self.interact_id[npcs[18]], "enable")
+		end
+	elseif message_id == hash("cutsceneInteraction") then
+
+	elseif message_id == hash("touched") then
+
+	end 
+end
