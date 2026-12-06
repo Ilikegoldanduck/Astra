@@ -144,7 +144,6 @@ function setText(text, order)
 			indexText()
 		elseif temptemp[1] == 9 then
 			indexText()
-			pprint(temptemp)
 			if temptemp[2] then
 				gui.animate(gui.get_node("blackout"), "color.w", 1, gui.EASING_LINEAR, 2, 0)
 			else
