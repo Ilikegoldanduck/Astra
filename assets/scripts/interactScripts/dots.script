@@ -1,4 +1,4 @@
-go.property("interact_id", nil)
+go.property("interact_id", hash(""))
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
