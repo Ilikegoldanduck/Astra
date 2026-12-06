@@ -51,7 +51,7 @@ function on_message(self, message_id, message, sender)
 			end
 		elseif self.set then
 			self.checkers = self.checkers + 1
-			if self.checkers > 3 then
+			if self.checkers > 2 then
 				self.attempts = 0
 				self.set = false
 				timer.delay(.1, false, function()

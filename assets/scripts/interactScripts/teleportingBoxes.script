@@ -50,6 +50,9 @@ function on_message(self, message_id, message, sender)
 			self.set = true
 		end)
 	elseif not self.pickup and message_id == hash("contact_point_response") and (message.group == hash("wall") or message.group == hash("normalWall")) and math.floor(message.distance) > 0 and message.other_id ~= hash(go.get_id()) then
+		if go.get_id() == hash("/collection0/teleBox1") then
+			pprint(self.checkers)
+		end
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
 		if script ~= nil and not script then
@@ -67,7 +70,7 @@ function on_message(self, message_id, message, sender)
 			end
 		elseif self.set then
 			self.checkers = self.checkers + 1
-			if self.checkers > 3 then
+			if self.checkers > 2 then
 				self.attempts = 0
 				self.set = false
 				timer.delay(.1, false, function()
