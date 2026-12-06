@@ -76,6 +76,18 @@ local npcTable = {
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
     --Class 
     [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays as it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula", {3, "school2"}, {9, false}, "Class's over!"},
+    --Cafeteria
+    [hash("/CafeteriaGale")] =  {"Gale", "I did not learn anything."},
+    [hash("/CafeteriaDrew")] =  {"Drew", "I could NOT hear the teacher over you guys."},
+    [hash("/CafeteriaPeony")] = {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
+    [hash("/CafeteriaGabe")] =  {"Gabe", "What was he writing on the board?"},
+    [hash("/CafeteriaSonia")] = {"Sonia", "ZZZzzz"},
+    [hash("/CafeteriaEtnal")] = {"Etnal", "Stillll colddd."},
+    [hash("/CafeteriaHemo")] =  {"Hemo", "I need a bandaid I think."},
+    [hash("/CafeteriaKarn")] =  {"Karn", "How is Sonia still sleeping??"},
+    [hash("/CafeteriaOzz")] =   {"Ozz", "Gotta do my homework quick."},
+    [hash("/CafeteriaFrost")] = {"Frost", "Finally done. Now I can take in the breeze."},
+    [hash("/CafeteriaCoy")] =   {"Coy", "H-hi.. Can you please leave me alone..."},
     [hash("/CafeteriaStella")] = {"Stella", "Okay, let's see that potion.", "Ooh... it's so..... black.\nIs it sparkling?", "I don't know... you should drink it!\nI mean May did give you it.", {1, "Me"}, "I really do have a bad feeling about this...", {1, "Stella"}, "What's the worst that can happen?", "You explode?", {1, "Me"}, "Yeah.", {1, "Stella"}, "Come onnn. You know she won't do that.", "She wouldn't hurt her own daughter like that..", {1, "Me"}, "ugh whatever here goes", {8}}
 }
 
