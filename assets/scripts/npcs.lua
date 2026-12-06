@@ -9,7 +9,12 @@ local npcIndex = {
     [hash("/start3FlowerVase")] = 0,
     [hash("/BotanicaTaskBoard")] = 0,
     [hash("/May")] = 0,
-    [hash("/Botanica")] = 1
+    [hash("/Botanica")] = 0,
+    [hash("/SeatA1")] = 0,
+    [hash("/SeatA4")] = 0,
+    [hash("/SeatB2")] = 0,
+    [hash("/SeatB3")] = 0,
+    [hash("/SeatC3")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction
@@ -51,20 +56,20 @@ local npcTable = {
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     --School time
     [hash("/SeatA")] =  {"Empty Seat", "They're probably not here."},
-    [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher literally teaches nothing"}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic"}},
-    [hash("/SeatA2")] = {"", ""},
+    [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher literally teaches nothing."}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic."}},
+    [hash("/SeatA2")] = {"Drew", "Heya.", "Please don't talk to your friend in class.\nIt's distracting for me."},
     [hash("/SeatA3")] = {"My desk", "Should I sit down?", {5, {{"Yeah (starts class)", "Doesn't work rn"}, {"No"}}}},
-    [hash("/SeatA4")] = {"Peony", ""},
-    [hash("/SeatB")] =  {"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight"},
-    [hash("/SeatB1")] = {"Seat B2", ""},
+    [hash("/SeatA4")] = {{"Peony", "Hi! You sit right behind me right?"}, {"Peony", "You know that one flower shop near here?", "I like watching the flowers grow there."}},
+    [hash("/SeatB")] =  {"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight."},
+    [hash("/SeatB1")] = {"Sonia", "ZZZzzz", {1, "Me"}, "I think they're asleep."},
     [hash("/SeatB2")] = {{"Stella", "Hey! Wanna hang out during lunch?", {1, "Me"}, "Yeah. I would love to.", {1, "Stella"}, "Cool!"}, {"Stella", "Can't wait!"}},
-    [hash("/SeatB3")] = {"Seat B4", ""},
-    [hash("/SeatB4")] = {"Seat B5", ""},
-    [hash("/SeatC")] =  {"Seat C1", ""},
-    [hash("/SeatC1")] = {"Seat C2", ""},
-    [hash("/SeatC2")] = {"Seat C3", ""},
-    [hash("/SeatC3")] = {"Seat C4", ""},
-    [hash("/SeatC4")] = {"Seat C5", ""},
+    [hash("/SeatB3")] = {{"Etnal", "It's so cold here and outside..", {1, "Me"}, "It's the spring..", {1, "Etnal"}, "Exactly."}, {"Etnal", "Someone add a heater, please."}},
+    [hash("/SeatB4")] = {"Hemo", "Oh.. I'm bleeding again.."},
+    [hash("/SeatC")] =  {"Zeph", "I don't want to be here.", "Just. Get. Me. Out."},
+    [hash("/SeatC1")] = {"Karn", "Sonia's always sleeping.", "I don't know why but it pisses me off"},
+    [hash("/SeatC2")] = {"", ""},
+    [hash("/SeatC3")] = {{"Frost", "How do you stand his heat?", {1, "Me"}, "I just keep the window open", {1, "Frost"}, "Whatever, this teacher sucks.\nPutting me next to that guy..."}, {"Frost", "Just gotta deal with him for a few more weeks..."}},
+    [hash("/SeatC4")] = {"", ""},
     [hash("/TeacherSeat")] = {"Teacher Desk", ""}
 }
 
