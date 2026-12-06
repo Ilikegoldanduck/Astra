@@ -47,7 +47,7 @@ local function sign(n)
 	end
 end
 
-local offset = vmath.vector3(0, 64, .1)
+local offset = vmath.vector3(0, 64, .5)
 
 local function changeAnim(input)
 	if phase and input ~= currAnim then
