@@ -6,6 +6,7 @@ local npcMod = require("assets.scripts.npcs")
 
 local npcs = {
 	hash("/CafeteriaCutscene"),
+	hash("/CafeteriaCutscene2"),
 	hash("/CafeteriaGale"),
 	hash("/CafeteriaDrew"),
 	hash("/CafeteriaPeony"),
