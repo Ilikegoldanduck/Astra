@@ -69,9 +69,5 @@ function on_message(self, message_id, message, sender)
 				msg.post(url, "enable")
 			end)
 		end
-	elseif message_id == hash("touched") then
-		if sender.path == interactables[1] and not sceneChange then
-			
-		end
 	end
 end

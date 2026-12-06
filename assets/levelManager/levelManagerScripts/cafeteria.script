@@ -47,9 +47,5 @@ function on_message(self, message_id, message, sender)
 				end
 			end)
 		end
-	elseif message_id == hash("cutsceneInteraction") then
-
-	elseif message_id == hash("touched") then
-
 	end 
 end

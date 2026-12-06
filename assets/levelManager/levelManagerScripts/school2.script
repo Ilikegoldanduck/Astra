@@ -24,11 +24,5 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
-	elseif message_id == hash("npcInteraction") then
-		
-	elseif message_id == hash("cutsceneInteraction") then
-
-	elseif message_id == hash("touched") then
-
 	end 
 end
