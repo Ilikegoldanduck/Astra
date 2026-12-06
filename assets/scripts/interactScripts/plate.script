@@ -1,10 +1,11 @@
 go.property("held", false)
+go.property("prevheld", false)
 go.property("pressed", false)
 
 go.property("interact_id", hash(""))
 
 function fixed_update(self, dt)
-	if self.held then
+	if self.held or self.prevheld then
 		sprite.play_flipbook(".", "plateDown")
 	else
 		sprite.play_flipbook(".", "plateUp")
@@ -14,6 +15,7 @@ function fixed_update(self, dt)
 		local url = msg.url(nil, self.interact_id, "handler")
 		msg.post(url, "interact", {self.held})
 	end
+	self.prevheld = self.held
 	self.held = false
 end
 
@@ -23,11 +25,11 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("contact_point_response") then
 		local url = msg.url(nil, message.other_id, "box")
 		if not go.get(url, "pickup") then
-			if not self.pressed then
+			self.held = true
+			if not self.pressed and not self.prevheld then
 				msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
 				self.pressed = true
 			end
-			self.held = true
 		end
 	end
 end
