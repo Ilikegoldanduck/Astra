@@ -1,23 +1,26 @@
 go.property("init", false)
-go.property("previnit", false)
 
 go.property("interact_id", hash(""))
 
 function init(self)
 	msg.post("#sprite", "disable")
 	self.init = true
+	self.previnit = {true, true, true, true}
+end
+
+function checkFullInit(self)
+	return self.previnit[1] or self.previnit[2] or self.previnit[3] or self.previnit[4] or self.init
 end
 
 function fixed_update(self, dt)
-	if self.previnit == self.init then
-		if self.init then
-			self.init = false
-			msg.post("#sprite", "disable")
-		else
-			msg.post("#sprite", "enable")
-		end
+	if checkFullInit(self) then
+		msg.post("#sprite", "disable")
+	else
+		pprint(self.previnit)
+		msg.post("#sprite", "enable")
 	end
-	self.previnit = self.init
+	table.remove(self.previnit, 1)
+	table.insert(self.previnit, self.init)
 	self.init = false
 end
 
