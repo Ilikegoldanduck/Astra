@@ -250,7 +250,7 @@ embedded_instances {
   children: "schoolCutscene2"
   data: "components {\n"
   "  id: \"handler\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/school.script\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/school1.script\"\n"
   "}\n"
   ""
   position {

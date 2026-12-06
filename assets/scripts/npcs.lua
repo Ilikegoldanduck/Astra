@@ -42,7 +42,7 @@ local npcTable = {
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
     [hash("/Botanica")] = {{"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}, {"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}},
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
-    [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {3, {"school"}}}, {"Maybe later."}}}},
+    [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {3, {"school1"}}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {"Door", "It's a door.", "I don't think I'm supposed to go in there."},
     --Botanica
     [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, {8}, "Oh yeah! Isn't it already time for you to go to school?\nYou should go right now!\nBye!!!"}, {"May", "What are you doing? Go to school!"}},
@@ -75,7 +75,7 @@ local npcTable = {
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
     --Class 
-    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays as it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula", "Class's over!"},
+    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays as it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula", {3, "school2"}, {9, false}, "Class's over!"},
     [hash("/duno")] = {}
 }
 
