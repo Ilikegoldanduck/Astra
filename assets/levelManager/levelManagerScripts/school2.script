@@ -18,6 +18,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
+
 		}
 
 		for i, v in ipairs(npcs) do
@@ -25,9 +26,7 @@ function on_message(self, message_id, message, sender)
 		end
 		msg.post(self.interact_id[npcs[18]], "disable")
 	elseif message_id == hash("npcInteraction") then
-		if message[1] == npcs[4] then
-			msg.post(self.interact_id[npcs[18]], "enable")
-		end
+		
 	elseif message_id == hash("cutsceneInteraction") then
 
 	elseif message_id == hash("touched") then
