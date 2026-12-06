@@ -23,8 +23,6 @@ local phase = true
 
 local footstepsPlayed = false
 
-local wallHashes = {hash("/normalWall"), hash("/astralWall")}
-
 local inputTable = {
 	false,
 	false,
@@ -108,15 +106,13 @@ local function dropBox(override)
 		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
 		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("normalWall")})
 		
-		pprint(bCheck)
-
-		if bCheck and bCheck.id ~= wallHashes[2] then 
+		if bCheck then 
 			boxVel.x = boxVel.x * bCheck.fraction + (bCheck.normal.x * 16)
 			boxVel.y = boxVel.y * bCheck.fraction + (bCheck.normal.y * 16)
 		else
 			override2 = true
 		end
-		if pCheck and not (override2 or pCheck.id == wallHashes[2])  then
+		if pCheck and not override2  then
 			pickup = true
 			if not phase and override == nil then
 				for i, v in ipairs({"left", "right", "up", "down"}) do
