@@ -75,21 +75,21 @@ local npcTable = {
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
     --Class 
-    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula.", {3, {"school2"}}, {9, false}, "Class's over!"},
+    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula.", {3, {"school2"}}, {9, false}, "Class's over!", {1, "Me"}, {5, "Go to Cafeteria"}, "I'm so hungry..."},
     [hash("/school2Exit")] = {"Cafeteria", "Enter?", {5, {{"Yeah", {3, {"cafeteria"}}}, {"No"}}}},
     --Cafeteria
-    [hash("/CafeteriaCutscene")] =  {"Me", "I should sit with Stella.", "I promised to eat lunch with her."},
+    [hash("/CafeteriaCutscene")] =  {"Me", "I should sit with Stella.", {5, "Talk to Stella"}, "I promised to eat lunch with her."},
     [hash("/CafeteriaGale")] =  {"Gale", "I did not learn anything."},
     [hash("/CafeteriaDrew")] =  {"Drew", "I could NOT hear the teacher over you guys."},
     [hash("/CafeteriaPeony")] = {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
-    [hash("/CafeteriaGabe")] =  {"Gabe", "What was he writing on the board?"},
-    [hash("/CafeteriaSonia")] = {"Sonia", "ZZZzzz"},
-    [hash("/CafeteriaEtnal")] = {"Etnal", "Stillll colddd."},
+    [hash("/CafeteriaGabe")] =  {"Gabe", "What was he writing on the board?", "Ugh, what's the point of coming anyways"},
+    [hash("/CafeteriaSonia")] = {"Sonia", "ZZZzzz", {1, "Me"}, "How is she still asleep?"},
+    [hash("/CafeteriaEtnal")] = {"Etnal", "Stillll colddd.", "At least this pizza's hot"},
     [hash("/CafeteriaHemo")] =  {"Hemo", "I need a bandaid I think."},
     [hash("/CafeteriaKarn")] =  {"Karn", "How is Sonia still sleeping??"},
-    [hash("/CafeteriaOzz")] =   {"Ozz", "Gotta do my homework quick."},
+    [hash("/CafeteriaOzz")] =   {"Ozz", "Gotta do my homework quick.", "No time for eating"},
     [hash("/CafeteriaFrost")] = {"Frost", "Finally done. Now I can take in the breeze."},
-    [hash("/CafeteriaCoy")] =   {"Coy", "H-hi.. Can you please leave me alone..."},
+    [hash("/CafeteriaCoy")] =   {"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."},
     [hash("/CafeteriaStella")] = {"Stella", "Okay, let's see that potion.", "Ooh... it's so..... black.\nIs it sparkling?", "I don't know... you should drink it!\nI mean May did give you it.", {1, "Me"}, "I really do have a bad feeling about this...", {1, "Stella"}, "What's the worst that can happen?", "You explode?", {1, "Me"}, "Yeah.", {1, "Stella"}, "Come onnn. You know she won't do that.", "She wouldn't hurt her own daughter like that..", {1, "Me"}, "ugh whatever here goes", {8}}
 }
 
