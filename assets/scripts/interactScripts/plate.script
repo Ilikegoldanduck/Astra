@@ -1,22 +1,38 @@
 go.property("held", false)
-go.property("prevheld", false)
 go.property("pressed", false)
 
 go.property("interact_id", hash(""))
 
+function init(self)
+	self.prevheld = {true, true, true, true}
+	pprint(self.prevheld)
+end
+
+function checkprevheld(self)
+	return self.prevheld[1] or self.prevheld[2] or self.prevheld[3] or self.prevheld[4]
+end
+
 function fixed_update(self, dt)
-	if self.held or self.prevheld then
+	if go.get_id() == hash("/collection0/plate2") then
+		pprint(self.prevheld)
+	end
+	if checkprevheld(self) or self.held then
 		sprite.play_flipbook(".", "plateDown")
+		if self.interact_id then
+			local url = msg.url(nil, self.interact_id, "handler")
+			msg.post(url, "interact", {true})
+		end
 	else
 		sprite.play_flipbook(".", "plateUp")
 		self.pressed = false
+		if self.interact_id then
+			local url = msg.url(nil, self.interact_id, "handler")
+			msg.post(url, "interact", {false})
+		end
 	end
-	if self.interact_id then
-		local url = msg.url(nil, self.interact_id, "handler")
-		msg.post(url, "interact", {self.held})
-	end
-	self.prevheld = self.held
-	self.held = false
+	table.remove(self.prevheld, 1)
+	table.insert(self.prevheld, self.held)
+	self.held = false 
 end
 
 function on_message(self, message_id, message, sender)
@@ -26,7 +42,7 @@ function on_message(self, message_id, message, sender)
 		local url = msg.url(nil, message.other_id, "box")
 		if not go.get(url, "pickup") then
 			self.held = true
-			if not self.pressed and not self.prevheld then
+			if not self.pressed and not checkprevheld(self) then
 				msg.post("main:/soundHandler#soundHandler", "playSound", {"click"})
 				self.pressed = true
 			end
