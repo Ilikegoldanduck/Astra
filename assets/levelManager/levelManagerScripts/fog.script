@@ -1,6 +1,6 @@
 go.property("init", false)
 
-go.property("interact_id", hash(""))
+go.property("interact_id", nil)
 
 function init(self)
 	msg.post("#sprite", "disable")
