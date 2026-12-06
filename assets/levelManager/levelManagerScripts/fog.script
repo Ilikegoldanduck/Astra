@@ -7,7 +7,11 @@ function fixed_update(self, dt)
 		self.init = false
 		msg.post("#sprite", "disable")
 	else
-		msg.post("#sprite", "enable")
+		timer.delay(.5, false, function()
+			if not self.init then
+				msg.post("#sprite", "enable")	
+			end
+		end)
 	end
 end
 
