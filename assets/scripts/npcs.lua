@@ -57,10 +57,11 @@ local npcTable = {
     [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     --School time
+    [hash("/schoolCutscene")] = {"Me", "It's a new term.", {7, "Find your seat\nOptional: Talk to your classmates"}, "I guess I should find my seat."},
     [hash("/SeatA")] =  {"Empty Seat", "They're probably not here."},
     [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher literally teaches nothing."}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic."}},
     [hash("/SeatA2")] = {"Drew", "Heya.", "Please don't talk to your friend in class.\nIt's distracting for me."},
-    [hash("/SeatA3")] = {"My desk", "Should I sit down?", {5, {{"Yeah (starts class)", "Doesn't work rn"}, {"No"}}}},
+    [hash("/SeatA3")] = {"My desk", "Should I sit down?", {5, {{"Yeah (starts class)", {8}}, {"No"}}}},
     [hash("/SeatA4")] = {{"Peony", "Hi! You sit right behind me right?"}, {"Peony", "You know that one flower shop near here?", "I like watching the flowers grow there."}},
     [hash("/SeatB")] =  {"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight."},
     [hash("/SeatB1")] = {"Sonia", "ZZZzzz", {1, "Me"}, "I think they're asleep."},
@@ -73,6 +74,8 @@ local npcTable = {
     [hash("/SeatC3")] = {{"Frost", "How do you stand his heat?", {1, "Me"}, "I just keep the window open", {1, "Frost"}, "Whatever, this teacher sucks.\nPutting me next to that guy..."}, {"Frost", "Just gotta deal with him for a few more weeks..."}},
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}}
+    --Class
+    [hash("/schoolCutscene2")] = {"Teacher"}
 }
 
 function npcs.offNpc(toggle)
