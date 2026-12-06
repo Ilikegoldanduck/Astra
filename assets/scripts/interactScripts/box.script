@@ -66,8 +66,8 @@ function on_message(self, message_id, message, sender)
 		go.set_position(self.origin)
 	end 
 	if message_id == hash("contact_point_response") and message.group == hash("astralWall") then
-		local temp1 = physics.raycast(go.get_position() + vmath.vector3(16, 16, 0), go.get_position() + vmath.vector3(16, -16, 0), {hash("astralWall")})
-		local temp2 = physics.raycast(go.get_position() + vmath.vector3(16, 16, 0), go.get_position() + vmath.vector3(-16, 16, 0), {hash("astralWall")})
+		local temp1 = physics.raycast(go.get_position() + vmath.vector3(15, 15, 0), go.get_position() + vmath.vector3(15, -15, 0), {hash("astralWall")})
+		local temp2 = physics.raycast(go.get_position() + vmath.vector3(15, 15, 0), go.get_position() + vmath.vector3(-15, 15, 0), {hash("astralWall")})
 		if not temp1 and not temp2 then
 			self.inAstral = true
 		end

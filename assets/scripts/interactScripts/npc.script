@@ -11,7 +11,7 @@ end
 
 function fixed_update(self, dt)
 	if handler.getPos().y - 8 > self.position.y then
-		self.position.z = .9
+		self.position.z = .85
 	else
 		self.position.z = 0
 	end

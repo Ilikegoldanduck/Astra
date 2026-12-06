@@ -12,6 +12,10 @@ embedded_instances {
   "  texture: \\\"/assets/imgbin/maps/school/school.atlas\\\"\\n"
   "}\\n"
   "\"\n"
+  "  scale {\n"
+  "    x: 0.5\n"
+  "    y: 0.5\n"
+  "  }\n"
   "}\n"
   "embedded_components {\n"
   "  id: \"sprite1\"\n"
@@ -297,8 +301,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 307.0
-    y: -190.0
+    x: 656.0
+    y: -119.0
   }
 }
 embedded_instances {
@@ -389,8 +393,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 307.0
-    y: -130.0
+    x: 378.0
+    y: -138.0
   }
 }
 embedded_instances {
@@ -426,8 +430,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 417.0
-    y: -190.0
+    x: 656.0
+    y: -205.0
   }
 }
 embedded_instances {
@@ -463,8 +467,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 637.0
-    y: -130.0
+    x: 312.0
+    y: -118.0
   }
 }
 embedded_instances {
@@ -500,8 +504,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 357.0
-    y: -276.0
+    x: 732.0
+    y: -221.0
   }
 }
 embedded_instances {
@@ -592,8 +596,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 747.0
-    y: -130.0
+    x: 516.0
+    y: -118.0
   }
 }
 embedded_instances {
@@ -629,8 +633,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 527.0
-    y: -130.0
+    x: 448.0
+    y: -117.0
   }
 }
 embedded_instances {
@@ -666,8 +670,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 747.0
-    y: -190.0
+    x: 592.0
+    y: -118.0
   }
 }
 embedded_instances {
@@ -703,8 +707,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 527.0
-    y: -190.0
+    x: 449.0
+    y: -149.0
   }
 }
 embedded_instances {
@@ -740,8 +744,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 417.0
-    y: -130.0
+    x: 377.0
+    y: -169.0
   }
 }
 embedded_instances {
@@ -777,8 +781,8 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 637.0
-    y: -190.0
+    x: 593.0
+    y: -158.0
   }
 }
 embedded_instances {
@@ -814,7 +818,7 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 307.0
-    y: -250.0
+    x: 798.0
+    y: -126.0
   }
 }

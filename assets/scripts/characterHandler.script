@@ -103,8 +103,8 @@ local function dropBox(override)
 			boxVel.x = 32
 			orgboxVel.x = 32
 		end
-		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
-		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("normalWall")})
+		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + (boxVel * 2), {hash("normalWall")})
+		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - (boxVel * 2), {hash("normalWall")})
 		
 		if bCheck then 
 			boxVel.x = boxVel.x * bCheck.fraction + (bCheck.normal.x * 16)
