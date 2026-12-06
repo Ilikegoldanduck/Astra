@@ -2,6 +2,11 @@ go.property("init", false)
 
 go.property("interact_id", hash(""))
 
+function init(self)
+	msg.post("#sprite", "disable")
+	self.init = true
+end
+
 function fixed_update(self, dt)
 	if self.init then
 		self.init = false
