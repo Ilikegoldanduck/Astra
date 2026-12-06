@@ -5,31 +5,28 @@ local interactables
 local npcMod = require("assets.scripts.npcs")
 
 local npcs = {
-	hash("DeskA")
+	hash("SeatA"),
+	hash("SeatA1"),
+	hash("SeatA2"),
+	hash("SeatA3"),
+	hash("SeatA4"),
+	hash("SeatB"),
+	hash("SeatB1"),
+	hash("SeatB2"),
+	hash("SeatB3"),
+	hash("SeatB4"),
+	hash("SeatC"),
+	hash("SeatC1"),
+	hash("SeatC2"),
+	hash("SeatC3"),
+	hash("SeatC4"),
+	hash("TeacherSeat")
 }
 
 local sceneChange = false
 
 function init(self)
 	sceneChange = false
-	timer.delay(.1, true, function(self, handle)
-		if map then
-			timer.cancel(handle)
-			local mapUrl = msg.url(nil, map, "sprite")
-			timer.delay(1.6, true, function()
-				sprite.play_flipbook(mapUrl, "1")
-				timer.delay(.7, false, function()
-					sprite.play_flipbook(mapUrl, "2")
-				end)
-				timer.delay(.8, false, function()
-					sprite.play_flipbook(mapUrl, "3")
-				end)
-				timer.delay(1.5, false, function()
-					sprite.play_flipbook(mapUrl, "4")
-				end)
-			end)
-		end
-	end)
 end
 
 function on_message(self, message_id, message, sender)
@@ -48,18 +45,9 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[npcs[11]], "disable")
 		end
 	elseif message_id == hash("npcInteraction") then
-		pprint(message)
-		if message[1] == npcs[1] then
-			msg.post(self.interact_id[npcs[10]], "disable") 
-			msg.post(self.interact_id[npcs[11]], "enable")
-		end
+
 	elseif message_id == hash("cutsceneInteraction") then
-		if message[1] == npcs[10] then
-			timer.delay(2, false, function()
-				local url = msg.url(nil, self.interact_id[message[1]], "cutsceneCol")
-				msg.post(url, "enable")
-			end)
-		end
+		
 	elseif message_id == hash("touched") then
 
 	end 
