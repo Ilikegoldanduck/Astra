@@ -50,7 +50,22 @@ local npcTable = {
     [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     --School time
-    [hash("/Desk 1A")] = {"", ""}
+    [hash("/SeatA")] = {"", ""},
+    [hash("/SeatA1")] = {"", ""},
+    [hash("/SeatA2")] = {"", ""},
+    [hash("/SeatA3")] = {"", ""},
+    [hash("/SeatA4")] = {"", ""},
+    [hash("/SeatB")] = {"", ""},
+    [hash("/SeatB1")] = {"", ""},
+    [hash("/SeatB2")] = {"", ""},
+    [hash("/SeatB3")] = {"", ""},
+    [hash("/SeatB4")] = {"", ""},
+    [hash("/SeatC")] = {"", ""},
+    [hash("/SeatC1")] = {"", ""},
+    [hash("/SeatC2")] = {"", ""},
+    [hash("/SeatC3")] = {"", ""},
+    [hash("/SeatC4")] = {"", ""},
+    [hash("/TeacherSeat")] = {"", ""}
 }
 
 function npcs.offNpc(toggle)
