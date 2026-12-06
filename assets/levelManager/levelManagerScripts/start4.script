@@ -33,7 +33,6 @@ function on_message(self, message_id, message, sender)
 		end
 	elseif message_id == hash("npcInteraction") then
 		if message[1] == npcs[3] then
-			BotanicaTaskBoard = true
 			msg.post(self.interact_id[npcs[1]], "disable")
 			msg.post("main:/gameHandler#gameHandler", "load", {"botanica"})
 		end

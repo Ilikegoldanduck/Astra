@@ -49,6 +49,39 @@ function on_message(self, message_id, message, sender)
 		timer.delay(.1, false, function()
 			self.set = true
 		end)
+	elseif not self.pickup and message_id == hash("contact_point_response") and (message.group == hash("wall") or message.group == hash("normalWall")) and math.floor(message.distance) > 0 and message.other_id ~= hash(go.get_id()) then
+		local url = msg.url(nil, message.other_id, "box")
+		local ok, script = pcall(go.get, url, "set")
+		if script ~= nil and not script then
+			
+		elseif not self.set then
+			if message.distance > 16 then
+				go.set_position(go.get_position() + (message.normal * 16))
+			else
+				go.set_position(go.get_position() + (message.normal * message.distance))
+			end
+			self.attempts = self.attempts + 1
+			if self.attempts > 3 then
+				go.set_position(go.get_position() + (vmath.vector3(message.normal.y, message.normal.x, 0) * message.distance))
+				self.attempts = 0
+			end
+		elseif self.set then
+			self.checkers = self.checkers + 1
+			if self.checkers > 3 then
+				self.attempts = 0
+				self.set = false
+				timer.delay(.1, false, function()
+					self.set = true
+				end)
+			end
+			timer.delay(.1, false, function()
+				self.checkers = self.checkers - 1
+			end)
+		end
+	elseif message_id == hash("unload") then
+		go.set_position(self.origin)
+	--[[
+	
 	elseif not self.pickup and message.other_id ~= hash(go.get_id()) and message_id == hash("contact_point_response") and message.group == hash("wall") and math.floor(message.distance) > 0 then
 		local url = msg.url(nil, message.other_id, "box")
 		local ok, script = pcall(go.get, url, "set")
@@ -88,7 +121,7 @@ function on_message(self, message_id, message, sender)
 		msg.post(url, "tele")
 		timer.delay(1, false, function()
 			self.cd = false
-		end)
+		end) ]]
 	elseif message_id == hash("reset") then
 		go.set_position(self.origin)
 	end 

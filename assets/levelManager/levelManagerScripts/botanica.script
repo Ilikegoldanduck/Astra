@@ -62,7 +62,6 @@ function on_message(self, message_id, message, sender)
 		if message[1] == npcs[1] then
 			msg.post(self.interact_id[npcs[10]], "disable") 
 			msg.post(self.interact_id[npcs[11]], "enable")
-			exitEnabled = true
 		end
 	elseif message_id == hash("cutsceneInteraction") then
 		if message[1] == npcs[10] then

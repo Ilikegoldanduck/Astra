@@ -54,7 +54,11 @@ function on_message(self, message_id, message, sender)
 				elseif message[1] == "start3" then
 					go.set_position(vmath.vector3(190, -20, 0), "/player")
 				elseif message[1] == "start4" then
-					go.set_position(vmath.vector3(1410, 1690, 0), "/player")
+					if message[2] == 1 then
+						go.set_position(vmath.vector3(1410, 1690, 0), "/player")
+					elseif message[2] == 2 then
+						go.set_position(vmath.vector3(2800, 3070, 0), "/player")
+					end
 				end
 			else
 				go.set_position(vmath.vector3(), "/player")
