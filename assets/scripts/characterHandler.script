@@ -75,6 +75,7 @@ local function checkArea()
 end
 
 local boxVel = vmath.vector3()
+local orgboxVel = vmath.vector3()
 
 local corners = {
 	vmath.vector3(1, 1, 0),
@@ -88,15 +89,21 @@ local function dropBox(override)
 		local override2 = false
 		boxVel.x = 0
 		boxVel.y = 0
+		orgboxVel.x = 0
+		orgboxVel.y = 0
 		pickup = false
 		if (override or lastInput) == "left" then
 			boxVel.x = -32
+			orgboxVel.x = -32
 		elseif (override or lastInput) == "down" then
 			boxVel.y = -32
+			orgboxVel.y = -32
 		elseif (override or lastInput) == "up" then
 			boxVel.y = 32
+			orgboxVel.y = 32
 		else
 			boxVel.x = 32
+			orgboxVel.x = 32
 		end
 		local bCheck = physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() + boxVel, {hash("normalWall")})
 		local pCheck = physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("wall")}) or physics.raycast(go.get_position(), go.get_position() - boxVel, {hash("normalWall")})
@@ -164,6 +171,7 @@ local function dropBox(override)
 			end
 		else
 			go.set_position(go.get_position() + boxVel, box)
+			go.set_position(go.get_position() - (orgboxVel - boxVel))
 			msg.post(box, "pickup", {pickup})
 			box = nil
 		end
