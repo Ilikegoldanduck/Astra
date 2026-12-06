@@ -78,6 +78,7 @@ local npcTable = {
     [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula.", {3, {"school2"}}, {9, false}, "Class's over!"},
     [hash("/school2Exit")] = {"Cafeteria", "Enter?", {5, {{"Yeah", {3, {"cafeteria"}}}, {"No"}}}},
     --Cafeteria
+    [hash("/CafeteriaCutscene")] =  {"Me", "I should sit with Stella.", "I promised to eat lunch with her."},
     [hash("/CafeteriaGale")] =  {"Gale", "I did not learn anything."},
     [hash("/CafeteriaDrew")] =  {"Drew", "I could NOT hear the teacher over you guys."},
     [hash("/CafeteriaPeony")] = {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
