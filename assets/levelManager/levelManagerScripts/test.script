@@ -2,15 +2,9 @@ go.property("offTele", true)
 go.property("frameCheckTele", false)
 
 local npcs = {
-	hash("/boxPortals"),
-	hash("/lever"),
-	hash("/playerPlate"),
-	hash("/portal1"),
-	hash("/portal2"),
-	hash("/summonButton"),
-	hash("/teleBox"),
-	hash("/teleBox1")
 }
+
+local interactables
 
 function fixed_update(self, dt)
 	if not self.offTele then
@@ -27,10 +21,18 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			self.interact_id[hash("/thing")]
+			hash("/boxPortals"),
+			hash("/lever"),
+			hash("/playerPlate"),
+			hash("/portal1"),
+			hash("/portal2"),
+			hash("/summonButton"),
+			hash("/teleBox"),
+			hash("/teleBox1")
 		}
 
 		for i, v in ipairs(npcs) do
+			pprint(v)
 			msg.post(self.interact_id[v], "init", {v})
 		end
 	elseif message_id == hash("touched") then
@@ -38,11 +40,8 @@ function on_message(self, message_id, message, sender)
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start3"})
 		end
-	end
-
-	if message_id == hash("tele") then
+	elseif message_id == hash("tele") then
 		
-	elseif message_id == hash("plates") then
 		if temp == hash("/playerPlate") then
 			if message[1] then
 				msg.post("/boxPortal", "enableCol")
@@ -51,9 +50,19 @@ function on_message(self, message_id, message, sender)
 			end
 		end
 	elseif message_id == hash("interact") then
-		if temp == hash("/lever") and message[1] then
-			msg.post("/teleBox#box", "reset")
-			msg.post("/teleBox1#box", "reset")
+		if sender.path == self.interact_id[interactables[6]] then 
+			factory.create(msg.url(nil, self.interact_id[interactables[6]], "boxfact"), vmath.vector3(-120, 0, 0))
+		elseif sender.path == interactables[2] then
+			wall2[1] = message[1]
+		elseif sender.path == interactables[3] then 
+			wall1[1] = message[1]
+		elseif sender.path == interactables[4] then
+			wall3[1] = message[1]
+			wall4[3] = message[1]
+		elseif sender.path == interactables[5] then
+			wall4[1] = message[1]
+		elseif sender.path == interactables[6] then
+			wall4[2] = message[1]
 		end
 	elseif message_id == hash("portal") then
 		
