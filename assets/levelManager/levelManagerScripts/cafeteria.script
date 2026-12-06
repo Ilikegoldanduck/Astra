@@ -17,7 +17,7 @@ local npcs = {
 	hash("/CafeteriaOzz"),
 	hash("/CafeteriaFrost"),
 	hash("/CafeteriaCoy"),
-	hash("/CafeteriaStella"),
+	hash("/CafeteriaStella")
 }
 
 local sceneChange = false
