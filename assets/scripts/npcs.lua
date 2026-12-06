@@ -50,22 +50,22 @@ local npcTable = {
     [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     --School time
-    [hash("/SeatA")] = {"", ""},
-    [hash("/SeatA1")] = {"", ""},
+    [hash("/SeatA")] =  {"Empty Seat", "They're probably not here."},
+    [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher literally teaches nothing"}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic"}},
     [hash("/SeatA2")] = {"", ""},
-    [hash("/SeatA3")] = {"", ""},
-    [hash("/SeatA4")] = {"", ""},
-    [hash("/SeatB")] = {"", ""},
-    [hash("/SeatB1")] = {"", ""},
-    [hash("/SeatB2")] = {"", ""},
-    [hash("/SeatB3")] = {"", ""},
-    [hash("/SeatB4")] = {"", ""},
-    [hash("/SeatC")] = {"", ""},
-    [hash("/SeatC1")] = {"", ""},
-    [hash("/SeatC2")] = {"", ""},
-    [hash("/SeatC3")] = {"", ""},
-    [hash("/SeatC4")] = {"", ""},
-    [hash("/TeacherSeat")] = {"", ""}
+    [hash("/SeatA3")] = {"My desk", "Should I sit down?", {5, {{"Yeah (starts class)", "Doesn't work rn"}, {"No"}}}},
+    [hash("/SeatA4")] = {"Peony", ""},
+    [hash("/SeatB")] =  {"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight"},
+    [hash("/SeatB1")] = {"Seat B2", ""},
+    [hash("/SeatB2")] = {{"Stella", "Hey! Wanna hang out during lunch?", {1, "Me"}, "Yeah. I would love to.", {1, "Stella"}, "Cool!"}, {"Stella", "Can't wait!"}},
+    [hash("/SeatB3")] = {"Seat B4", ""},
+    [hash("/SeatB4")] = {"Seat B5", ""},
+    [hash("/SeatC")] =  {"Seat C1", ""},
+    [hash("/SeatC1")] = {"Seat C2", ""},
+    [hash("/SeatC2")] = {"Seat C3", ""},
+    [hash("/SeatC3")] = {"Seat C4", ""},
+    [hash("/SeatC4")] = {"Seat C5", ""},
+    [hash("/TeacherSeat")] = {"Teacher Desk", ""}
 }
 
 function npcs.offNpc(toggle)

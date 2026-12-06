@@ -5,22 +5,23 @@ local interactables
 local npcMod = require("assets.scripts.npcs")
 
 local npcs = {
-	hash("SeatA"),
-	hash("SeatA1"),
-	hash("SeatA2"),
-	hash("SeatA3"),
-	hash("SeatA4"),
-	hash("SeatB"),
-	hash("SeatB1"),
-	hash("SeatB2"),
-	hash("SeatB3"),
-	hash("SeatB4"),
-	hash("SeatC"),
-	hash("SeatC1"),
-	hash("SeatC2"),
-	hash("SeatC3"),
-	hash("SeatC4"),
-	hash("TeacherSeat")
+	hash("/SeatA"),
+	hash("/SeatA1"),
+	hash("/SeatA2"),
+	hash("/SeatA3"),
+	hash("/SeatA4"),
+	hash("/SeatB"),
+	hash("/SeatB1"),
+	hash("/SeatB2"),
+	hash("/SeatB3"),
+	hash("/SeatB4"),
+	hash("/SeatC"),
+	hash("/SeatC1"),
+	hash("/SeatC2"),
+	hash("/SeatC3"),
+	hash("/SeatC4"),
+	hash("/TeacherSeat"),
+	hash("/schoolCutscene")
 }
 
 local sceneChange = false
@@ -47,7 +48,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("npcInteraction") then
 
 	elseif message_id == hash("cutsceneInteraction") then
-		
+
 	elseif message_id == hash("touched") then
 
 	end 
