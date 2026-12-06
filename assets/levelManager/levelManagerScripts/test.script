@@ -53,16 +53,7 @@ function on_message(self, message_id, message, sender)
 		if sender.path == self.interact_id[interactables[6]] then 
 			factory.create(msg.url(nil, self.interact_id[interactables[6]], "boxfact"), vmath.vector3(-120, 0, 0))
 		elseif sender.path == interactables[2] then
-			wall2[1] = message[1]
-		elseif sender.path == interactables[3] then 
-			wall1[1] = message[1]
-		elseif sender.path == interactables[4] then
-			wall3[1] = message[1]
-			wall4[3] = message[1]
-		elseif sender.path == interactables[5] then
-			wall4[1] = message[1]
-		elseif sender.path == interactables[6] then
-			wall4[2] = message[1]
+			
 		end
 	elseif message_id == hash("portal") then
 		
