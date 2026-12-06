@@ -1,10 +1,26 @@
 go.property("npc_id", "/temp")
 
 go.property("interact_id", hash(""))
+go.property("position", vmath.vector3())
+
+local handler = require("assets.scripts.handler")
+
+function init(self)
+	self.position = go.get_position()
+end
+
+function fixed_update(self, dt)
+	if handler.getPos().y - 8 > self.position.y then
+		self.position.z = .9
+	else
+		self.position.z = 0
+	end
+	go.set_position(self.position)
+end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
-		self.interact_id = message.interact_id 
+		self.interact_id = message.interact_id
 	elseif message_id == hash("init") then
 		self.npc_id = message[1]
 	elseif message_id == hash("interaction") then

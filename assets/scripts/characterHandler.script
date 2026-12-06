@@ -172,6 +172,7 @@ local function dropBox(override)
 		else
 			go.set_position(go.get_position() + boxVel, box)
 			go.set_position(go.get_position() - (orgboxVel - boxVel))
+			handler.setPos(go.get_position())
 			msg.post(box, "pickup", {pickup})
 			box = nil
 		end
@@ -208,6 +209,7 @@ local function move(vel)
 			end
 		end
 		go.set_position(go.get_position() + vel)
+		handler.setPos(go.get_position())
 		if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 and phase and ground and not footstepsPlayed then
 			msg.post(ground, "playSound", {})
 			footstepsPlayed = true
@@ -301,6 +303,7 @@ function on_message(self, message_id, message, sender)
 			inWall = true
 			if ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
 				go.set_position(go.get_position() + (message.normal * message.distance))
+				handler.setPos(go.get_position())
 			end
 		end
 		if phase and message.group == hash("npc") then
@@ -424,7 +427,7 @@ function on_input(self, action_id, action)
 				moveMulti = 1
 			else
 				particlefx.play("#trail")
-				go.set_position(vmath.vector3(0, 0, -1), "/go")
+				go.set_position(vmath.vector3(0, 0, -1.1), "/go")
 				moveMulti = 1.5
 				startChimes()
 			end
