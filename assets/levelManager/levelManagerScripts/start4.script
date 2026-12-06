@@ -8,7 +8,32 @@ local npcs = {
 	hash("/BotanicaTaskBoard"),
 	hash("/Apartment"),
 	hash("/Botanica"),
-	hash("/School")
+	hash("/School"),
+	hash("/dot"),
+	hash("/dot1"),
+	hash("/dot2"),
+	hash("/dot3"),
+	hash("/dot4"),
+	hash("/dot5"),
+	hash("/dot6"),
+	hash("/dot7"),
+	hash("/dot8"),
+	hash("/dot9"),
+	hash("/dot10"),
+	hash("/dot11"),
+	hash("/dot12"),
+	hash("/dot13"),
+	hash("/dot14"),
+	hash("/dot15"),
+	hash("/dot16"),
+	hash("/dot17"),
+	hash("/dot18"),
+	hash("/dot19"),
+	hash("/dot20"),
+	hash("/dot21"),
+	hash("/dot22"),
+	hash("/dot23"),
+	hash("/dot24")
 }
 
 local sceneChange = false

@@ -5,8 +5,9 @@ local npcIndex = {
     [hash("/bed")] = 0,
     [hash("/wardrobe")] = 0,
     [hash("/doors")] = 0,
-    [hash("/Trevor")] = 0, 
+    [hash("/Trevor")] = 0,
     [hash("/start3FlowerVase")] = 0,
+    [hash("/start4")] = 0,
     [hash("/BotanicaTaskBoard")] = 0,
     [hash("/May")] = 0,
     [hash("/Botanica")] = 0,
@@ -28,12 +29,13 @@ local npcTable = {
     [hash("/dream1")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "You should also press \"Z\" to talk to interact things!", {1, "Me"}, "Where am I?", "This.. seems familiar..?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
     [hash("/sign1")] = {"Sign", "Did you know, \"Z\" can be used to interact with objects?", "Try it out on those levers behind you!"},
     [hash("/sign2")] = {"Sign", "Put these boxes on these plates!", "They'll open up something."},
-    [hash("/sign3")] = {"Sign", "Press \"Space\" to open a new perspective!", "This is called phase shifting or \"Astral\". \nIt'll be useful in later puzzles."}, 
+    [hash("/sign3")] = {"Sign", "Press \"Space\" to open a new perspective!", "This is called phase shifting or \"Astral\". \nIt'll be useful in later puzzles."},
     [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should use astral on the boxes.", "I'll... show up later in the puzzle! See ya!"},
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did in the last puzzle?", "I hope you did! This one's the same concept somewhat :p", "Just remember to do the other room :p"},
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "yes you heard that right."}},
     --Start 1-3 Sequence
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
+    [hash("/start4")] = {{"", {5, "Follow the dots!"}}, {"", {1, ""}}},
     [hash("/bed")] = {{"Bed", "I sleep there."}, {"Bed", "Not now. I have school"}},
     [hash("/stool")] = {"Stool", "Uncomfortable"}, 
     [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},
@@ -104,8 +106,8 @@ function npcs.offNpc(toggle)
     return temp
 end
 
-function npcs.getNpcs(npc) 
-    if npcIndex[npc] then 
+function npcs.getNpcs(npc)
+    if npcIndex[npc] then
         if npcIndex[npc] ~= #npcTable[npc] then
             npcIndex[npc] = npcIndex[npc] + 1
         end

@@ -1,4 +1,202 @@
 name: "start4"
+instances {
+  id: "dots"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    y: 83.0
+  }
+}
+instances {
+  id: "dots1"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    y: 322.0
+  }
+}
+instances {
+  id: "dots2"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 39.0
+    y: 549.0
+  }
+}
+instances {
+  id: "dots3"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 78.0
+    y: 778.0
+  }
+}
+instances {
+  id: "dots4"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 86.0
+    y: 1054.0
+  }
+}
+instances {
+  id: "dots5"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 92.0
+    y: 1266.0
+  }
+}
+instances {
+  id: "dots6"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 241.0
+    y: 1426.0
+  }
+}
+instances {
+  id: "dots7"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 486.0
+    y: 1459.0
+  }
+}
+instances {
+  id: "dots8"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 718.0
+    y: 1498.0
+  }
+}
+instances {
+  id: "dots9"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 955.0
+    y: 1528.0
+  }
+}
+instances {
+  id: "dots10"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 1154.0
+    y: 1558.0
+  }
+}
+instances {
+  id: "dots11"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 1358.0
+    y: 1594.0
+  }
+}
+instances {
+  id: "dots12"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 1570.0
+    y: 1619.0
+  }
+}
+instances {
+  id: "dots13"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 1744.0
+    y: 1641.0
+  }
+}
+instances {
+  id: "dots14"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 1885.0
+    y: 1715.0
+  }
+}
+instances {
+  id: "dots15"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2020.0
+    y: 1809.0
+  }
+}
+instances {
+  id: "dots16"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2150.0
+    y: 1878.0
+  }
+}
+instances {
+  id: "dots17"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2286.0
+    y: 1964.0
+  }
+}
+instances {
+  id: "dots18"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2463.0
+    y: 2110.0
+  }
+}
+instances {
+  id: "dots19"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2616.0
+    y: 2252.0
+  }
+}
+instances {
+  id: "dots20"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2743.0
+    y: 2435.0
+  }
+}
+instances {
+  id: "dots21"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2767.0
+    y: 2603.0
+  }
+}
+instances {
+  id: "dots22"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2778.0
+    y: 2752.0
+  }
+}
+instances {
+  id: "dots23"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2767.0
+    y: 2905.0
+  }
+}
+instances {
+  id: "dots24"
+  prototype: "/assets/gameObjects/dots.go"
+  position {
+    x: 2742.0
+    y: 3016.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "go"
@@ -28,6 +226,31 @@ embedded_instances {
   children: "Apartment"
   children: "Botanica"
   children: "BotanicaTaskBoard"
+  children: "dots"
+  children: "dots1"
+  children: "dots10"
+  children: "dots11"
+  children: "dots12"
+  children: "dots13"
+  children: "dots14"
+  children: "dots15"
+  children: "dots16"
+  children: "dots17"
+  children: "dots18"
+  children: "dots19"
+  children: "dots2"
+  children: "dots20"
+  children: "dots21"
+  children: "dots22"
+  children: "dots23"
+  children: "dots24"
+  children: "dots3"
+  children: "dots4"
+  children: "dots5"
+  children: "dots6"
+  children: "dots7"
+  children: "dots8"
+  children: "dots9"
   data: "components {\n"
   "  id: \"handler\"\n"
   "  component: \"/assets/levelManager/levelManagerScripts/start4.script\"\n"
