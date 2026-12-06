@@ -256,7 +256,7 @@ embedded_instances {
   children: "CafeteriaStella"
   data: "components {\n"
   "  id: \"handler\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/school1.script\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/cafeteria.script\"\n"
   "}\n"
   ""
   position {

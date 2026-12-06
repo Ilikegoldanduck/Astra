@@ -42,7 +42,7 @@ function on_message(self, message_id, message, sender)
 		if message[1] == npcs[14] then
 			timer.delay(10, false, function()
 				msg.post(self.interact_id[npcs[2]], "enable")
-				for i = 3, 14 then
+				for i = 3, 14 do
 					msg.post(self.interact_id[npcs[i]], "disable")
 				end
 			end)
