@@ -19,7 +19,7 @@ local npcIndex = {
     [hash("/TeacherSeat")] = 0
 }
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
 local npcTable = {
     --Dream Sequence
     [hash("/dream1")] = {"Sign", "Hi! You should press \'Z\' to move to the next text.", "You should also press \"Z\" to talk to interact things!", {1, "Me"}, "Where am I?", "This.. seems familiar..?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
@@ -73,9 +73,10 @@ local npcTable = {
     [hash("/SeatC2")] = {"Ozz", "I forgot to do my homework.", "Is my grade going to tank?\nOh no.."},
     [hash("/SeatC3")] = {{"Frost", "How do you stand his heat?", {1, "Me"}, "I just keep the window open", {1, "Frost"}, "Whatever, this teacher sucks.\nPutting me next to that guy..."}, {"Frost", "Just gotta deal with him for a few more weeks..."}},
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
-    [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}}
-    --Class
-    [hash("/schoolCutscene2")] = {"Teacher"}
+    [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
+    --Class 
+    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays as it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula", "Class's over!"},
+    [hash("/duno")] = {}
 }
 
 function npcs.offNpc(toggle)

@@ -21,7 +21,8 @@ local npcs = {
 	hash("/SeatC3"),
 	hash("/SeatC4"),
 	hash("/TeacherSeat"),
-	hash("/schoolCutscene")
+	hash("/schoolCutscene"),
+	hash("/schoolCutscene2")
 }
 
 local sceneChange = false
@@ -39,14 +40,11 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
-
-		if npcMod.getNpcsIndex(hash("/May")) > 1 then
-			msg.post(self.interact_id[npcs[10]], "disable")
-		else
-			msg.post(self.interact_id[npcs[11]], "disable")
-		end
+		msg.post(self.interact_id[npcs[18]], "disable")
 	elseif message_id == hash("npcInteraction") then
-
+		if message[1] == npcs[4] then
+			msg.post(self.interact_id[npcs[18]], "enable")
+		end
 	elseif message_id == hash("cutsceneInteraction") then
 
 	elseif message_id == hash("touched") then

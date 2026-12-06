@@ -142,6 +142,18 @@ function setText(text, order)
 		elseif temptemp[1] == 8 then
 			msg.post(npcID, "interaction", {index, npcIndex})
 			indexText()
+		elseif temptemp[1] == 9 then
+			textDone = false
+			pprint(temptemp)
+			if temptemp[2] then
+				gui.animate(gui.get_node("blackout"), "color.w", 1, gui.EASING_LINEAR, 2, 0, function()
+					indexText()
+				end)
+			else
+				gui.animate(gui.get_node("blackout"), "color.w", 0, gui.EASING_LINEAR, 2, 0, function()
+					indexText()
+				end)
+			end
 		end
 	end
 end
