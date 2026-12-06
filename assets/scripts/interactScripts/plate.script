@@ -5,7 +5,6 @@ go.property("interact_id", hash(""))
 
 function init(self)
 	self.prevheld = {true, true, true, true}
-	pprint(self.prevheld)
 end
 
 function checkprevheld(self)
@@ -13,9 +12,6 @@ function checkprevheld(self)
 end
 
 function fixed_update(self, dt)
-	if go.get_id() == hash("/collection0/plate2") then
-		pprint(self.prevheld)
-	end
 	if checkprevheld(self) or self.held then
 		sprite.play_flipbook(".", "plateDown")
 		if self.interact_id then
