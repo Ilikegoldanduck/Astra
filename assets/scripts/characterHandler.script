@@ -215,7 +215,7 @@ local function move(vel)
 			footstepsPlayed = true
 			local tempSound = ground
 			timer.delay(.5, false, function()
-				msg.post(ground, "endSound", {})
+				msg.post(tempSound, "endSound", {})
 				footstepsPlayed = false
 			end)
 		end
