@@ -35,7 +35,7 @@ local npcTable = {
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "yes you heard that right."}},
     --Start 1-3 Sequence
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
-    [hash("/start4")] = {{"", {5, "Follow the dots!"}}, {"", {1, ""}}},
+    [hash("/start4")] = {{"", {7, "Follow the dots!"}}, {"", {1, ""}}},
     [hash("/bed")] = {{"Bed", "I sleep there."}, {"Bed", "Not now. I have school"}},
     [hash("/stool")] = {"Stool", "Uncomfortable"}, 
     [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},

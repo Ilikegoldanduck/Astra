@@ -9,6 +9,7 @@ local npcs = {
 	hash("/Apartment"),
 	hash("/Botanica"),
 	hash("/School"),
+	hash("/start4"),
 	hash("/dots"),
 	hash("/dots1"),
 	hash("/dots2"),
