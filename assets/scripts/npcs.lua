@@ -14,7 +14,9 @@ local npcIndex = {
     [hash("/SeatA4")] = 0,
     [hash("/SeatB2")] = 0,
     [hash("/SeatB3")] = 0,
-    [hash("/SeatC3")] = 0
+    [hash("/SeatC3")] = 0,
+    [hash("/SeatC4")] = 0,
+    [hash("/TeacherSeat")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction
@@ -67,10 +69,10 @@ local npcTable = {
     [hash("/SeatB4")] = {"Hemo", "Oh.. I'm bleeding again.."},
     [hash("/SeatC")] =  {"Zeph", "I don't want to be here.", "Just. Get. Me. Out."},
     [hash("/SeatC1")] = {"Karn", "Sonia's always sleeping.", "I don't know why but it pisses me off"},
-    [hash("/SeatC2")] = {"", ""},
+    [hash("/SeatC2")] = {"Ozz", "I forgot to do my homework.", "Is my grade going to tank?\nOh no.."},
     [hash("/SeatC3")] = {{"Frost", "How do you stand his heat?", {1, "Me"}, "I just keep the window open", {1, "Frost"}, "Whatever, this teacher sucks.\nPutting me next to that guy..."}, {"Frost", "Just gotta deal with him for a few more weeks..."}},
-    [hash("/SeatC4")] = {"", ""},
-    [hash("/TeacherSeat")] = {"Teacher Desk", ""}
+    [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
+    [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}}
 }
 
 function npcs.offNpc(toggle)
