@@ -7,19 +7,11 @@ instances {
   }
 }
 instances {
-  id: "teleBox"
-  prototype: "/assets/gameObjects/teleBox.go"
+  id: "playerPlate"
+  prototype: "/assets/gameObjects/playerPlates.go"
   position {
-    x: -115.0
-    y: 104.0
-  }
-}
-instances {
-  id: "teleBox1"
-  prototype: "/assets/gameObjects/teleBox.go"
-  position {
-    x: -173.0
-    y: 105.0
+    x: 110.0
+    y: 113.0
   }
 }
 instances {
@@ -37,14 +29,6 @@ instances {
   }
 }
 instances {
-  id: "playerPlate"
-  prototype: "/assets/gameObjects/playerPlates.go"
-  position {
-    x: 110.0
-    y: 113.0
-  }
-}
-instances {
   id: "boxPortal"
   prototype: "/assets/gameObjects/boxPortals.go"
   position {
@@ -52,7 +36,97 @@ instances {
     y: 113.0
   }
 }
+instances {
+  id: "teleBox1"
+  prototype: "/assets/gameObjects/teleBox.go"
+  position {
+    x: -173.0
+    y: 105.0
+  }
+}
+instances {
+  id: "teleBox"
+  prototype: "/assets/gameObjects/teleBox.go"
+  position {
+    x: -115.0
+    y: 104.0
+  }
+}
 scale_along_z: 0
+embedded_instances {
+  id: "interactables"
+  children: "boxPortal"
+  children: "boxes"
+  children: "lever"
+  children: "player"
+  children: "playerPlate"
+  children: "portal1"
+  children: "portal2"
+  children: "summonButton"
+  data: "components {\n"
+  "  id: \"ch1\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/test.script\"\n"
+  "}\n"
+  ""
+}
+embedded_instances {
+  id: "textstuff"
+  data: "embedded_components {\n"
+  "  id: \"label\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"portals\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 234.0\n"
+  "    y: 42.0\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"label1\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"teleboxes\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: -146.0\n"
+  "    y: 143.0\n"
+  "  }\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"label2\"\n"
+  "  type: \"label\"\n"
+  "  data: \"size {\\n"
+  "  x: 128.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
+  "text: \\\"playerplate & boxportal\\\\n"
+  "\\\"\\n"
+  "  \\\"put a box on the portal and step on the plate\\\\n"
+  "\\\"\\n"
+  "  \\\"\\\"\\n"
+  "font: \\\"/builtins/fonts/default.font\\\"\\n"
+  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
+  "\"\n"
+  "  position {\n"
+  "    x: 151.0\n"
+  "    y: 147.0\n"
+  "  }\n"
+  "}\n"
+  ""
+}
 embedded_instances {
   id: "player"
   children: "go"
@@ -139,22 +213,6 @@ embedded_instances {
   ""
 }
 embedded_instances {
-  id: "go"
-  data: "embedded_components {\n"
-  "  id: \"camera\"\n"
-  "  type: \"camera\"\n"
-  "  data: \"aspect_ratio: 1.0\\n"
-  "fov: 0.7854\\n"
-  "near_z: -1.0\\n"
-  "far_z: 1.0\\n"
-  "orthographic_projection: 1\\n"
-  "orthographic_zoom: 1.5\\n"
-  "orthographic_mode: ORTHO_MODE_AUTO_COVER\\n"
-  "\"\n"
-  "}\n"
-  ""
-}
-embedded_instances {
   id: "summonButton"
   data: "components {\n"
   "  id: \"button\"\n"
@@ -165,6 +223,10 @@ embedded_instances {
   "  type: \"sprite\"\n"
   "  data: \"default_animation: \\\"anim\\\"\\n"
   "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 32.0\\n"
+  "  y: 32.0\\n"
+  "}\\n"
   "textures {\\n"
   "  sampler: \\\"texture_sampler\\\"\\n"
   "  texture: \\\"/builtins/graphics/particle_blob.tilesource\\\"\\n"
@@ -222,10 +284,18 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "interactables"
-  data: "components {\n"
-  "  id: \"ch1\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/test.script\"\n"
+  id: "go"
+  data: "embedded_components {\n"
+  "  id: \"camera\"\n"
+  "  type: \"camera\"\n"
+  "  data: \"aspect_ratio: 1.0\\n"
+  "fov: 0.7854\\n"
+  "near_z: -1.0\\n"
+  "far_z: 1.0\\n"
+  "orthographic_projection: 1\\n"
+  "orthographic_zoom: 1.5\\n"
+  "orthographic_mode: ORTHO_MODE_AUTO_COVER\\n"
+  "\"\n"
   "}\n"
   ""
 }
@@ -237,62 +307,4 @@ embedded_instances {
   position {
     z: 1.0
   }
-}
-embedded_instances {
-  id: "textstuff"
-  data: "embedded_components {\n"
-  "  id: \"label\"\n"
-  "  type: \"label\"\n"
-  "  data: \"size {\\n"
-  "  x: 128.0\\n"
-  "  y: 32.0\\n"
-  "}\\n"
-  "text: \\\"portals\\\"\\n"
-  "font: \\\"/builtins/fonts/default.font\\\"\\n"
-  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
-  "\"\n"
-  "  position {\n"
-  "    x: 234.0\n"
-  "    y: 42.0\n"
-  "  }\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"label1\"\n"
-  "  type: \"label\"\n"
-  "  data: \"size {\\n"
-  "  x: 128.0\\n"
-  "  y: 32.0\\n"
-  "}\\n"
-  "text: \\\"teleboxes\\\\n"
-  "\\\"\\n"
-  "  \\\"\\\"\\n"
-  "font: \\\"/builtins/fonts/default.font\\\"\\n"
-  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
-  "\"\n"
-  "  position {\n"
-  "    x: -146.0\n"
-  "    y: 143.0\n"
-  "  }\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"label2\"\n"
-  "  type: \"label\"\n"
-  "  data: \"size {\\n"
-  "  x: 128.0\\n"
-  "  y: 32.0\\n"
-  "}\\n"
-  "text: \\\"playerplate & boxportal\\\\n"
-  "\\\"\\n"
-  "  \\\"put a box on the portal and step on the plate\\\\n"
-  "\\\"\\n"
-  "  \\\"\\\"\\n"
-  "font: \\\"/builtins/fonts/default.font\\\"\\n"
-  "material: \\\"/builtins/fonts/label-df.material\\\"\\n"
-  "\"\n"
-  "  position {\n"
-  "    x: 151.0\n"
-  "    y: 147.0\n"
-  "  }\n"
-  "}\n"
-  ""
 }

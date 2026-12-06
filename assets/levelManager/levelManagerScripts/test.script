@@ -1,6 +1,17 @@
 go.property("offTele", true)
 go.property("frameCheckTele", false)
 
+local npcs = {
+	hash("/boxPortals"),
+	hash("/lever"),
+	hash("/playerPlate"),
+	hash("/portal1"),
+	hash("/portal2"),
+	hash("/summonButton"),
+	hash("/teleBox"),
+	hash("/teleBox1")
+}
+
 function fixed_update(self, dt)
 	if not self.offTele then
 		if self.frameCheckTele then
@@ -13,16 +24,24 @@ end
 
 function on_message(self, message_id, message, sender)
 	local temp = msg.url(sender).path
-	if message_id == hash("tele") then
-		self.frameCheckTele = false
-		if self.offTele then
-			self.offTele = false
-			if temp == hash("/teleBox") then
-				go.set_position(go.get_position("/teleBox1"), "/player")
-			elseif temp == hash("/teleBox1") then
-				go.set_position(go.get_position("/teleBox"), "/player")
-			end
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+			self.interact_id[hash("/thing")]
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
 		end
+	elseif message_id == hash("touched") then
+		if sender.path == interactables[1] and not sceneChange then
+			sceneChange = true
+			msg.post("main:/gameHandler#gameHandler", "load", {"start3"})
+		end
+	end
+
+	if message_id == hash("tele") then
+		
 	elseif message_id == hash("plates") then
 		if temp == hash("/playerPlate") then
 			if message[1] then
@@ -37,16 +56,6 @@ function on_message(self, message_id, message, sender)
 			msg.post("/teleBox1#box", "reset")
 		end
 	elseif message_id == hash("portal") then
-		self.frameCheckTele = false
-		if self.offTele then
-			self.offTele = false
-			if temp == hash("/portal1") then
-				go.set_position(go.get_position("/portal2"), "/player")
-			elseif temp == hash("/portal2") then
-				go.set_position(go.get_position("/portal1"), "/player")
-			elseif temp == hash("/boxPortal") then
-				go.set_position(vmath.vector3(100, 50, go.get_position(message[1]).z), message[1])
-			end
-		end
+		
 	end
 end
