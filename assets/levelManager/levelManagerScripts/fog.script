@@ -1,4 +1,5 @@
 go.property("init", false)
+go.property("previnit", false)
 
 go.property("interact_id", hash(""))
 
@@ -8,16 +9,16 @@ function init(self)
 end
 
 function fixed_update(self, dt)
-	if self.init then
-		self.init = false
-		msg.post("#sprite", "disable")
-	else
-		timer.delay(.5, false, function()
-			if not self.init then
-				msg.post("#sprite", "enable")	
-			end
-		end)
+	if self.previnit == self.init then
+		if self.init then
+			self.init = false
+			msg.post("#sprite", "disable")
+		else
+			msg.post("#sprite", "enable")
+		end
 	end
+	self.previnit = self.init
+	self.init = false
 end
 
 function on_message(self, message_id, message, sender)
