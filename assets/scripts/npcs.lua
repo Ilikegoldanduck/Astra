@@ -16,7 +16,10 @@ local npcIndex = {
     [hash("/SeatB3")] = 0,
     [hash("/SeatC3")] = 0,
     [hash("/SeatC4")] = 0,
-    [hash("/TeacherSeat")] = 0
+    [hash("/TeacherSeat")] = 0,
+    [hash("/CafeteriaEtnal")] = 0,
+    [hash("/CafeteriaHemo")] = 0,
+    [hash("/CafeteriaCoy")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -30,7 +33,7 @@ local npcTable = {
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did in the last puzzle?", "I hope you did! This one's the same concept somewhat :p", "Just remember to do the other room :p"},
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "yes you heard that right."}},
     --Start 1-3 Sequence
-    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring Ring Ring*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
+    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {{"Bed", "I sleep there."}, {"Bed", "Not now. I have school"}},
     [hash("/stool")] = {"Stool", "Uncomfortable"}, 
     [hash("/wardrobe")] = {{"Wardrobe", "I only own purple"}, {"Wardrobe", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Wardrobe", "No more clean clothes"}},
@@ -62,10 +65,10 @@ local npcTable = {
     [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher literally teaches nothing."}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic."}},
     [hash("/SeatA2")] = {"Drew", "Heya.", "Please don't talk to your friend in class.\nIt's distracting for me."},
     [hash("/SeatA3")] = {"My desk", "Should I sit down?", {5, {{"Yeah (starts class)", {8}}, {"No"}}}},
-    [hash("/SeatA4")] = {{"Peony", "Hi! You sit right behind me right?"}, {"Peony", "You know that one flower shop near here?", "I like watching the flowers grow there."}},
+    [hash("/SeatA4")] = {{"Peony", "Hi! You sit right behind me right?"}, {"Peony", "You know that one flower shop near here?", "I like watching the flowers grow there."}, {"Peony", "I love flowers!"}},
     [hash("/SeatB")] =  {"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight."},
-    [hash("/SeatB1")] = {"Sonia", "ZZZzzz", {1, "Me"}, "I think they're asleep."},
-    [hash("/SeatB2")] = {{"Stella", "Hey! Wanna hang out during lunch?", {1, "Me"}, "Yeah. I would love to.", {1, "Stella"}, "Cool!"}, {"Stella", "Can't wait!"}},
+    [hash("/SeatB1")] = {"Sonia", "*ZZZzzz*", {1, "Me"}, "I think she's asleep."},
+    [hash("/SeatB2")] = {{"Stella", "Hey! Wanna hang out during lunch?", {1, "Me"}, "Yeah. I would love to.", {1, "Stella"}, "Cool!"}, {"Stella", "Can't wait till lunch!!"}},
     [hash("/SeatB3")] = {{"Etnal", "It's so cold here and outside..", {1, "Me"}, "It's the spring..", {1, "Etnal"}, "Exactly."}, {"Etnal", "Someone add a heater, please."}},
     [hash("/SeatB4")] = {"Hemo", "Oh.. I'm bleeding again.."},
     [hash("/SeatC")] =  {"Zeph", "I don't want to be here.", "Just. Get. Me. Out."},
@@ -75,23 +78,23 @@ local npcTable = {
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
     --Class 
-    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the basic formula...", {1, "Stella"}, "psst", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Yeah!!", {1, "Teacher"}, "...and that's the basic water formula.", {3, {"school2"}}, {9, false}, "Class's over!", {1, "Me"}, {5, "Exit the Cafeteria"}, "Well it's lunch time now."},
-    [hash("/school2Exit")] = {"Cafeteria", "Enter?", {5, {{"Yeah", {3, {"cafeteria"}}}, {"No"}}}},
+    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the first formula...", {1, "Stella"}, "*psst*", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Mhm! During lunch!", {1, "Teacher"}, "...and that's the first water formula.", {3, {"school2"}}, {9, false}, "Class's over!\nWe'll go over the second formula after lunch.", {1, "Me"}, {5, "Exit the Cafeteria."}, "Well it's lunch time now."},
+    [hash("/school2Exit")] = {"School Cafeteria", "Enter?", {5, {{"Yeah.", {3, {"cafeteria"}}}, {"Not right now."}}}},
     --Cafeteria
     [hash("/CafeteriaCutscene")] =  {"Me", "I should sit with Stella.", {7, "Talk to Stella"}, "I promised to eat lunch with her."},
-    [hash("/CafeteriaGale")] =  {"Gale", "I did not learn anything."},
+    [hash("/CafeteriaGale")] =  {{"Gale", "I did not learn anything."}, {"Gale", "Just let me stay home."}},
     [hash("/CafeteriaDrew")] =  {"Drew", "I could NOT hear the teacher over you guys."},
     [hash("/CafeteriaPeony")] = {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
     [hash("/CafeteriaGabe")] =  {"Gabe", "What was he writing on the board?", "Ugh, what's the point of coming anyways"},
-    [hash("/CafeteriaSonia")] = {"Sonia", "ZZZzzz", {1, "Me"}, "How is she still asleep?"},
-    [hash("/CafeteriaEtnal")] = {"Etnal", "Stillll colddd.", "At least this pizza's hot"},
-    [hash("/CafeteriaHemo")] =  {"Hemo", "I need a bandaid I think."},
+    [hash("/CafeteriaSonia")] = {"Sonia", "*ZZZzzz*", {1, "Me"}, "How is she still asleep?"},
+    [hash("/CafeteriaEtnal")] = {{"Etnal", "Stillll colddd.", "At least this pizza's hot"}, {"Etnal", "Pizza makes anything feel good."}},
+    [hash("/CafeteriaHemo")] =  {{"Hemo", "I need a bandaid I think."}, {"Hemo", "Can't believe they don't have a nurse here."}},
     [hash("/CafeteriaKarn")] =  {"Karn", "How is Sonia still sleeping??"},
     [hash("/CafeteriaOzz")] =   {"Ozz", "Gotta do my homework quick.", "No time for eating"},
     [hash("/CafeteriaFrost")] = {"Frost", "Finally done. Now I can take in the breeze."},
-    [hash("/CafeteriaCoy")] =   {"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."},
+    [hash("/CafeteriaCoy")] =   {{"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."}, {"Coy", "..."}},
     [hash("/CafeteriaStella")] = {"Stella", "Okay, let's see that potion.", "Ooh... it's so..... black.\nIs it sparkling?", "I don't know... you should drink it!\nI mean May did give you it.", {1, "Me"}, "I really do have a bad feeling about this...", {1, "Stella"}, "What's the worst that can happen?", "You explode?", {1, "Me"}, "Yeah.", {1, "Stella"}, "Come onnn. You know she won't do that.", "She wouldn't hurt her own daughter like that..", {1, "Me"}, "ugh whatever here goes", {9, true}, {1, ""}, ".........", "..................", "....................", {9, false}, {1, "Stella"}, "So, did anything happen?", {1, "Me"}, "No.", {1, "Stella"}, "Aw, bummer.", {8}},
-    [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "Ring! Ringgg!", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to.", {9, true}, {1, "Dev"}, "Current end of the game."}
+    [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "*Ring! Ringgg!!!*", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to.", {9, true}, {1, "Dev"}, "Current end of the game."}
 }
 
 function npcs.offNpc(toggle)
