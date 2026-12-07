@@ -57,18 +57,20 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[v], "init", {v})
 		end
 		
+	elseif message_id == hash("tele") then
+		self.frameCheckTele = true
+		if self.offTele then
+			self.offTele = false
+			if temp == interactables[7] then
+				go.set_position(go.get_position(interactables[8]), "/player")
+			elseif temp == interactables[8] then
+				go.set_position(go.get_position(interactables[7]), "/player")
+			end
+		end
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start3"})
-		end
-	elseif message_id == hash("tele") then
-		if temp == hash("/playerPlate") then
-			if message[1] then
-				msg.post("/boxPortal", "enableCol")
-			else
-				msg.post("/boxPortal", "disableCol")
-			end
 		end
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[6] then 
@@ -97,6 +99,12 @@ function on_message(self, message_id, message, sender)
 			local temp = factory.create(msg.url(nil, self.interact_id[hash("/interactables")], "dotsfact"), message.position + vmath.vector3((math.random() - .5) * 100, (math.random() - .5) * 100, 0))
 			msg.post(temp, "set_interact_id", {interact_id = self.interact_id[hash("/interactables")]})
 			currDot = temp
+		elseif temp == hash("/playerPlate") then
+			if message[1] then
+				msg.post("/boxPortal", "enableCol")
+			else
+				msg.post("/boxPortal", "disableCol")
+			end
 		end
 	end
 end

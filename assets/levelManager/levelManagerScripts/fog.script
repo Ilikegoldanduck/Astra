@@ -15,7 +15,7 @@ end
 function fixed_update(self, dt)
 	if checkFullInit(self) then
 		msg.post("#sprite", "disable")
-	else
+	else 
 		msg.post("#sprite", "enable")
 	end
 	table.remove(self.previnit, 1)
