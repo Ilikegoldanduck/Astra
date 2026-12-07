@@ -3,5 +3,9 @@ function on_message(self, message_id, message, sender)
 		sound.play("#" .. message[1])
 	elseif message_id == hash("endSound") then
 		sound.stop("#" .. message[1])
+	elseif message_id == hash("endSoundDelay") then
+		timer.delay(message[2], false, function()
+			sound.stop("#" .. message[1])
+		end)
 	end
 end

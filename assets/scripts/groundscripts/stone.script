@@ -2,6 +2,6 @@ function on_message(self, message_id, message, sender)  -- Reminder to find alte
 	if message_id == hash("playSound") then
 		msg.post("main:/soundHandler#soundHandler", "playSound", {"stoneFootsteps"})
 	elseif message_id == hash("endSound") then
-		msg.post("main:/soundHandler#soundHandler", "endSound", {"stoneFootsteps"})
+		msg.post("main:/soundHandler#soundHandler", "endSoundDelay", {"stoneFootsteps", message[1]})
 	end
 end

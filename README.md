@@ -78,7 +78,7 @@ Fixes:
    - Boxes directly on the edge of Normal Walls or Walls won't turn invisible during Astral phase
    - Fixed bug where you could see the last text box for a split second when opening a new text box
    - Fixed being able to phase through boxes when ramming into one and dropping a box (Apparently you have to teleport the player back if you want a box to be placed on them)
-   - "Fixed" error where calling for footstep sounds would generate an error because you switched scenes which caused the script holding the footstep script to disappear before the script to end the footstep is called.
+   - Fixed bug with footstep sounds continuing after switching collections (I'm assuming they would continue playing when switching collections as the endSound would not be sent)
 
 ## Week 6:
 

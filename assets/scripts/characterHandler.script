@@ -208,13 +208,10 @@ local function move(vel)
 		handler.setPos(go.get_position())
 		if math.sqrt(vel.x ^ 2 + vel.y ^ 2) > 0 and phase and ground and not footstepsPlayed then
 			msg.post(ground, "playSound", {})
+			msg.post(ground, "endSound", {.5})
 			footstepsPlayed = true
-			local tempSound = ground
 			timer.delay(.5, false, function()
-				if go.exists(tempSound) then
-					msg.post(tempSound, "endSound", {})
-					footstepsPlayed = false
-				end
+				footstepsPlayed = false
 			end)
 		end
 		if pickup then
