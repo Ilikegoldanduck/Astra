@@ -24,6 +24,9 @@ local npcIndex = {
     [hash("/CafeteriaEtnal")] = 0,
     [hash("/CafeteriaHemo")] = 0,
     [hash("/CafeteriaCoy")] = 0,
+    [hash("/CafeteriaKarn")] = 0,
+    [hash("/CafeteriaOzz")] = 0,
+    [hash("/CafeteriaFrost")] = 0,
     [hash("/start4doors")] = 0
 }
 
@@ -84,21 +87,21 @@ local npcTable = {
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
     --Class 
-    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the first formula...", {1, "Stella"}, "*psst*", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Mhm! During lunch!", {1, "Teacher"}, "...and that's the first water formula.", {3, {"school2"}}, {9, false}, "Class's over!\nWe'll go over the second formula after lunch.", {1, "Me"}, {5, "Exit the Cafeteria."}, "Well it's lunch time now."},
+    [hash("/schoolCutscene2")] = {"Teacher", {9, true}, "Alright class...", "Welcome back to the basics of magic.", "Today we'll be looking back at water magic.", {1, "Gale"}, "Ugh", {1, "Teacher"}, "Water is a precious resource nowadays \nas it only comes from magic.", "In the past, no one created water as it was abundant.", "Now, new formulas are created everyday.", "Let's start with the first formula...", {1, "Stella"}, "*psst*", "Hey, I'm bored.", {1, "Me"}, "Me too.", {1, "Drew"}, "Hey, the teacher's talking.", {1, "Me"}, "Deal with it.", "Anyways, did you know May gave me this potion?", {1, "Stella"}, "Ooh you should show me later!", {1, "Me"}, "Mhm! During lunch!", {1, "Teacher"}, "...and that's the first water formula.", {3, {"school2"}}, {9, false}, "Class's over!\nWe'll go over the second formula after lunch.", {1, "Me"}, {7, "Enter the Cafeteria."}, "Well it's lunch time now."},
     [hash("/school2Exit")] = {"School Cafeteria", "Enter?", {5, {{"Yeah.", {3, {"cafeteria"}}}, {"Not right now."}}}},
     --Cafeteria
     [hash("/CafeteriaCutscene")] =  {"Me", "I should sit with Stella.", {7, "Talk to Stella"}, "I promised to eat lunch with her."},
-    [hash("/CafeteriaGale")] =  {{"Gale", "I did not learn anything."}, {"Gale", "Just let me stay home."}},
-    [hash("/CafeteriaDrew")] =  {"Drew", "I could NOT hear the teacher over you guys."},
-    [hash("/CafeteriaPeony")] = {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
-    [hash("/CafeteriaGabe")] =  {"Gabe", "What was he writing on the board?", "Ugh, what's the point of coming anyways"},
-    [hash("/CafeteriaSonia")] = {"Sonia", "*ZZZzzz*", {1, "Me"}, "How is she still asleep?"},
-    [hash("/CafeteriaEtnal")] = {{"Etnal", "Stillll colddd.", "At least this pizza's hot"}, {"Etnal", "Pizza makes anything feel good."}},
-    [hash("/CafeteriaHemo")] =  {{"Hemo", "I need a bandaid I think."}, {"Hemo", "Can't believe they don't have a nurse here."}},
-    [hash("/CafeteriaKarn")] =  {"Karn", "How is Sonia still sleeping??"},
-    [hash("/CafeteriaOzz")] =   {"Ozz", "Gotta do my homework quick.", "No time for eating"},
-    [hash("/CafeteriaFrost")] = {"Frost", "Finally done. Now I can take in the breeze."},
-    [hash("/CafeteriaCoy")] =   {{"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."}, {"Coy", "..."}},
+    [hash("/CafeteriaGale")] =   {{"Gale", "I did not learn anything."}, {"Gale", "Just let me stay home."}},
+    [hash("/CafeteriaDrew")] =   {"Drew", "I could NOT hear the teacher over you guys."},
+    [hash("/CafeteriaPeony")] =  {"Peony", "Oh, so that's why the potions are so expensive.", "Flowers must be expensive to grow for May."},
+    [hash("/CafeteriaGabe")] =   {"Gabe", "What was he writing on the board?", "Ugh, what's the point of coming to school anyways?"},
+    [hash("/CafeteriaSonia")] =  {"Sonia", "*ZZZzzz*", {1, "Me"}, "How is she still asleep?"},
+    [hash("/CafeteriaEtnal")] =  {{"Etnal", "Stillll colddd.", "At least this pizza's hot"}, {"Etnal", "Pizza makes anything feel good."}},
+    [hash("/CafeteriaHemo")] =   {{"Hemo", "I need a bandaid I think."}, {"Hemo", "Can't believe they don't have a nurse here."}},
+    [hash("/CafeteriaKarn")] =   {{"Karn", "How is Sonia still sleeping??"}, {"Karn", "Do you think she gets enough sleep at night?"}},
+    [hash("/CafeteriaOzz")] =    {{"Ozz", "Gotta do my homework quick.", "No time for eating"}, {"Ozz", {1, ""}}},
+    [hash("/CafeteriaFrost")] =  {{"Frost", "Finally done. Now I can take in the breeze."}, {"Frost", "Ahhh... Just the best."}},
+    [hash("/CafeteriaCoy")] =    {{"Coy", "H-hi.. Can you please leave me alone...", "I just want to eat lunch.."}, {"Coy", "..."}},
     [hash("/CafeteriaStella")] = {"Stella", "Okay, let's see that potion.", "Ooh... it's so..... black.\nIs it sparkling?", "I don't know... you should drink it!\nI mean May did give you it.", {1, "Me"}, "I really do have a bad feeling about this...", {1, "Stella"}, "What's the worst that can happen?", "You explode?", {1, "Me"}, "Yeah.", {1, "Stella"}, "Come onnn. You know she won't do that.", "She wouldn't hurt her own daughter like that..", {1, "Me"}, "ugh whatever here goes", {9, true}, {1, ""}, ".........", "..................", "....................", {9, false}, {1, "Stella"}, "So, did anything happen?", {1, "Me"}, "No.", {1, "Stella"}, "Aw, bummer.", {8}},
     [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "*Ring! Ringgg!!!*", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to.", {9, true}, {1, "Dev"}, "Uhh hi! Idk it's pretty much done here for now..", "Here's the testing realm I have right now", {3, "test"}}
 }
