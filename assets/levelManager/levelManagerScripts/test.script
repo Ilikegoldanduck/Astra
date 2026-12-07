@@ -1,6 +1,11 @@
 go.property("offTele", true)
 go.property("frameCheckTele", false)
 
+local tboxpos = {
+	vmath.vector3(),
+	vmath.vector3()
+}
+
 local npcs = {
 }
 
@@ -30,6 +35,9 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/teleBox1")]
 		}
 
+		tboxpos[1] = go.get_position(interactables[7])
+		tboxpos[2] = go.get_position(interactables[8])
+
 		for i, v in ipairs(npcs) do
 			pprint(v)
 			msg.post(self.interact_id[v], "init", {v})
@@ -54,7 +62,7 @@ function on_message(self, message_id, message, sender)
 			factory.create(msg.url(nil, interactables[6], "boxfact"), vmath.vector3(-120, 0, 0))
 		elseif sender.path == interactables[2] then
 			if message[1] then
-
+				go.set_position()
 			end
 		elseif sender.path == interactables[4] then
 			self.frameCheckTele = true

@@ -202,6 +202,6 @@ embedded_instances {
   children: "teleBox1"
   data: ""
   position {
-    z: 1.0
+    z: 0.6
   }
 }
