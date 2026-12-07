@@ -57,6 +57,8 @@ local npcTable = {
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"School", "That's school", "Enter?", {5, {{"Yeah", {3, {"school1"}}}, {"Maybe later."}}}},
     [hash("/start4doors")] = {{"Door", "It's a door.", "I don't think I'm supposed to go in there."}, {"Door", "Not too sure about it still.."}, {"Door", "Not halloween yet."}, {"Door", "I have to go to school!\nNot check doors out."}},
+    [hash("/start4trash")] = {"Me", "Not that desperate right now."},
+    [hash("/start4market")] = {"Me", "Not now.. No time for that."},
     --Botanica
     [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, {8}, "Oh yeah! Isn't it already time for you to go to school?\nYou should go right now!\nBye!!!"}, {"May", "What are you doing? Go to school!"}},
     [hash("/BotanicaObject")] = {"Fish gill soup", "5 minutes underwater! Only 5 gold!", "Why would I even buy this? \nThere isn't any water anyways."},

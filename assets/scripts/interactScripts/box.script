@@ -62,8 +62,6 @@ function on_message(self, message_id, message, sender)
 				self.checkers = self.checkers - 1
 			end)
 		end
-	elseif message_id == hash("unload") then
-		go.set_position(self.origin)
 	end 
 	if message_id == hash("contact_point_response") and message.group == hash("astralWall") then
 		local temp1 = physics.raycast(go.get_position() + vmath.vector3(15, 15, 0), go.get_position() + vmath.vector3(15, -15, 0), {hash("astralWall")})
