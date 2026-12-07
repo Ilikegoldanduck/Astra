@@ -24,9 +24,10 @@ local npcIndex = {
     [hash("/CafeteriaEtnal")] = 0,
     [hash("/CafeteriaHemo")] = 0,
     [hash("/CafeteriaCoy")] = 0,
-    [hash("/CafeteriaKarn")] = 0,
+    [hash("/CafeteriaKarn")] = 0, 
     [hash("/CafeteriaOzz")] = 0,
     [hash("/CafeteriaFrost")] = 0,
+    [hash("/CafeteriaGale")] = 0,
     [hash("/start4doors")] = 0
 }
 

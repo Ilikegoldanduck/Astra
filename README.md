@@ -20,30 +20,39 @@ Install Instructions:
 ## Week 7:
 
 More environmental updates yippe yay hip hip horray :D
+I swear next week will have puzzle-related gameplay. :plead:
 
 Added: 
    - Levels:
       - School1: Classroom scene
+         - Lots of text interactions
       - School2: Empty classroom scene
       - Cafeteria: Cafeteria scene
+         - Lots of text interactions aswell
    - Mute button in the GUI
    - More text effects:
       - Blackin/Blackout
       - Task changing
       - Other special interactions
    - Tasks
-      - Tells you what to do
+      - Tells you what to do 
+      - Sorta like a quest marker
    - Dots
       - They can be useful as collectibles and as ways to guide players to where they need to go.
 
 Updated:
    - Start4: The city is a bit more cleaner (Not finished)
    - Test: A testing map for I guess new interactables
-      - Readded it and recoded it to work with the new framework using collection factories.
+      - Readded it and recoded it to work with the new framework using collection factories. (Oh the misery :musical_note:)
+   - Boxes will now overlap you when you hold them
+   - Signs will overlap if you're above their y
 
 Fixes:
-   - Fog won't flicker as much
-   - Plates won't flicker as much too (turning on and off while being held by a box)
+   - Fog won't flicker as much. It flickered due the message call being slower than the fixed update (fixed it by increasing the range of error)
+   - Plates won't flicker as much too (turning on and off while being held by a box) (Same fix as the fog)
+   - Boxes directly on the edge of Normal Walls or Walls won't turn invisible during Astral phase
+   - Fixed bug where you could see the last text box for a split second when opening a new text box
+   - Fixed being able to phase through boxes when ramming into one and dropping a box (Apparently you have to teleport the player back if you want a box to be placed on them)
 
 ## Week 6:
 
