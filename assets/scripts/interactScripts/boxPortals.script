@@ -9,6 +9,6 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("disableCol") then
 		msg.post("#portalcol", "disable")
 	elseif message_id == hash("contact_point_response") then
-		msg.post(url, "portal", {message.other_id})
+		msg.post(url, "interact", {message.other_id})
 	end
 end

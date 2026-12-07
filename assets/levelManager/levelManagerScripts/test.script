@@ -3,11 +3,15 @@ go.property("frameCheckTele", false)
 
 local tboxpos = {
 	vmath.vector3(),
-	vmath.vector3()
+	vmath.vector3(),
+	vmath.vector3(60, 60, 0)
 }
 
 local npcs = {
 }
+
+local boxPortalToggle = false
+local prevbxprtlToggle = false
 
 local interactables
 
@@ -17,6 +21,16 @@ function fixed_update(self, dt)
 	else
 		self.frameCheckTele = false
 	end
+
+
+	if interactables[1] then
+		if prevbxprtlToggle or boxPortalToggle then
+			msg.post(interactables[1], "enableCol")
+		else
+			msg.post(interactables[1], "disableCol")
+		end
+	end
+	prevbxprtlToggle = boxPortalToggle
 end
 
 function on_message(self, message_id, message, sender)
@@ -25,7 +39,7 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message.interact_id
 
 		interactables = {
-			self.interact_id[hash("/boxPortals")],
+			self.interact_id[hash("/boxPortal")],
 			self.interact_id[hash("/lever")],
 			self.interact_id[hash("/playerPlate")],
 			self.interact_id[hash("/portal1")],
@@ -39,7 +53,6 @@ function on_message(self, message_id, message, sender)
 		tboxpos[2] = go.get_position(interactables[8])
 
 		for i, v in ipairs(npcs) do
-			pprint(v)
 			msg.post(self.interact_id[v], "init", {v})
 		end
 		
@@ -76,6 +89,10 @@ function on_message(self, message_id, message, sender)
 				self.offTele = false
 				go.set_position(go.get_position(interactables[4]), "/player")
 			end
+		elseif sender.path == interactables[3] then
+			boxPortalToggle = message[1]
+		elseif sender.path == interactables[1] then
+			go.set_position(tboxpos[3], message[1])
 		end
 	end
 end
