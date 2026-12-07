@@ -22,10 +22,15 @@ just letting you know..
 
 Intended path (As of right now):
  - Dream sequence
+   - dream1 & dream2
  - Apartment sequence
+   - start1, start2, start3 & first half of start4
  - Stopped and brought to Shop scene
+   - botanica
  - Exit Shop scene and goes to School
+   - start4 second half, school1 & school2
  - Finishes at Cafeteria scene
+   - cafeteria & test
 
 ## Week 7:
 
