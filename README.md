@@ -17,6 +17,34 @@ Controls:
 Install Instructions:
  - Play in browser (via Itch.io)
 
+## Week 7:
+
+More environmental updates yippe yay hip hip horray :D
+
+Added: 
+   - Levels:
+      - School1: Classroom scene
+      - School2: Empty classroom scene
+      - Cafeteria: Cafeteria scene
+   - Mute button in the GUI
+   - More text effects:
+      - Blackin/Blackout
+      - Task changing
+      - Other special interactions
+   - Tasks
+      - Tells you what to do
+   - Dots
+      - They can be useful as collectibles and as ways to guide players to where they need to go.
+
+Updated:
+   - Start4: The city is a bit more cleaner (Not finished)
+   - Test: A testing map for I guess new interactables
+      - Readded it and recoded it to work with the new framework using collection factories.
+
+Fixes:
+   - Fog won't flicker as much
+   - Plates won't flicker as much too (turning on and off while being held by a box)
+
 ## Week 6:
 
 Basically just environmental updates (barely any gameplay)
@@ -38,7 +66,7 @@ Added:
            <img width="956" height="638" alt="image" src="https://github.com/user-attachments/assets/5ec66211-a466-4485-892c-9845d41197c6" />
          - Start4: City (Not finished)
    - Gui has a small remake
-      - Gui effects added:
+      - Text effects added:
          - Name changing
          - Shaking
          - Moving between levels
@@ -46,7 +74,7 @@ Added:
          - Choices while talking
          - Moving the textbox
       - Typewriter effect for talking
-      - Cutscenes: Just npcs without pressing 'Z'
+      - Cutscenes: Just npcs without pressing 'Z' to start interaction
 
 Fixes:
    - Teleboxes now won't clip into normal walls
