@@ -1,8 +1,8 @@
 # Astra
 
-Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with it.
+Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with them.
 
-There's only six levels with two puzzle levels and four environmental levels at the moment. 
+There's only ten levels with two puzzle levels and eight environmental levels at the moment. 
 Bugs may occur. 
 
 Controls:
@@ -17,10 +17,8 @@ Controls:
 Install Instructions:
  - Play in browser (via Itch.io)
 
-## Week 7:
-
-More environmental updates yippe yay hip hip horray :D
-I swear next week will have puzzle-related gameplay. :plead:
+# Spoiler stuff and week by week breakdowns (Everything below here essentially gives away the story and stuff idk):
+just letting you know..
 
 Intended path (As of right now):
  - Dream sequence
@@ -28,6 +26,11 @@ Intended path (As of right now):
  - Stopped and brought to Shop scene
  - Exit Shop scene and goes to School
  - Finishes at Cafeteria scene
+
+## Week 7:
+
+More environmental updates yippe yay hip hip horray :D
+I swear next week will have puzzle-related gameplay. :plead:
 
 Added: 
    - Levels:
