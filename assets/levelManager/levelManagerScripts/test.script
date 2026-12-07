@@ -15,6 +15,8 @@ local prevbxprtlToggle = false
 
 local interactables
 
+local currDot
+
 function fixed_update(self, dt)
 	if not self.offTele and not self.frameCheckTele then
 		self.offTele = true
@@ -46,7 +48,8 @@ function on_message(self, message_id, message, sender)
 			self.interact_id[hash("/portal2")],
 			self.interact_id[hash("/summonButton")],
 			self.interact_id[hash("/teleBox")],
-			self.interact_id[hash("/teleBox1")]
+			self.interact_id[hash("/teleBox1")],
+			self.interact_id[hash("/dot")]
 		}
 
 		tboxpos[1] = go.get_position(interactables[7])
@@ -62,7 +65,6 @@ function on_message(self, message_id, message, sender)
 			msg.post("main:/gameHandler#gameHandler", "load", {"start3"})
 		end
 	elseif message_id == hash("tele") then
-		
 		if temp == hash("/playerPlate") then
 			if message[1] then
 				msg.post("/boxPortal", "enableCol")
@@ -93,6 +95,10 @@ function on_message(self, message_id, message, sender)
 			boxPortalToggle = message[1]
 		elseif sender.path == interactables[1] then
 			go.set_position(tboxpos[3], message[1])
+		elseif sender.path == interactables[9] or (currDot and sender.path == currDot) then
+			local temp = factory.create(msg.url(nil, self.interact_id[hash("/interactables")], "dotsfact"), message.position + vmath.vector3((math.random() - .5) * 100, (math.random() - .5) * 100, 0))
+			msg.post(temp, "set_interact_id", {interact_id = self.interact_id[hash("/interactables")]})
+			currDot = temp
 		end
 	end
 end

@@ -5,7 +5,7 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message.interact_id
 	elseif message_id == hash("contact_point_response") and self.interact_id then
 		local url = msg.url(nil, self.interact_id, "handler")
-		msg.post(url, "touched", {message})
-		msg.post(".", "disable")
+		msg.post(url, "interact", message)
+		go.delete()
 	end
 end
