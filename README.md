@@ -45,7 +45,7 @@ Added:
          - ![Classroom with sprites](image.png)
       - School2: Empty classroom scene
          - A secondary scene to transition to Cafeteria
-         - The exit appears around the same area where you appear in school1
+         - The exit appears around the same area where you appear in School1
          - ![Same classroom but no sprites](image-1.png)
       - Cafeteria: Cafeteria scene
          - Scene where you can interact with classmates, ending with interacting with Stella to progress the story
@@ -55,28 +55,33 @@ Added:
          - Scene where you interact with May and obtain a myseterious potion
          - ![Shop with 8 wooden shelves](image-3.png)
    - Mute button in the GUI
+      - Mutes all noise
    - More text effects:
       - Blackin/Blackout
       - Task changing
       - Other special interactions
+         - Talks to the level handler
    - Tasks
       - Tells you what to do 
-      - Sorta like a quest marker
+      - Sorta like a quest marker to show you what to do
    - Dots
       - They can be useful as collectibles and as ways to guide players to where they need to go.
+      - They also send information to the handler so they can be used as puzzle mechanics
 
 Updated:
    - Start4: The city is a bit more cleaner (Not finished)
    - Test: A testing map for I guess new interactables
       - Readded it and recoded it to work with the new framework using collection factories. (Oh the misery :musical_note:)
    - Boxes will now overlap you when you hold them
-   - Signs will overlap if you're above their y
+   - Signs will overlap if you're in the right position (tracks the y value and manipulates the z)
+   - Levers will overlap if you're above them (same idea as signs)
 
 Fixes:
    - Fog won't flicker as much. It flickered due the message call being slower than the fixed update (fixed it by increasing the range of error)
    - Plates won't flicker as much too (turning on and off while being held by a box) (Same fix as the fog)
    - Boxes directly on the edge of Normal Walls or Walls won't turn invisible during Astral phase
    - Fixed bug where you could see the last text box for a split second when opening a new text box
+   - Fixed boxes bugging out when you pin them against the wall with a second box in between by pushing the second box away if necessary (Previously it would make the bugged box bug out for a while)
    - Fixed being able to phase through boxes when ramming into one and dropping a box (Apparently you have to teleport the player back if you want a box to be placed on them)
    - Fixed bug with footstep sounds continuing after switching collections (I'm assuming they would continue playing when switching collections as the endSound would not be sent)
 
