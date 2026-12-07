@@ -22,13 +22,30 @@ Install Instructions:
 More environmental updates yippe yay hip hip horray :D
 I swear next week will have puzzle-related gameplay. :plead:
 
+Intended path (As of right now):
+ - Dream sequence
+ - Apartment sequence
+ - Stopped and brought to Shop scene
+ - Exit Shop scene and goes to School
+ - Finishes at Cafeteria scene
+
 Added: 
    - Levels:
       - School1: Classroom scene
+         - Scene where you first interact with your classmates
          - Lots of text interactions
+         - ![Classroom with sprites](image.png)
       - School2: Empty classroom scene
+         - A secondary scene to transition to Cafeteria
+         - The exit appears around the same area where you appear in school1
+         - ![Same classroom but no sprites](image-1.png)
       - Cafeteria: Cafeteria scene
+         - Scene where you can interact with classmates, ending with interacting with Stella to progress the story
          - Lots of text interactions aswell
+         - ![Cafeteria with sprites](image-2.png)
+      - Botanica: Shop scene
+         - Scene where you interact with May and obtain a myseterious potion
+         - ![Shop with 8 wooden shelves](image-3.png)
    - Mute button in the GUI
    - More text effects:
       - Blackin/Blackout
@@ -53,6 +70,7 @@ Fixes:
    - Boxes directly on the edge of Normal Walls or Walls won't turn invisible during Astral phase
    - Fixed bug where you could see the last text box for a split second when opening a new text box
    - Fixed being able to phase through boxes when ramming into one and dropping a box (Apparently you have to teleport the player back if you want a box to be placed on them)
+   - "Fixed" error where calling for footstep sounds would generate an error because you switched scenes which caused the script holding the footstep script to disappear before the script to end the footstep is called.
 
 ## Week 6:
 
