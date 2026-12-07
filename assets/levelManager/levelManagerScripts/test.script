@@ -23,8 +23,6 @@ function fixed_update(self, dt)
 	else
 		self.frameCheckTele = false
 	end
-
-
 	if interactables[1] then
 		if prevbxprtlToggle or boxPortalToggle then
 			msg.post(interactables[1], "enableCol")
