@@ -33,10 +33,10 @@ local npcIndex = {
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
 local npcTable = {
-    --Dream Sequence
-    [hash("/dream1")] = {"Sign", "Hi! You should press \'Z\' to open the next line of text.", "You should also press \"Z\" to talk/interact with things!", {1, "Me"}, "What is this?", "The heck?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
-    [hash("/sign1")] = {"Sign", "Did you know, \"Z\" can be used to interact with puzzle objects?", "Try it out on those levers behind you!"},
-    [hash("/sign2")] = {"Sign", "Press \"Z\" to pick up these boxes.\nPress \"Z\" again to place them down.\nPlace them on these plates!", "They'll open up the wall."},
+    --Dream Sequence0
+    [hash("/dream1")] = {"Sign", "Hi! You should press \'z\' to open the next line of text.", "You should also press \"z\" to talk/interact with things!", {1, "Me"}, "What is this?", "The heck?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
+    [hash("/sign1")] = {"Sign", "Did you know, \"z\" can be used to interact with puzzle objects?", "Try it out on those levers behind you!"},
+    [hash("/sign2")] = {"Sign", "Press \"z\" to pick up these boxes.\nPress \"z\" again to place them down.\nPlace them on these plates!", "They'll open up the wall."},
     [hash("/sign3")] = {"Sign", "Press \"Space\" to open a new perspective!", "This is called \"Astral\".\nIt'll be useful in later puzzles."},
     [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should look at the boxes and use Astral.", "I'll probably show up later in the puzzle!\nSee ya then!"},
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did with Astrals?", "I hope you did!\nThis puzzle has sorta the same concept :p", "Just remember to do the other room before you go too far :p"},

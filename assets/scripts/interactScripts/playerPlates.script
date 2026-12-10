@@ -4,7 +4,7 @@ go.property("pressed", false)
 go.property("interact_id", hash(""))
 
 function init(self)
-	self.prevheld = {true, true, true, true}
+	self.prevheld = {false, false, false, false}
 end
 
 function checkprevheld(self)

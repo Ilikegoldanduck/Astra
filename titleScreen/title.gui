@@ -62,7 +62,7 @@ nodes {
   type: TYPE_TEXT
   text: "I think \n"
   "this goes \n"
-  "to start1"
+  "to school1"
   font: "pixelify"
   id: "text1"
   parent: "play1"
@@ -124,10 +124,10 @@ nodes {
   type: TYPE_TEXT
   text: "Controls\n"
   "Arrow Keys to Move\n"
-  "\'Z\' to interact\n"
-  "\'X\' to Dash\n"
-  "\'C\' to Main Menu\n"
-  "\'Space\' to Switch Phase"
+  "\'z\' to interact\n"
+  "\'x\' to Dash\n"
+  "\'c\' to Main Menu\n"
+  "\'space\' to Switch Phase"
   font: "pixelify"
   id: "text4"
   inherit_alpha: true
