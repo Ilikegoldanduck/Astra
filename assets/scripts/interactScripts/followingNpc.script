@@ -60,13 +60,19 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		if math.abs(diff) > 40 then
+		if math.abs(diff) > 600 then
 			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
 			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
+		if currPos.y > playerPos.y then
+			currPos.z = -.1
+		else
+			currPos.z = .1
+		end
+		pprint(currPos.z)
 		go.set_position(currPos)
-	end 
-end 
+	end
+end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("init") then
