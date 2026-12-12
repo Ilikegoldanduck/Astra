@@ -1,0 +1,4 @@
+images {
+  image: "/assets/imgbin/maps/alley/alley1.png"
+}
+extrude_borders: 2

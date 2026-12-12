@@ -3,8 +3,13 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/door1"),
-	hash("/doors")
+	hash("/alley1Cutscene"),
+	hash("/alleyBucket"),
+	hash("/alleyChair"),
+	hash("/alleyPot"),
+	hash("/alleyTable"),
+	hash("/alleyToilet"),
+	hash("/alleyTrash")
 }
 
 local sceneChange = false
@@ -26,7 +31,7 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] and not sceneChange then
 			sceneChange = true
-			msg.post("main:/gameHandler#gameHandler", "load", {"start3"})
+			msg.post("main:/gameHandler#gameHandler", "load", {"alley2"})
 		end
 	end
 end
