@@ -1,0 +1,49 @@
+local handler = require("assets.scripts.handler")
+
+local playerPos = vmath.vector3()
+local currPos = vmath.vector3()
+local functioning = false
+
+function init(self)
+	playerPos = handler.getPos()
+end
+
+function sign(p1, p2)
+	if (p1 == p2) then
+		return 0
+	end
+	return (p1-p2) / math.abs(p1-p2)
+end
+
+function distancex(p1, p2)
+	if math.abs(p1.x - p2.x) < 10 then
+		return sign(p1, p2) * math.abs(p1.x - p2.x)
+	else
+		return sign(p1, p2) * 10 
+	end
+end
+
+function distancey(p1, p2)
+	if math.abs(p1.x - p2.x) < 10 then
+		return sign(p1, p2) * math.abs(p1.y - p2.y)
+	else
+		return sign(p1, p2) * 10 
+	end
+end
+
+function fixed_update(self, dt)
+	if functioning then
+		playerPos = handler.getPos()
+		currPos = go.get_position()
+		if (vmath.length_sqr(currPos - playerPos)) > 50 then
+			currPos.x = currPos.x + distancex(currPos, playerPos)
+			currPos.x = currPos.x + distancey(currPos, playerPos)
+		end
+	end
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("toggle") then
+		functioning = message[1]
+	end
+end
