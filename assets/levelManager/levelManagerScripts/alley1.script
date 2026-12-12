@@ -9,7 +9,8 @@ local npcs = {
 	hash("/alleyPot"),
 	hash("/alleyTable"),
 	hash("/alleyToilet"),
-	hash("/alleyTrash")
+	hash("/alleyTrash"),
+	hash("/alleyStella1")
 }
 
 local sceneChange = false
