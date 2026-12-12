@@ -15,7 +15,7 @@ function sign(p1, p2)
 	return (p1-p2) / math.abs(p1-p2)
 end
 
-local steps = 5
+local steps = 3
 
 function distancex(p1, p2)
 	if math.abs(p1.x - p2.x) < steps then
@@ -69,7 +69,6 @@ function fixed_update(self, dt)
 		else
 			currPos.z = .1
 		end
-		pprint(currPos.z)
 		go.set_position(currPos)
 	end
 end
