@@ -36,16 +36,16 @@ function thing()
 	local thingTable = handler.getDirection()
 
 	if thingTable[1] then
-		thing.y = thing.y + 40
+		thing.y = thing.y + 20
 	end
 	if thingTable[2] then
-		thing.y = thing.y - 40
+		thing.y = thing.y - 20
 	end
-	if thingTable[3] then
-		thing.x = thing.x - 40
+	if thingTable[3] then 
+		thing.x = thing.x - 20
 	end
 	if thingTable[4] then
-		thing.x = thing.x + 40
+		thing.x = thing.x + 20
 	end
 	if thing ~= vmath.vector3() then
 		return thing
@@ -55,12 +55,12 @@ end
 function fixed_update(self, dt)
 	if self.functioning then
 		self.lastThing = thing() or self.lastThing
-		playerPos = handler.getPos() + self.lastThing
+		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
 		if math.abs(diff) > 20 then
-			currPos.x = currPos.x + distancex(playerPos, currPos)
-			currPos.y = currPos.y + distancey(playerPos, currPos)
+			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
+			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
 		go.set_position(currPos)
 	end 
