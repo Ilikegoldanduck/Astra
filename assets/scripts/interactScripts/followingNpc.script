@@ -2,6 +2,7 @@ local handler = require("assets.scripts.handler")
 
 local playerPos = vmath.vector3()
 go.property("functioning", false)
+go.property("lastThing", vmath.vector3(40, 0, 0))
 
 function init(self)
 	playerPos = handler.getPos()
@@ -30,22 +31,37 @@ function distancey(p1, p2)
 	end
 end
 
+function thing()
+	local thing = vmath.vector3()
+	local thingTable = handler.getDirection()
+
+	if thingTable[1] then
+		thing.y = thing.y + 40
+	end
+	if thingTable[2] then
+		thing.y = thing.y - 40
+	end
+	if thingTable[3] then
+		thing.x = thing.x - 40
+	end
+	if thingTable[4] then
+		thing.x = thing.x + 40
+	end
+	if thing ~= vmath.vector3() then
+		return thing
+	end
+end
+
 function fixed_update(self, dt)
 	if self.functioning then
-		playerPos = handler.getPos()
+		self.lastThing = thing() or self.lastThing
+		playerPos = handler.getPos() + self.lastThing
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		pprint(math.abs(diff - 1000))
-		if math.abs(diff - 1000) > 50 then
-			if diff > 1000 then
-				currPos.x = currPos.x + distancex(playerPos, currPos)
-				currPos.y = currPos.y + distancey(playerPos, currPos)
-			else
-				currPos.x = currPos.x - distancex(playerPos, currPos)
-				currPos.y = currPos.y - distancey(playerPos, currPos)
-			end
+		if math.abs(diff) > 20 then
+			currPos.x = currPos.x + distancex(playerPos, currPos)
+			currPos.y = currPos.y + distancey(playerPos, currPos)
 		end
-		pprint(currPos)
 		go.set_position(currPos)
 	end 
 end 
