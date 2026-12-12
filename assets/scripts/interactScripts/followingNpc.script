@@ -15,19 +15,21 @@ function sign(p1, p2)
 	return (p1-p2) / math.abs(p1-p2)
 end
 
+local steps = 5
+
 function distancex(p1, p2)
-	if math.abs(p1.x - p2.x) < 10 then
+	if math.abs(p1.x - p2.x) < steps then
 		return sign(p1.x, p2.x) * math.abs(p1.x - p2.x)
 	else
-		return sign(p1.x, p2.x) * 10 
+		return sign(p1.x, p2.x) * steps
 	end
 end
 
 function distancey(p1, p2)
-	if math.abs(p1.y - p2.y) < 10 then
+	if math.abs(p1.y - p2.y) < steps then
 		return sign(p1.y, p2.y) * math.abs(p1.y - p2.y)
 	else
-		return sign(p1.y, p2.y) * 10 
+		return sign(p1.y, p2.y) * steps
 	end
 end
 
@@ -58,7 +60,7 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		if math.abs(diff) > 20 then
+		if math.abs(diff) > 40 then
 			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
 			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
