@@ -1,8 +1,7 @@
 local handler = require("assets.scripts.handler")
 
 local playerPos = vmath.vector3()
-local currPos = vmath.vector3()
-local functioning = false
+go.property("functioning", false)
 
 function init(self)
 	playerPos = handler.getPos()
@@ -34,7 +33,7 @@ end
 function fixed_update(self, dt)
 	if functioning then
 		playerPos = handler.getPos()
-		currPos = go.get_position()
+		local currPos = vmath.vector3()
 		if (vmath.length_sqr(currPos - playerPos)) > 50 then
 			currPos.x = currPos.x + distancex(currPos, playerPos)
 			currPos.y = currPos.y + distancey(currPos, playerPos)
@@ -44,9 +43,10 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("toggle") then
-		functioning = message[1]
+		self.functioning = message[1]
 	elseif message_id == hash("contact_point_response") then
-		if (message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0 then
+		pprint(message)
+		if ((message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0) then
 			if ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
 				go.set_position(go.get_position() + (message.normal * message.distance))
 			end
