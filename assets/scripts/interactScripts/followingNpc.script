@@ -35,12 +35,12 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		pprint(math.abs(diff - 750))
-		if math.abs(diff - 750) > 20 then
-			if diff > 750 then
+		pprint(math.abs(diff - 1000))
+		if math.abs(diff - 1000) > 50 then
+			if diff > 1000 then
 				currPos.x = currPos.x + distancex(playerPos, currPos)
 				currPos.y = currPos.y + distancey(playerPos, currPos)
-			else 
+			else
 				currPos.x = currPos.x - distancex(playerPos, currPos)
 				currPos.y = currPos.y - distancey(playerPos, currPos)
 			end

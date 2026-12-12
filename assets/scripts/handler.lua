@@ -2,8 +2,17 @@ local handler = {}
 
 local phase = true
 local position = vmath.vector3()
+local direction = {false, false, false, false}
 
 local alternate = 1
+
+function handler.getDirection()
+    return direction
+end
+
+function handler.setDirection(num, toggle)
+    direction[num] = toggle
+end
 
 function handler.getPos()
     return position

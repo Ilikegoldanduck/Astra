@@ -354,24 +354,28 @@ function on_input(self, action_id, action)
 		elseif action.released then
 			inputTable[1] = false
 		end
+		handler.setDirection(1, inputTable[1])
 	elseif action_id == actions[2] then
 		if action.pressed then
 			inputTable[2] = true
 		elseif action.released then
 			inputTable[2] = false
 		end
+		handler.setDirection(2, inputTable[2])
 	elseif action_id == actions[3] then
 		if action.pressed then
 			inputTable[3] = true
 		elseif action.released then
 			inputTable[3] = false
 		end
+		handler.setDirection(3, inputTable[3])
 	elseif action_id == actions[4] then
 		if action.pressed then
 			inputTable[4] = true
 		elseif action.released then
 			inputTable[4] = false
 		end
+		handler.setDirection(4, inputTable[4])
 	elseif action_id == actions[5] and action.pressed and not menu and not text then
 		if interact[1] ~= "" then
 			if phase and interact[1] == "box" then
