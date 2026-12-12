@@ -2,6 +2,10 @@ go.property("interact_id", hash(""))
 
 local interactables
 
+local handler = require("assets.scripts.handler")
+
+local playerPos = vmath.vector3()
+
 local npcs = {
 	hash("/alley1Cutscene"),
 	hash("/alleyBucket"),
@@ -15,7 +19,14 @@ local npcs = {
 local sceneChange = false
 
 function init(self)
+	playerPos = handler.getPos9()
 	sceneChange = false
+end
+
+function fixed_update(self, dt)
+	playerPos = handler.getPos9()
+
+
 end
 
 function on_message(self, message_id, message, sender)

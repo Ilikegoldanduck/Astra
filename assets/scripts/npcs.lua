@@ -113,12 +113,12 @@ local npcTable = {
     [hash("/alleyStella1")] = {"Stella", "You got this!\nI'll follow you!!"},
     [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
     [hash("/alleyButton")] = {"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, "Maybe there's another one nearby."},
-    [hash("/alleyBucket")] = {"Bucket", },
-    [hash("/alleyPot")] = {},
-    [hash("/alleyChair")] = {},
-    [hash("/alleyTable")] = {},
-    [hash("/alleyTrash")] = {},
-    [hash("/alleyToilet")] = {}
+    [hash("/alleyBucket")] = {"Bucket", "There's stlll water in it."},
+    [hash("/alleyPot")] = {"Pot", "Bamboo's still growing..."},
+    [hash("/alleyChair")] = {"Chair", "It looks hard to sit on."},
+    [hash("/alleyTable")] = {"Table", "Probably broken."},
+    [hash("/alleyTrash")] = {"Trash", "Left here."},
+    [hash("/alleyToilet")] = {"Toilet", "ew"}
 }
 
 function npcs.offNpc(toggle)
