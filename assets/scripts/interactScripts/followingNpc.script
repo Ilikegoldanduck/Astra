@@ -69,7 +69,9 @@ function fixed_update(self, dt)
 end 
 
 function on_message(self, message_id, message, sender)
-	if message_id == hash("toggle") then
+	if message_id == hash("init") then
+		
+	elseif message_id == hash("toggle") then
 		self.functioning = message[1]
 	elseif message_id == hash("contact_point_response") then
 		pprint(message)
