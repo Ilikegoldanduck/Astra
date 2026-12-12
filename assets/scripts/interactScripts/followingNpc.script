@@ -1,11 +1,18 @@
-local handler = require("assets.scripts.handler")
-
 local playerPos = vmath.vector3()
+
 go.property("functioning", false)
 go.property("lastThing", vmath.vector3(40, 0, 0))
 
+go.property("npc_id", "/temp")
+
+go.property("interact_id", hash(""))
+go.property("position", vmath.vector3())
+
+local handler = require("assets.scripts.handler")
+
 function init(self)
 	playerPos = handler.getPos()
+	self.position = go.get_position()
 end
 
 function sign(p1, p2)
@@ -15,7 +22,7 @@ function sign(p1, p2)
 	return (p1-p2) / math.abs(p1-p2)
 end
 
-local steps = 3
+local steps = 4.5
 
 function distancex(p1, p2)
 	if math.abs(p1.x - p2.x) < steps then
@@ -38,16 +45,16 @@ function thing()
 	local thingTable = handler.getDirection()
 
 	if thingTable[1] then
-		thing.y = thing.y + 20
+		thing.y = thing.y + 15
 	end
 	if thingTable[2] then
-		thing.y = thing.y - 20
+		thing.y = thing.y - 15
 	end
 	if thingTable[3] then 
-		thing.x = thing.x - 20
+		thing.x = thing.x - 15
 	end
 	if thingTable[4] then
-		thing.x = thing.x + 20
+		thing.x = thing.x + 15
 	end
 	if thing ~= vmath.vector3() then
 		return thing
@@ -60,7 +67,7 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		if math.abs(diff) > 600 then
+		if math.abs(diff) > 900 then
 			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
 			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
@@ -75,11 +82,16 @@ end
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("init") then
-		
+		self.npc_id = message[1]
+
 	elseif message_id == hash("toggle") then
 		self.functioning = message[1]
+	elseif message_id == hash("interaction") then
+		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post(url, "npcInteraction", {self.npc_id, message[1], message[2]})
+	elseif message_id == hash("interact") and message[1] then
+		msg.post("main:/gui#main", "talk", {self.npc_id, go.get_id()})
 	elseif message_id == hash("contact_point_response") then
-		pprint(message)
 		if ((message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0) then
 			if ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
 				go.set_position(go.get_position() + (message.normal * message.distance))

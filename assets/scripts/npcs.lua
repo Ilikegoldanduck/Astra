@@ -109,7 +109,7 @@ local npcTable = {
     [hash("/CafeteriaCutscene2")] = {"Bell", {2, 5}, "*Ring! Ringgg!!!*", {9, true}, {1, "Teacher"}, "Alright, lunch is over!\nGet to class", {1, "Stella"}, "Want to meet up after school?", {1, "Me"}, "Yeah, would love to.", {9, true}, {1, "Dev"}, "Uhh hi! Idk it's pretty much done here for now..", "Here's the testing realm I have right now", {3, "alley"}},
     
     --Alley
-    [hash("/alley1Cutscene")] = {"Stella", "Hii!!\nUhh I just wanted your help with something...", "Just wanted to go alley-diving.", {1, "Me"}, "Isn't this place like really dangerous though?", {1, "Stella"}, "Ehh, nothing a little adrenaline can't fix.\nYou know what I mean :)"},
+    [hash("/alley1Cutscene")] = {"Stella", "Hii!!\nUhh I just wanted your help with something...", "Just wanted to go alley-diving.", {1, "Me"}, "Isn't this place like really dangerous though?", {1, "Stella"}, "Ehh, nothing a little adrenaline can't fix.\nYou know what I mean!"},
     [hash("/alleyStella1")] = {"Stella", "You got this!\nI'll follow you!!"},
     [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
     [hash("/alleyButton")] = {"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, "Maybe there's another one nearby."},
