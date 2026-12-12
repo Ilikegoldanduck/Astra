@@ -31,9 +31,9 @@ function on_message(self, message_id, message, sender)
 		end
 
 		msg.post(self.interact_id[npcs[8]], "toggle", {true})
-	elseif message_id == hash("touched") then
+	elseif message_id == hash("touched") then 
 		if sender.path == interactables[1] and not sceneChange then
-			sceneChange = true
+			sceneChange = true 
 			msg.post("main:/gameHandler#gameHandler", "load", {"alley2"})
 		end
 	end

@@ -16,30 +16,39 @@ end
 
 function distancex(p1, p2)
 	if math.abs(p1.x - p2.x) < 10 then
-		return sign(p1, p2) * math.abs(p1.x - p2.x)
+		return sign(p1.x, p2.x) * math.abs(p1.x - p2.x)
 	else
-		return sign(p1, p2) * 10 
+		return sign(p1.x, p2.x) * 10 
 	end
 end
 
 function distancey(p1, p2)
-	if math.abs(p1.x - p2.x) < 10 then
-		return sign(p1, p2) * math.abs(p1.y - p2.y)
+	if math.abs(p1.y - p2.y) < 10 then
+		return sign(p1.y, p2.y) * math.abs(p1.y - p2.y)
 	else
-		return sign(p1, p2) * 10 
+		return sign(p1.y, p2.y) * 10 
 	end
 end
 
 function fixed_update(self, dt)
-	if functioning then
+	if self.functioning then
 		playerPos = handler.getPos()
-		local currPos = vmath.vector3()
-		if (vmath.length_sqr(currPos - playerPos)) > 50 then
-			currPos.x = currPos.x + distancex(currPos, playerPos)
-			currPos.y = currPos.y + distancey(currPos, playerPos)
+		local currPos = go.get_position()
+		local diff = vmath.length_sqr(currPos - playerPos)
+		pprint(math.abs(diff - 750))
+		if math.abs(diff - 750) > 20 then
+			if diff > 750 then
+				currPos.x = currPos.x + distancex(playerPos, currPos)
+				currPos.y = currPos.y + distancey(playerPos, currPos)
+			else 
+				currPos.x = currPos.x - distancex(playerPos, currPos)
+				currPos.y = currPos.y - distancey(playerPos, currPos)
+			end
 		end
-	end
-end
+		pprint(currPos)
+		go.set_position(currPos)
+	end 
+end 
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("toggle") then
