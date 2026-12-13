@@ -123,7 +123,7 @@ local npcTable = {
     [hash("/alleyToilet")] = {"Toilet", "ew."},
     [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, {"alley2"}}},
     
-    --Alley2
+    --Alley2 
     [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"},
     [hash("/alleyStella2")] = {"Stella", "These places are nice.", "I love exploring the dark."},
     [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
@@ -135,7 +135,7 @@ local npcTable = {
     [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}, {4, "click"}, {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
     [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, {4, "click"}, "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
     [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
-    [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"alley3"}}}
+    [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"sewer1"}}}
 }
 
 function npcs.offNpc(toggle)

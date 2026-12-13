@@ -13,7 +13,8 @@ local npcs = {
 	hash("/alleyButton1Var1"),
 	hash("/alleyButton1Var2"),
 	hash("/alleyGateVar1"),
-	hash("/alleyGateVar2")
+	hash("/alleyGateVar2"),
+	hash("/alleyGenerator")
 }
 
 local sceneChange = false
@@ -25,9 +26,7 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
-		interactables = {
-
-		} 
+		interactables = {}
 
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
@@ -53,7 +52,7 @@ function on_message(self, message_id, message, sender)
 			if message[1] == npcs[9] then 
 				msg.post(self.interact_id[npcs[6]], "disable")
 				msg.post(self.interact_id[npcs[7]], "enable")
-			end
+			end 
 			msg.post(self.interact_id[npcs[4]], "enable")
 		elseif message[1] == npcs[11] then
 			msg.post(self.interact_id[npcs[5]], "moveDisable", {vmath.vector3(-50, 565, 0)})
