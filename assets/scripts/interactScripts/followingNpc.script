@@ -80,6 +80,7 @@ function thing()
 end
 
 local function goStraightTo(self, position)
+	pprint(position)
 	timer.delay(.1, true, function(self, handle)
 		self.lastThing = thing() or self.lastThing
 		playerPos = position
