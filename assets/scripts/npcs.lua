@@ -143,7 +143,10 @@ local npcTable = {
     [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}},
     [hash("/sewer1Chair")] = {"Me", "Looks stiff.", "They need to make better chairs actually."},
     [hash("/sewer1Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Aww, so cute!"},
-    [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {4, "sewer2"}}
+    [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {3, "sewer2"}},
+    [hash("/sewer1LockedGate")] = {"Me", "I think this opens after I put a box on the plate."},
+    [hash("/sewer1Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "What..."},
+    [hash("/sewer1RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Aww, so cute!"}
 }
 
 function npcs.offNpc(toggle)
