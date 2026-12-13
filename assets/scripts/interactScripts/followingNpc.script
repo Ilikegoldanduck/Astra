@@ -7,14 +7,30 @@ go.property("npc_id", "/temp")
 
 go.property("interact_id", hash(""))
 go.property("position", vmath.vector3())
+go.property("run", vmath.vector3())
 
 go.property("img_id", "temp") --Rename what the animation would be (might delete later depnds on how i want it to work)
+
+go.property("lastInput", "down")
+go.property("currAnim", "")
+
+local lastInput = "down"
+local currAnim = ""
 
 local handler = require("assets.scripts.handler")
 
 function init(self)
 	playerPos = handler.getPos()
 	self.position = go.get_position()
+end
+
+local function changeAnim(input)
+	if phase and input ~= currAnim then
+		sprite.play_flipbook("#sprite", input)
+		currAnim = input
+	elseif not phase then
+
+	end
 end
 
 function sign(p1, p2)
@@ -69,7 +85,11 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
+		self.run.x = 0 
+		self.run.y = 0
 		if math.abs(diff) > 1000 then
+			self.run.x = distancex(playerPos - self.lastThing, currPos) 
+			self.run.y = distancey(playerPos - self.lastThing, currPos)
 			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
 			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
@@ -77,6 +97,20 @@ function fixed_update(self, dt)
 			currPos.z = -.1
 		else
 			currPos.z = .1
+		end
+		if self.run.x ~= 0 or self.run.y ~= 0 then
+			if self.run.x > 0 then
+				self.lastInput = "right"
+			elseif self.run.x < 0 then
+				self.lastInput = "left"
+			elseif self.run.y > 0 then
+				self.lastInput = "up"
+			elseif self.run.y < 0 then
+				self.lastInput = "down"
+			end
+			changeAnim(self.lastInput .. "Walk")
+		else
+			changeAnim(self.lastInput .. "Idle")
 		end
 		go.set_position(currPos)
 	end

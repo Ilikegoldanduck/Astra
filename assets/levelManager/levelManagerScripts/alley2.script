@@ -18,6 +18,8 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
+	pprint(message_id)
+	pprint(message)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
@@ -28,10 +30,12 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[v], "init", {v})
 		end
 
+		msg.post(self.interact_id[npcs[6]], "disable")
 		msg.post(self.interact_id[npcs[8]], "toggle", {true})
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] then
 			msg.post(self.interact_id[npcs[5]], "disable")
+			msg.post(self.interact_id[npcs[6]], "enable")
 		end
 	end
 end
