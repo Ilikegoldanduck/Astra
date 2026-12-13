@@ -3,11 +3,11 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/alley2Cutscene"),
+	hash("/alley2Cutscene"), 
 	hash("/alleyRathole"),
 	hash("/alleyPuddle"),
 	hash("/alleyShadows2"),
-	hash("/alleyStella2"),
+	hash("/alleyStella2"), 
 	hash("/alleyButtonVar1"),
 	hash("/alleyButtonVar2"), 
 	hash("/alleyButton1Var1"),
@@ -51,9 +51,10 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[npcs[9]], "disable")
 			msg.post(self.interact_id[npcs[10]], "disable")
 			msg.post(self.interact_id[npcs[11]], "disable")
-			if message[1] == npcs[9] then
+			if message[1] == npcs[9] then 
 				msg.post(self.interact_id[npcs[6]], "disable")
 				msg.post(self.interact_id[npcs[7]], "enable")
+				msg.post(self.interact_id[npcs[5]], "moveDisable", {vmath.vector3(-50, 565, 0)})
 			end
 			msg.post(self.interact_id[npcs[4]], "enable")
 		end
