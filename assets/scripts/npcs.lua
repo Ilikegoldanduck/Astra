@@ -177,7 +177,16 @@ local npcTable = {
 
     --Limbo1
     [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?"},
-    [hash("/limbo1Sign")] = {"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"}
+    [hash("/limbo1Sign")] = {"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"},
+    [hash("/limbo1Sign1")] = {"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {8}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 levels.", "Have fun!"},
+    [hash("/limbo1Ad1")] = {"Advertisement", "Hydrating. Refreshing.\nTakes your mind away.\nOnly 50 gold per drink.", {1, "Me"}, "Expensive."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
+    [hash("/limbo1Ad2")] = {"Advertisement", "Premium. Juicy.\nGrown with love\nOnly 25 gold per leaf.", {1, "Me"}, "It's been so long since I've seen one of those."},
+    [hash("/limbo1Ad3")] = {"Advertisement", "Grade A Meat.\nFreshly Cut Beef\n40 cuts a slab", {1, "Me"}, "Weren't they extinct 50 years ago?"},
+    [hash("/limbo1Ad4")] = {"Advertisement", "Want somewhere peaceful?\nSomewhere to rest after a long day?\nVisit the park! Near you today!", {1, "Me"}, "They got removed for more houses."},
+    [hash("/limbo1Ad5")] = {"Advertisement", "Search the mysteries of the world.\nReach a world of new understanding,\nJoin Magia Academy, (500 gold signup fee)", {1, "Me"}, "What a scam.\nThey only have party kids there."},
+    [hash("/limbo1Ad6")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."}
 }
 
 function npcs.offNpc(toggle)
