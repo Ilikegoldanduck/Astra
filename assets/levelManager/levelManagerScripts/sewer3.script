@@ -17,7 +17,7 @@ local npcs = {
 local sceneChange = false
 
 function init(self)
-	sceneChange = false
+	sceneChange = false 
 end
 
 function on_message(self, message_id, message, sender)

@@ -21,15 +21,13 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
-	pprint(message)
-	pprint(message_id)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
 			self.interact_id[hash("/box")],
 			self.interact_id[hash("/plate")],
 		}
-		
+
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
