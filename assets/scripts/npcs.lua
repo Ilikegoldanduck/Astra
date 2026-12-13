@@ -29,7 +29,8 @@ local npcIndex = {
     [hash("/CafeteriaFrost")] = 0,
     [hash("/CafeteriaGale")] = 0,
     [hash("/start4doors")] = 0,
-    [hash("/alleyButtonVar1")] = 0
+    [hash("/alleyButtonVar1")] = 0,
+    [hash("/sewer1Mattress")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -139,7 +140,9 @@ local npcTable = {
     
     --Sewer1
     [hash("/sewer1Cutscene")] = {"Me", "No wonder this is locked...", "So stinky.", "Whatever, still gotta explore", {7, "Explore the sewers"}},
-    [hash("/sewer1Mattress")] = {"Me", "I shouldn't lay on that..."},
+    [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}},
+    [hash("/sewer1Chair")] = {"Me", "Looks stiff.", "They need to make better chairs actually."},
+    [hash("/sewer1Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Aww, so cute!"},
     [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {4, "sewer2"}}
 }
 

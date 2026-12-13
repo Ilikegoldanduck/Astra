@@ -22,31 +22,7 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
-
-		msg.post(self.interact_id[npcs[7]], "disable")
-		msg.post(self.interact_id[npcs[8]], "disable")
-		msg.post(self.interact_id[npcs[10]], "disable")
-		msg.post(self.interact_id[npcs[4]], "disable")
-		msg.post(self.interact_id[npcs[5]], "toggle", {true}) 
 	elseif message_id == hash("npcInteraction") then
-		if message[1] == npcs[6] then
-			msg.post(self.interact_id[npcs[8]], "enable")
-			msg.post(self.interact_id[npcs[10]], "enable")
-			msg.post(self.interact_id[npcs[9]], "disable")
-			msg.post(self.interact_id[npcs[11]], "disable")
-			msg.post(self.interact_id[npcs[5]], "moveDisable", {vmath.vector3(-510, 565, 0)})
-		elseif message[1] == npcs[8] or message[1] == npcs[9] then
-			msg.post(self.interact_id[npcs[8]], "disable")
-			msg.post(self.interact_id[npcs[9]], "disable")
-			msg.post(self.interact_id[npcs[10]], "disable")
-			msg.post(self.interact_id[npcs[11]], "disable")
-			if message[1] == npcs[9] then 
-				msg.post(self.interact_id[npcs[6]], "disable")
-				msg.post(self.interact_id[npcs[7]], "enable")
-			end 
-			msg.post(self.interact_id[npcs[4]], "enable")
-		elseif message[1] == npcs[11] then
-			msg.post(self.interact_id[npcs[5]], "moveDisable", {vmath.vector3(-50, 565, 0)})
-		end
+
 	end
 end
