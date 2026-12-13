@@ -40,7 +40,7 @@ function sign(p1, p2)
 	return (p1-p2) / math.abs(p1-p2)
 end
 
-local steps = 3
+local steps = 3.5
 
 function distancex(p1, p2)
 	if math.abs(p1.x - p2.x) < steps then
@@ -84,7 +84,7 @@ local function goStraightTo(self, position)
 		self.lastThing = thing() or self.lastThing
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - position)
-		self.run.x = 0 
+		self.run.x = 0
 		self.run.y = 0
 		if math.abs(diff) > 100 then
 			self.run.x = distancex(position - self.lastThing, currPos)
