@@ -173,10 +173,11 @@ local npcTable = {
     [hash("/sewer3Ball")] = {"Me", "Still dirty."},
     [hash("/sewer3Exit")] = {"Me", "No. There has to be another way.", "*squeak squeak*", {1, "Me"}, "I think that came from the left...", {8}},
     [hash("/sewer3RatsEvil")] = {"Rats", "*squeak squeak*\n(talk to the queen)", {1, "Me"}, "Oh okay!"},
-    [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, {"limbo1"}}}
+    [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, {"limbo1"}}},
 
     --Limbo1
-    
+    [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?"},
+    [hash("/limbo1Sign")] = {"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"}
 }
 
 function npcs.offNpc(toggle)

@@ -874,7 +874,7 @@ embedded_instances {
   ""
   position {
     x: -18.0
-    y: -448.0
+    y: -353.0
   }
 }
 embedded_instances {
