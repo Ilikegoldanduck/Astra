@@ -135,7 +135,12 @@ local npcTable = {
     [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}, {4, "click"}, {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
     [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, {4, "click"}, "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
     [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
-    [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"sewer1"}}}
+    [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"sewer1"}}},
+    
+    --Sewer1
+    [hash("/sewer1Cutscene")] = {"Me", "No wonder this is locked...", "So stinky.", "Whatever, still gotta explore", {7, "Explore the sewers"}},
+    [hash("/sewer1Mattress")] = {"Me", "I shouldn't lay on that..."},
+    [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {4, "sewer2"}}
 }
 
 function npcs.offNpc(toggle)
