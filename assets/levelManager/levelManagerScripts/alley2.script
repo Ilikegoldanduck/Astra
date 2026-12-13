@@ -7,7 +7,8 @@ local npcs = {
 	hash("/alleyRathole"),
 	hash("/alleyButton"),
 	hash("/alleyPuddle"),
-	hash("/alleyGate")
+	hash("/alleyGate"),
+	hash("/alleyShadows2")
 }
 
 local sceneChange = false
@@ -20,7 +21,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			self.interact_id[hash("/thing")]
+			self.interact_id[hash("/alleyButton1")]
 		}
 
 		for i, v in ipairs(npcs) do
@@ -29,9 +30,8 @@ function on_message(self, message_id, message, sender)
 
 		msg.post(self.interact_id[npcs[8]], "toggle", {true})
 	elseif message_id == hash("touched") then
-		if sender.path == interactables[1] and not sceneChange then
-			sceneChange = true 
-			msg.post("main:/gameHandler#gameHandler", "load", {"alley2"})
+		if sender.path == interactables[1] then
+			msg.post(self.interact_id[npcs[5]], "disable")
 		end
 	end
 end
