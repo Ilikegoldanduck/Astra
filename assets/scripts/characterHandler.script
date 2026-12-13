@@ -23,6 +23,9 @@ local phase = true
 
 local footstepsPlayed = false
 
+--Would it be funny if there was top down and side scroller version
+--Lowk later 
+
 local inputTable = {
 	false,
 	false,

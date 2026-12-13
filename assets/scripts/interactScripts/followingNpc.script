@@ -8,6 +8,8 @@ go.property("npc_id", "/temp")
 go.property("interact_id", hash(""))
 go.property("position", vmath.vector3())
 
+go.property("img_id", "temp") --Rename what the animation would be (might delete later depnds on how i want it to work)
+
 local handler = require("assets.scripts.handler")
 
 function init(self)
@@ -67,7 +69,7 @@ function fixed_update(self, dt)
 		playerPos = handler.getPos()
 		local currPos = go.get_position()
 		local diff = vmath.length_sqr(currPos - playerPos)
-		if math.abs(diff) > 900 then
+		if math.abs(diff) > 1000 then
 			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
 			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
 		end
@@ -83,7 +85,6 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("init") then
 		self.npc_id = message[1]
-
 	elseif message_id == hash("toggle") then
 		self.functioning = message[1]
 	elseif message_id == hash("interaction") then
@@ -92,10 +93,8 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("interact") and message[1] then
 		msg.post("main:/gui#main", "talk", {self.npc_id, go.get_id()})
 	elseif message_id == hash("contact_point_response") then
-		if ((message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0) then
-			if ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
-				go.set_position(go.get_position() + (message.normal * message.distance))
-			end
+		if ((message.group == hash("normalWall") or message.group == hash("astralWall") or message.group == hash("wall")) and math.floor(message.distance) > 0) and ((message.group == hash("normalWall") and phase) or (message.group == hash("astralWall") and not phase) or message.group == hash("wall")) then
+			go.set_position(go.get_position() + (message.normal * message.distance))
 		end
 	end
 end
