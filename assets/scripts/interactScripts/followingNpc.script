@@ -25,7 +25,6 @@ function init(self)
 end
 
 local function changeAnim(self, input)
-	pprint(input ~= self.currAnim)
 	if input ~= self.currAnim then
 		sprite.play_flipbook("#sprite", input)
 		self.currAnim = input
