@@ -80,23 +80,21 @@ function thing()
 end
 
 local function goStraightTo(self, position)
-	pprint(position)
 	timer.delay(.1, true, function(self, handle)
 		self.lastThing = thing() or self.lastThing
-		playerPos = position
 		local currPos = go.get_position()
-		local diff = vmath.length_sqr(currPos - playerPos)
+		local diff = vmath.length_sqr(currPos - position)
 		self.run.x = 0 
 		self.run.y = 0
 		if math.abs(diff) > 100 then
-			self.run.x = distancex(playerPos - self.lastThing, currPos)
-			self.run.y = distancey(playerPos - self.lastThing, currPos)
-			currPos.x = currPos.x + distancex(playerPos - self.lastThing, currPos)
-			currPos.y = currPos.y + distancey(playerPos - self.lastThing, currPos)
+			self.run.x = distancex(position - self.lastThing, currPos)
+			self.run.y = distancey(position - self.lastThing, currPos)
+			currPos.x = currPos.x + distancex(position - self.lastThing, currPos)
+			currPos.y = currPos.y + distancey(position - self.lastThing, currPos)
 		else
 			timer.cancel(handle)
 		end
-		if currPos.y > playerPos.y then
+		if currPos.y > position.y then
 			currPos.z = -.1
 		else
 			currPos.z = .1
@@ -115,6 +113,7 @@ local function goStraightTo(self, position)
 		else
 			changeAnim(self, self.lastInput .. "Idle")
 		end
+		go.set_position(currPos)
 	end)
 end
 

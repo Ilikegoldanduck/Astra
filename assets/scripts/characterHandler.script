@@ -389,8 +389,6 @@ function on_input(self, action_id, action)
 			elseif interact[1] ~= "box" then
 				--Reminder to call msg.post("main:/gui#main", "talk", {interact}) from the script it calls rather than from here because some interactables don't have messages!
 				msg.post(interact[2], "interact", {phase, interact})
-				pprint("ran")
-				pprint(interact)
 				if interact[1] == "npc" then
 					text = true
 				else

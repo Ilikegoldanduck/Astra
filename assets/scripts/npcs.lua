@@ -132,8 +132,8 @@ local npcTable = {
     [hash("/alleyButton1Var1")] = {"Me", "That's the other button.", {8}},
     [hash("/alleyButton1Var2")] = {"Me", "That's a button.", {1, "Stella"}, "I'll press it!", {8}},
     [hash("/alleyPuddle")] = {"Puddle", "*splish splash*"},
-    [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}, {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!"},
-    [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, "I'll hold this button for you.", "Tell me how it goes!"},
+    [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}, {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
+    [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, "I'll hold this button for you.", "Tell me how it goes!", {3, {"alley3"}}},
     [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
     [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"alley3"}}}
 }
