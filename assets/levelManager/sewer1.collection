@@ -1,18 +1,18 @@
 name: "start2"
 instances {
-  id: "box"
-  prototype: "/assets/gameObjects/box.go"
-  position {
-    x: -602.0
-    y: 322.0
-  }
-}
-instances {
   id: "plate"
   prototype: "/assets/gameObjects/plate.go"
   position {
     x: -278.0
     y: 487.0
+  }
+}
+instances {
+  id: "box"
+  prototype: "/assets/gameObjects/box.go"
+  position {
+    x: -592.0
+    y: 674.0
   }
 }
 scale_along_z: 0
@@ -814,7 +814,6 @@ embedded_instances {
 }
 embedded_instances {
   id: "interactables"
-  children: "box"
   children: "plate"
   children: "sewer1Ball"
   children: "sewer1Cake"
@@ -1365,5 +1364,13 @@ embedded_instances {
   position {
     x: -340.0
     y: 521.0
+  }
+}
+embedded_instances {
+  id: "boxes"
+  children: "box"
+  data: ""
+  position {
+    z: 0.6
   }
 }
