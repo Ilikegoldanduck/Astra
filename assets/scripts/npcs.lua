@@ -30,7 +30,9 @@ local npcIndex = {
     [hash("/CafeteriaGale")] = 0,
     [hash("/start4doors")] = 0,
     [hash("/alleyButtonVar1")] = 0,
-    [hash("/sewer1Mattress")] = 0
+    [hash("/sewer1Mattress")] = 0,
+    [hash("/sewer2Mattress")] = 0,
+    [hash("/sewer3Mattress")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -147,7 +149,29 @@ local npcTable = {
     [hash("/sewer1Gate")] = {"Me", "I think this opens after I put a box on the plate."},
     [hash("/sewer1Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "What..."},
     [hash("/sewer1RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Aww, so cute!"},
-    [hash("/sewer1Ball")] = {"Me", "I don't want to touch it."}
+    [hash("/sewer1Ball")] = {"Me", "I don't want to touch it."},
+
+    --Sewer2
+    [hash("/sewer2Cutscene")] = {"Me", "Woah... Who knew.", "More... tunnels...", {7, "Explore the sewers.."}}, 
+    [hash("/sewer2Mattress")] = {{"Me", "Is that the same mattress?"}, {"Me", "It looks exactly the same"}, {"Me", "I'm not going insane am I?"}},
+    [hash("/sewer2Chair")] = {"Me", "Same chair.", "How does it look even stiffer actually."},
+    [hash("/sewer2Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Still cute!"},
+    [hash("/sewer2Gate")] = {"Me", "I think this plate also needs a box."},
+    [hash("/sewer2Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "Wait, I've seen that..."},
+    [hash("/sewer2RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Even cuter!"},
+    [hash("/sewer2Ball")] = {"Me", "Still don't want to touch it."},
+    [hash("/sewer2Exit")] = {"Me", "Why did this place seem familiar...", {3, "sewer3"}},
+
+    --Sewer3
+    [hash("/sewer3Cutscene")] = {"Me", "I swear I've seen this place before", "I swear...", {7, "Explore the sewers...."}},
+    [hash("/sewer3Mattress")] = {{"Me", "Is that the same mattress?"}, {"Me", "It looks exactly the same"}, {"Me", "I'm not going insane am I?"}},
+    [hash("/sewer3Chair")] = {"Me", "Same chair.", "How does it look even stiffer actually."},
+    [hash("/sewer3Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Still cute!"},
+    [hash("/sewer3Gate")] = {"Me", "I think this plate also needs a box."},
+    [hash("/sewer3Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "Wait, I've seen that..."},
+    [hash("/sewer3RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Even cuter!"},
+    [hash("/sewer3Ball")] = {"Me", "Still don't want to touch it."},
+    [hash("/sewer3Exit")] = {"Me", "Why did this place seem familiar...", {3, "sewer3"}}
 }
 
 function npcs.offNpc(toggle)
