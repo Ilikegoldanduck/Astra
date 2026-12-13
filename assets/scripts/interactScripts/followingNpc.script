@@ -79,6 +79,10 @@ function thing()
 	end
 end
 
+local function goStraightTo(self, position)
+
+end
+
 function fixed_update(self, dt)
 	if self.functioning then
 		self.lastThing = thing() or self.lastThing
@@ -119,6 +123,9 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("init") then
 		self.npc_id = message[1]
+	elseif message_id == hash("moveDisable") then
+		self.functioning = false
+		goStraightTo(self, message[1])
 	elseif message_id == hash("toggle") then
 		self.functioning = message[1]
 	elseif message_id == hash("interaction") then
