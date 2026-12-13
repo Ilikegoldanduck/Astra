@@ -29,7 +29,7 @@ local npcIndex = {
     [hash("/CafeteriaFrost")] = 0,
     [hash("/CafeteriaGale")] = 0,
     [hash("/start4doors")] = 0,
-    [hash("/alleyButton")] = 0
+    [hash("/alleyButtonVar1")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -132,8 +132,8 @@ local npcTable = {
     [hash("/alleyButton1Var1")] = {"Me", "That's the other button.", {8}},
     [hash("/alleyButton1Var2")] = {"Me", "That's a button.", {1, "Stella"}, "I'll press it!", {8}},
     [hash("/alleyPuddle")] = {"Puddle", "*splish splash*"},
-    [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}},
-    [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}},
+    [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8} {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!"},
+    [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, "I'll hold this button for you.", "Tell me how it goes!"},
     [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
     [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"alley3"}}}
 }

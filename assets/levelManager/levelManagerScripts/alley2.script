@@ -5,11 +5,15 @@ local interactables
 local npcs = {
 	hash("/alley2Cutscene"),
 	hash("/alleyRathole"),
-	hash("/alleyButton"),
 	hash("/alleyPuddle"),
-	hash("/alleyGate"),
 	hash("/alleyShadows2"),
-	hash("/alleyStella2")
+	hash("/alleyStella2"),
+	hash("/alleyButtonVar1"),
+	hash("/alleyButtonVar2"), 
+	hash("/alleyButton1Var1"),
+	hash("/alleyButton1Var2"),
+	hash("/alleyGateVar1"),
+	hash("/alleyGateVar2")
 }
 
 local sceneChange = false
@@ -24,19 +28,34 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			self.interact_id[hash("/alleyButton1")]
 		}
 
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
 
-		msg.post(self.interact_id[npcs[6]], "disable")
-		msg.post(self.interact_id[npcs[7]], "toggle", {true})
-	elseif message_id == hash("touched") then
-		if sender.path == interactables[1] then
-			msg.post(self.interact_id[npcs[5]], "disable")
-			msg.post(self.interact_id[npcs[6]], "enable")
+		msg.post(self.interact_id[npcs[7]], "disable")
+		msg.post(self.interact_id[npcs[8]], "disable")
+		msg.post(self.interact_id[npcs[10]], "disable")
+		msg.post(self.interact_id[npcs[4]], "disable")
+		msg.post(self.interact_id[npcs[5]], "toggle", {true}) 
+	elseif message_id == hash("npcInteraction") then
+		if sender.path == npcs[6] then
+			msg.post(self.interact_id[npcs[8]], "enable")
+			msg.post(self.interact_id[npcs[10]], "enable")
+			msg.post(self.interact_id[npcs[9]], "disable")
+			msg.post(self.interact_id[npcs[11]], "disable")
+		end
+		if sender.path == npcs[8] or sender.path == npcs[9] then
+			msg.post(self.interact_id[npcs[8]], "disable")
+			msg.post(self.interact_id[npcs[9]], "disable")
+			msg.post(self.interact_id[npcs[10]], "disable")
+			msg.post(self.interact_id[npcs[11]], "disable")
+			if sender.path == npcs[9] then
+				msg.post(self.interact_id[npcs[6]], "disable")
+				msg.post(self.interact_id[npcs[7]], "enable")
+			end
+			msg.post(self.interact_id[npcs[4]], "enable") 
 		end
 	end
 end
