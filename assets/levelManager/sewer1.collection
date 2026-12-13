@@ -5,11 +5,6 @@ instances {
   position {
     x: -602.0
     y: 322.0
-    z: 0.2
-  }
-  scale3 {
-    x: 0.5
-    y: 0.5
   }
 }
 instances {
@@ -18,11 +13,6 @@ instances {
   position {
     x: -278.0
     y: 487.0
-    z: 0.2
-  }
-  scale3 {
-    x: 0.5
-    y: 0.5
   }
 }
 scale_along_z: 0
@@ -843,6 +833,7 @@ embedded_instances {
   position {
     x: 16.0
     y: 356.0
+    z: 0.2
   }
 }
 embedded_instances {

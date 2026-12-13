@@ -140,7 +140,7 @@ local npcTable = {
     
     --Sewer1
     [hash("/sewer1Cutscene")] = {"Me", "No wonder this is locked...", "So stinky.", "Whatever, still gotta explore", {7, "Explore the sewers"}},
-    [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}},
+    [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}, {"Me", "Better question, why is it so small?"}},
     [hash("/sewer1Chair")] = {"Me", "Looks stiff.", "They need to make better chairs actually."},
     [hash("/sewer1Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Aww, so cute!"},
     [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {3, "sewer2"}},
