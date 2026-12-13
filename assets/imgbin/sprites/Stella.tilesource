@@ -4,6 +4,7 @@ tile_height: 32
 collision_groups: "default"
 animations {
   id: "downIdle"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 1
   frames: 2
@@ -12,6 +13,7 @@ animations {
 }
 animations {
   id: "downWalk"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 5
   frames: 6
@@ -20,6 +22,7 @@ animations {
 }
 animations {
   id: "leftIdle"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 25
   frames: 26
@@ -28,6 +31,7 @@ animations {
 }
 animations {
   id: "leftWalk"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 29
   frames: 30
@@ -36,6 +40,7 @@ animations {
 }
 animations {
   id: "rightIdle"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 9
   frames: 10
@@ -44,6 +49,7 @@ animations {
 }
 animations {
   id: "rightWalk"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 13
   frames: 14
@@ -52,6 +58,7 @@ animations {
 }
 animations {
   id: "upIdle"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 17
   frames: 18
@@ -60,6 +67,7 @@ animations {
 }
 animations {
   id: "upWalk"
+  playback: PLAYBACK_LOOP_FORWARD
   fps: 4
   frames: 21
   frames: 20

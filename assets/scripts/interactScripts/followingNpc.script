@@ -24,10 +24,11 @@ function init(self)
 	self.position = go.get_position()
 end
 
-local function changeAnim(input)
-	if phase and input ~= currAnim then
+local function changeAnim(self, input)
+	pprint(input ~= self.currAnim)
+	if input ~= self.currAnim then
 		sprite.play_flipbook("#sprite", input)
-		currAnim = input
+		self.currAnim = input
 	elseif not phase then
 
 	end
@@ -40,7 +41,7 @@ function sign(p1, p2)
 	return (p1-p2) / math.abs(p1-p2)
 end
 
-local steps = 4.5
+local steps = 3
 
 function distancex(p1, p2)
 	if math.abs(p1.x - p2.x) < steps then
@@ -108,9 +109,9 @@ function fixed_update(self, dt)
 			elseif self.run.y < 0 then
 				self.lastInput = "down"
 			end
-			changeAnim(self.lastInput .. "Walk")
+			changeAnim(self, self.lastInput .. "Walk")
 		else
-			changeAnim(self.lastInput .. "Idle")
+			changeAnim(self, self.lastInput .. "Idle")
 		end
 		go.set_position(currPos)
 	end
