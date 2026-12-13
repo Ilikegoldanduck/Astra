@@ -832,7 +832,7 @@ embedded_instances {
   children: "sewer2Rats"
   data: "components {\n"
   "  id: \"handler\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/sewer1.script\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/sewer2.script\"\n"
   "}\n"
   ""
   position {
