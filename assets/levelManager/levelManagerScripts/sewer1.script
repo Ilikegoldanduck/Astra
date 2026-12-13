@@ -3,8 +3,13 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	hash("/sewer1Cutscene"), 
-	hash("/sewer1Mattress"), 
+	hash("/sewer1Cutscene"),
+	hash("/sewer1Mattress"),
+	hash("/sewer1Ball"),
+	hash("/sewer1Chair"),
+	hash("/sewer1Rats"),
+	hash("/sewer1RatQueen"),
+	hash("/sewer1Cake"),
 	hash("/sewer1Exit") 
 }
 
@@ -17,12 +22,21 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
-		interactables = {}
+		interactables = {
+			self.interact_id[hash("/box")],
+			self.interact_id[hash("/plate")]
+		}
 
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
+	elseif message_id == hash("interact") then
+		if sender.path == interactables[1] then
+			msg.post(self.interact_id[npcs[2]], "disable")
+		end
 	elseif message_id == hash("npcInteraction") then
-
+		if message[1] == npcs[7] then
+			message.post(self.interact[7], "disable")
+		end
 	end
 end
