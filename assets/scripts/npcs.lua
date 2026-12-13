@@ -120,6 +120,7 @@ local npcTable = {
     [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, "alley2"}},
 
     --Alley2
+    [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"},
     [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
     [hash("/alleyButton")] = {"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, "Maybe there's another one nearby."},
     [hash("/alleyPuddle")] = {"Puddle", "*splish splash*"},
