@@ -8,7 +8,8 @@ local npcs = {
 	hash("/alleyButton"),
 	hash("/alleyPuddle"),
 	hash("/alleyGate"),
-	hash("/alleyShadows2")
+	hash("/alleyShadows2"),
+	hash("/alleyStella2")
 }
 
 local sceneChange = false
@@ -31,7 +32,7 @@ function on_message(self, message_id, message, sender)
 		end
 
 		msg.post(self.interact_id[npcs[6]], "disable")
-		msg.post(self.interact_id[npcs[8]], "toggle", {true})
+		msg.post(self.interact_id[npcs[7]], "toggle", {true})
 	elseif message_id == hash("touched") then
 		if sender.path == interactables[1] then
 			msg.post(self.interact_id[npcs[5]], "disable")

@@ -22,13 +22,14 @@ local npcIndex = {
     [hash("/SeatC4")] = 0,
     [hash("/TeacherSeat")] = 0,
     [hash("/CafeteriaEtnal")] = 0,
-    [hash("/CafeteriaHemo")] = 0,
+    [hash("/CafeteriaHemo")] = 0, 
     [hash("/CafeteriaCoy")] = 0,
     [hash("/CafeteriaKarn")] = 0, 
     [hash("/CafeteriaOzz")] = 0,
     [hash("/CafeteriaFrost")] = 0,
     [hash("/CafeteriaGale")] = 0,
-    [hash("/start4doors")] = 0
+    [hash("/start4doors")] = 0,
+    [hash("/alleyButton")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -117,13 +118,13 @@ local npcTable = {
     [hash("/alleyTable")] = {"Table", "Probably broken."},
     [hash("/alleyTrash")] = {"Trash", "Left here."},
     [hash("/alleyToilet")] = {"Toilet", "ew."},
-    [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, "alley2"}},
+    [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, {"alley2"}}},
     
     --Alley2
     [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"},
     [hash("/alleyStella2")] = {"Stella", "These places are nice."},
     [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
-    [hash("/alleyButton")] = {"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, "Maybe there's another one nearby."},
+    [hash("/alleyButton")] = {{"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, "Maybe there's another one nearby."}, {"Stella", "You got this!"}},
     [hash("/alleyPuddle")] = {"Puddle", "*splish splash*"},
     [hash("/alleyGate")] = {"Me", "Locked."},
     [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
