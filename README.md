@@ -29,8 +29,38 @@ Intended path (As of right now):
    - botanica
  - Exit Shop scene and goes to School
    - start4 second half, school1 & school2
- - Finishes at Cafeteria scene
-   - cafeteria & test
+ - Cafeteria Scene
+   - cafeteria
+ - Alley Scene
+   - alley1 and alley2
+ - Sewer Scene (end as of rn)
+   - sewer1, sewer2, and sewer3
+
+## Week 8:
+Holyy burnout D:
+Whatever, lowk this week I tried doing more puzzles but got lazy.
+Uhh next week I don't know actually.
+
+Added:
+   - Levels:
+      - Alley1: 
+         - Just an intro sequence from Cafeteria
+         - 
+      - Alley2: 
+         - Transition to a puzzle mechanic
+         - 
+      - Sewer1: 
+         - Introduction to sewers map
+      - Sewer2: 
+         - Repetition to give players a sense of dejavu (Totally not because I was lazy :p)
+         - Look to Sewers1
+      - Sewer3: 
+         - Another repetition
+         - Look to Sewers1 
+
+Added:
+   - Following NPCS
+      - They follow your movement as well as moving wherever sent to.
 
 ## Week 7:
 
@@ -42,7 +72,7 @@ Added:
       - School1: Classroom scene
          - Scene where you first interact with your classmates
          - Lots of text interactions
-         - ![Classroom with sprites](image.png)
+         - ![Classroom with sprites](image.png) 
       - School2: Empty classroom scene
          - A secondary scene to transition to Cafeteria
          - The exit appears around the same area where you appear in School1

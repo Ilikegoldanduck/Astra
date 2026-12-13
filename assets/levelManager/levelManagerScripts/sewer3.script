@@ -11,7 +11,9 @@ local npcs = {
 	hash("/sewer3RatQueen"),
 	hash("/sewer3Cake"),
 	hash("/sewer3Gate"),
-	hash("/sewer3Exit")
+	hash("/sewer3Exit"),
+	hash("/sewer3RatsEvil"),
+	hash("/sewer3RatQueenEvil")
 }
 
 local sceneChange = false
@@ -31,6 +33,8 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
+		msg.post(self.interact_id[10], "disable")
+		msg.post(self.interact_id[11], "disable")
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[2] then
 			if message[1] then
@@ -42,6 +46,11 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("npcInteraction") then
 		if message[1] == npcs[7] then
 			msg.post(self.interact_id[npcs[7]], "disable")
+		elseif message[1] == npcs[9] then	
+			msg.post(self.interact_id[10], "enable")
+			msg.post(self.interact_id[11], "enable")
+			msg.post(self.interact_id[5], "disable")
+			msg.post(self.interact_id[6], "disable")
 		end
 	end
 end
