@@ -5,6 +5,7 @@ instances {
   position {
     x: -278.0
     y: 487.0
+    z: 0.2
   }
 }
 instances {

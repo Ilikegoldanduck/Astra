@@ -145,7 +145,7 @@ local npcTable = {
     [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}, {"Me", "Better question, why is it so small?"}},
     [hash("/sewer1Chair")] = {"Me", "Looks stiff.", "They need to make better chairs actually."},
     [hash("/sewer1Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Aww, so cute!"},
-    [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {3, "sewer2"}},
+    [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {3, {"sewer2"}}},
     [hash("/sewer1Gate")] = {"Me", "I think this opens after I put a box on the plate."},
     [hash("/sewer1Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "What..."},
     [hash("/sewer1RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Aww, so cute!"},
@@ -160,7 +160,7 @@ local npcTable = {
     [hash("/sewer2Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "Wait, I've seen that..."},
     [hash("/sewer2RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Even cuter!"},
     [hash("/sewer2Ball")] = {"Me", "Still don't want to touch it."},
-    [hash("/sewer2Exit")] = {"Me", "Why did this place seem familiar...", {3, "sewer3"}},
+    [hash("/sewer2Exit")] = {"Me", "Why did this place seem familiar...", {3, {"sewer3"}}},
 
     --Sewer3
     [hash("/sewer3Cutscene")] = {"Me", "I swear I've seen this place before", "I swear...", {7, "Explore the sewers...."}},
@@ -173,7 +173,7 @@ local npcTable = {
     [hash("/sewer3Ball")] = {"Me", "Still dirty."},
     [hash("/sewer3Exit")] = {"Me", "No. There has to be another way.", "*squeak squeak*", {1, "Me"}, "I think that came from the left...", {8}},
     [hash("/sewer3RatsEvil")] = {"Rats", "*squeak squeak*\n(talk to the queen)", {1, "Me"}, "Oh okay!"},
-    [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, "limbo1"}}
+    [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, {"limbo1"}}}
 
     --Limbo1
     
