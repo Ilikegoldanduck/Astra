@@ -16,7 +16,7 @@ local npcs = {
 
 local sceneChange = false
 
-function init(self)
+function init(self) 
 	sceneChange = false
 end
 
@@ -28,9 +28,8 @@ function on_message(self, message_id, message, sender)
 		interactables = {
 			self.interact_id[hash("/box")],
 			self.interact_id[hash("/plate")],
-			self.interact_id[hash("/box1")]
 		}
-
+		
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end

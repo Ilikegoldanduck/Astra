@@ -1,0 +1,49 @@
+go.property("interact_id", hash(""))
+
+local interactables
+
+local npcs = {
+	hash("/sewer2Cutscene"),
+	hash("/sewer2Mattress"),
+	hash("/sewer2Ball"),
+	hash("/sewer2Chair"),
+	hash("/sewer2Rats"),
+	hash("/sewer2RatQueen"),
+	hash("/sewer2Cake"),
+	hash("/sewer2Gate"),
+	hash("/sewer2Exit")
+}
+
+local sceneChange = false
+
+function init(self)
+	sceneChange = false
+end
+
+function on_message(self, message_id, message, sender)
+	pprint(message)
+	pprint(message_id)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+			self.interact_id[hash("/box")],
+			self.interact_id[hash("/plate")],
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
+	elseif message_id == hash("interact") then
+		if sender.path == interactables[2] then
+			if message[1] then
+				msg.post(self.interact_id[npcs[8]], "disable")
+			else
+				msg.post(self.interact_id[npcs[8]], "enable")
+			end
+		end
+	elseif message_id == hash("npcInteraction") then
+		if message[1] == npcs[7] then
+			msg.post(self.interact_id[npcs[7]], "disable")
+		end
+	end
+end

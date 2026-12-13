@@ -164,14 +164,14 @@ local npcTable = {
 
     --Sewer3
     [hash("/sewer3Cutscene")] = {"Me", "I swear I've seen this place before", "I swear...", {7, "Explore the sewers...."}},
-    [hash("/sewer3Mattress")] = {{"Me", "Is that the same mattress?"}, {"Me", "It looks exactly the same"}, {"Me", "I'm not going insane am I?"}},
-    [hash("/sewer3Chair")] = {"Me", "Same chair.", "How does it look even stiffer actually."},
-    [hash("/sewer3Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Still cute!"},
-    [hash("/sewer3Gate")] = {"Me", "I think this plate also needs a box."},
-    [hash("/sewer3Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "Wait, I've seen that..."},
-    [hash("/sewer3RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Even cuter!"},
-    [hash("/sewer3Ball")] = {"Me", "Still don't want to touch it."},
-    [hash("/sewer3Exit")] = {"Me", "Why did this place seem familiar...", {3, "sewer3"}}
+    [hash("/sewer3Mattress")] = {{"Me", "???"}, {"Me", "It looks exactly the same."}, {"Me", "What..."}},
+    [hash("/sewer3Chair")] = {"Me", "Still the same chair.", "Even more stiffer actually."},
+    [hash("/sewer3Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Cute!!"},
+    [hash("/sewer3Gate")] = {"Me", "Another box.."},
+    [hash("/sewer3Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {1, "Me"}, "Wait no you did that three times", {8}},
+    [hash("/sewer3RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Cute!!!!"},
+    [hash("/sewer3Ball")] = {"Me", "Still dirty."},
+    [hash("/sewer3Exit")] = {"Me", "No. There has to be another way."}
 }
 
 function npcs.offNpc(toggle)
