@@ -10,6 +10,7 @@ local npcs = {
 	hash("/sewer1Rats"),
 	hash("/sewer1RatQueen"),
 	hash("/sewer1Cake"),
+	hash("/sewer1Gate"),
 	hash("/sewer1Exit")
 }
 
@@ -20,11 +21,14 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
+	pprint(message)
+	pprint(message_id)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
 			self.interact_id[hash("/box")],
-			self.interact_id[hash("/plate")]
+			self.interact_id[hash("/plate")],
+			self.interact_id[hash("/box1")]
 		}
 
 		for i, v in ipairs(npcs) do
@@ -33,14 +37,14 @@ function on_message(self, message_id, message, sender)
 	elseif message_id == hash("interact") then
 		if sender.path == interactables[2] then
 			if message[1] then
-				msg.post(self.interact_id[npcs[2]], "disable")
+				msg.post(self.interact_id[npcs[8]], "disable")
 			else
-				msg.post(self.interact_id[npcs[2]], "enable")
+				msg.post(self.interact_id[npcs[8]], "enable")
 			end
 		end
 	elseif message_id == hash("npcInteraction") then
 		if message[1] == npcs[7] then
-			message.post(self.interact_id[hash("/go#sprite4")], "disable")
+			msg.post(self.interact_id[npcs[7]], "disable")
 		end
 	end
 end

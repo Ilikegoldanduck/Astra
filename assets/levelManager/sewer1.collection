@@ -15,6 +15,14 @@ instances {
     y: 674.0
   }
 }
+instances {
+  id: "box1"
+  prototype: "/assets/gameObjects/box.go"
+  position {
+    x: -258.0
+    y: 809.0
+  }
+}
 scale_along_z: 0
 embedded_instances {
   id: "go"
@@ -819,7 +827,6 @@ embedded_instances {
   children: "sewer1Cake"
   children: "sewer1Chair"
   children: "sewer1Cutscene"
-  children: "sewer1Exit"
   children: "sewer1Gate"
   children: "sewer1Mattress"
   children: "sewer1RatQueen"
@@ -869,44 +876,7 @@ embedded_instances {
   ""
   position {
     x: -18.0
-    y: -351.0
-  }
-}
-embedded_instances {
-  id: "sewer1Exit"
-  data: "components {\n"
-  "  id: \"cutscene\"\n"
-  "  component: \"/assets/scripts/interactScripts/cutscene.script\"\n"
-  "}\n"
-  "embedded_components {\n"
-  "  id: \"cutsceneCol\"\n"
-  "  type: \"collisionobject\"\n"
-  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
-  "mass: 0.0\\n"
-  "friction: 0.1\\n"
-  "restitution: 0.5\\n"
-  "group: \\\"cutscene\\\"\\n"
-  "mask: \\\"player\\\"\\n"
-  "embedded_collision_shape {\\n"
-  "  shapes {\\n"
-  "    shape_type: TYPE_BOX\\n"
-  "    position {\\n"
-  "    }\\n"
-  "    rotation {\\n"
-  "    }\\n"
-  "    index: 0\\n"
-  "    count: 3\\n"
-  "  }\\n"
-  "  data: 60.0\\n"
-  "  data: 27.0\\n"
-  "  data: 10.0\\n"
-  "}\\n"
-  "\"\n"
-  "}\n"
-  ""
-  position {
-    x: -18.0
-    y: 758.0
+    y: -448.0
   }
 }
 embedded_instances {
@@ -1282,6 +1252,7 @@ embedded_instances {
 }
 embedded_instances {
   id: "sewer1Gate"
+  children: "sewer1Exit"
   data: "components {\n"
   "  id: \"npc\"\n"
   "  component: \"/assets/scripts/interactScripts/npc.script\"\n"
@@ -1353,7 +1324,6 @@ embedded_instances {
   "  position {\n"
   "    x: 82.0\n"
   "    y: -268.0\n"
-  "    z: 1.0\n"
   "  }\n"
   "  scale {\n"
   "    x: 2.5\n"
@@ -1369,8 +1339,46 @@ embedded_instances {
 embedded_instances {
   id: "boxes"
   children: "box"
+  children: "box1"
   data: ""
   position {
     z: 0.6
+  }
+}
+embedded_instances {
+  id: "sewer1Exit"
+  data: "components {\n"
+  "  id: \"cutscene\"\n"
+  "  component: \"/assets/scripts/interactScripts/cutscene.script\"\n"
+  "}\n"
+  "embedded_components {\n"
+  "  id: \"cutsceneCol\"\n"
+  "  type: \"collisionobject\"\n"
+  "  data: \"type: COLLISION_OBJECT_TYPE_STATIC\\n"
+  "mass: 0.0\\n"
+  "friction: 0.1\\n"
+  "restitution: 0.5\\n"
+  "group: \\\"cutscene\\\"\\n"
+  "mask: \\\"player\\\"\\n"
+  "embedded_collision_shape {\\n"
+  "  shapes {\\n"
+  "    shape_type: TYPE_BOX\\n"
+  "    position {\\n"
+  "    }\\n"
+  "    rotation {\\n"
+  "    }\\n"
+  "    index: 0\\n"
+  "    count: 3\\n"
+  "  }\\n"
+  "  data: 60.0\\n"
+  "  data: 27.0\\n"
+  "  data: 10.0\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: -18.0
+    y: 758.0
   }
 }
