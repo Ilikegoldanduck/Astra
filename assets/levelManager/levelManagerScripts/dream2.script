@@ -32,6 +32,9 @@ end
 
 
 function on_message(self, message_id, message, sender)
+	pprint(sender)
+	pprint(message)
+	pprint(message_id)
 	local temp = msg.url(sender).path
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
@@ -79,6 +82,16 @@ function on_message(self, message_id, message, sender)
 			wall4[1] = message[1]
 		elseif sender.path == interactables[6] then
 			wall4[2] = message[1]
+		elseif sender.path == interactables[7] then
+			self.frameCheckTele = false
+			if self.offTele then
+				self.offTele = false
+				if temp == interactables[7] then
+					go.set_position(vmath.vector3(0, 640, go.get_position(message[1]).z), message[1])
+					pprint(message[1])
+					pprint(go.get_position(message[1]))
+				end
+			end
 		end
 		if wall1[1] then
 			msg.post(self.interact_id[hash("/togWal1")], "disable")
@@ -106,14 +119,5 @@ function on_message(self, message_id, message, sender)
 			msg.post("main:/gameHandler#gameHandler", "load", {"start1"})
 		end
 	elseif message_id == hash("portal") then
-		self.frameCheckTele = false
-		if self.offTele then
-			self.offTele = false
-			if temp == interactables[7] then
-				go.set_position(vmath.vector3(0, 640, go.get_position(message[1]).z), message[1])
-				pprint(message[1])
-				pprint(go.get_position(message[1]))
-			end
-		end
 	end
 end
