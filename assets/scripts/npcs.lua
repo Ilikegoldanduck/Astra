@@ -73,7 +73,7 @@ local npcTable = {
     [hash("/start3FlowerVase")] = {{"Me", "They were given to Trevor by May."}, {"Me", "Pretty"}},
     
     --The wall that is Start4 (Still not going to finish lol) 
-    [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}}, 
+    [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}},
     [hash("/Botanica")] = {{"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}, {"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}},
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"Me", "That's school", "Enter?", {5, {{"Yeah", {3, {"school1"}}}, {"Maybe later."}}}},
@@ -81,9 +81,10 @@ local npcTable = {
     [hash("/start4doors")] = {{"Me", "It's a door.", "I don't think I'm supposed to go in there."}, {"Me", "Not too sure about it still.."}, {"Me", "Not halloween yet."}, {"Me", "I have to go to school!\nNot check doors out."}},
     [hash("/start4trash")] = {{"Me", "Not that desperate right now."}, {"Me", "It's literally just trash"}, {"Me", "No."}},
     [hash("/start4market")] = {{"Merchant", "Hi!!", "Do you want some goods?", "We sells lots!!!", {1, "Me"}, "I'm good."}, {"Me", "Not now.. No time for that."}},
-    [hash("/start4flyer")] = {{"Me", "Wow... These flyers are like very interesting!"}, {"Me", "Mhm! Mhm!!"}, {"Me", "I have to stop looking at these actually.."}},
+    [hash("/start4flyer")] = {{"Me", "Wow... These flyers are like very interesting!"}, {"Me", "Mhm! Mhm!!\nThat's so true.."}, {"Me", "I have to stop looking at these actually.."}},
     [hash("/start4rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "aww so cute!"},
-    [hash("/start4vendor")] = {"Mysterious Vendor", "Hi!\nWant goods?", {1, "Me"}, "No thanks!"},
+    [hash("/start4vendor")] = {"Mysterious Vendor", "Hi!\nWant goods?", {1, "Me"}, "No thanks!"}, 
+    [hash("/start4evictionNotice")] = {"Note", "You're short on rent.\nPlease vacate this building immediately.", {1, "Me"}, "Poor guys."},
 
     --Botanica
     [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, {8}, "Oh yeah! Isn't it already time for you to go to school?\nYou should go right now!\nBye!!!"}, {"May", "What are you doing? Go to school!"}},
@@ -95,7 +96,7 @@ local npcTable = {
     [hash("/BotanicaObject5")] = {"Me", "Nothing's here"},
     [hash("/BotanicaObject6")] = {{"Unidentified goop", "I honestly don't even know", {1, "Me"}, "Why is th- Why am I even asking"}, {"Me", "Not even going to look at it."}},
     [hash("/BotanicaObject7")] = {{"Replacement fertilizer", "Roots! Fertilizer for your crops! 50 gold!", {1, "Me"}, "I don't even want to touch this."}, {"Me", "Not for me."}},
-    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
+    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}}, 
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     
     --School time
