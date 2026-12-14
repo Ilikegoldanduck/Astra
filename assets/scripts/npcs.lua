@@ -18,6 +18,7 @@ local npcIndex = {
     [hash("/SeatB2")] = 0,
     [hash("/SeatB3")] = 0,
     [hash("/SeatC1")] = 0,
+    [hash("/SeatC2")] = 0,
     [hash("/SeatC3")] = 0,
     [hash("/SeatC4")] = 0,
     [hash("/TeacherSeat")] = 0,
@@ -33,7 +34,8 @@ local npcIndex = {
     [hash("/sewer1Mattress")] = 0,
     [hash("/sewer2Mattress")] = 0,
     [hash("/sewer3Mattress")] = 0,
-    [hash("/limbo1Sign")] = 0
+    [hash("/limbo1Sign")] = 0,
+    [hash("/limbo1Sign1")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -91,7 +93,7 @@ local npcTable = {
     [hash("/SeatB4")] = {"Hemo", "Oh.. I'm bleeding again.."},
     [hash("/SeatC")] =  {"Zeph", "I don't want to be here.", "It's so boringgg", "Get. Me. Out."},
     [hash("/SeatC1")] = {{"Karn", "Sonia's always sleeping.", "I don't know why but it pisses me off"}, {"Karn", "Too peaceful"}},
-    [hash("/SeatC2")] = {"Ozz", "I forgot to do my homework.", "Is my grade going to tank?\nOh no.."},
+    [hash("/SeatC2")] = {{"Ozz", "I forgot to do my homework.", "Is my grade going to tank?\nOh no.."}, {"Ozz", "*scribbles intensely*"}},
     [hash("/SeatC3")] = {{"Frost", "How do you stand his heat?", {1, "Me"}, "I just keep the window open", {1, "Frost"}, "Whatever, this teacher sucks.\nPutting me next to that guy..."}, {"Frost", "Just gotta deal with him for a few more weeks..."}},
     [hash("/SeatC4")] = {{"Coy", "Ah! Wh-", {1, "Me"}, "Hi.", {1, "Coy"}, "You scared me! Hi.", "Why did the teacher put me so close to the board"}, {"Coy", "Don't sneak up on me like that next time."}},
     [hash("/TeacherSeat")] = {{"Teacher", "What is it now?", "Homework extensions? Yeah done whatever.\nI don't even grade homeworks anyways.", {1, "Me"}, "Jeez so rude.."}, {"Teacher", "Just shut up and sit down already."}},
@@ -130,7 +132,7 @@ local npcTable = {
     --Alley2 
     [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"},
     [hash("/alleyStella2")] = {"Stella", "These places are nice.", "I love exploring the dark."},
-    [hash("/alleyRathole")] = {"Rats", "squeak squeak"},
+    [hash("/alleyRathole")] = {"Rats", "*squeak squeak*"},
     [hash("/alleyButtonVar1")] = {{"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, {4, "click"}, "Maybe there's another one nearby.", {7, "Find the other button!"}}, {"Stella", "You got this!"}},
     [hash("/alleyButtonVar2")] = {"Me", {4, "click"}, "I don't think that button works."},
     [hash("/alleyButton1Var1")] = {"Me", "That's the other button.", {4, "click"}, {8}},
@@ -138,7 +140,7 @@ local npcTable = {
     [hash("/alleyPuddle")] = {"Puddle", "*splish splash*"},
     [hash("/alleyGateVar1")] = {"Me", "Locked.", "Well at least the button's right next to it.", {8}, {4, "click"}, {1, "Stella"}, "Go without me!", "I'll hold this button for you.", "Tell me how it goes!", {3, {"sewer1"}}},
     [hash("/alleyGateVar2")] = {"Me", "Locked.", "Well there's a button right next to it.", {1, "Stella"}, "I'll press it!", {8}, {4, "click"}, "I'll hold this button for you.", "Tell me how it goes!", {3, {"sewer1"}}},
-    [hash("/alleyGenerator")] = {"Me", "That sure is a generator..."},
+    [hash("/alleyGenerator")] = {"Me", {2, 4}, "That sure is a generator..."},
     [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"sewer1"}}},
     
     --Sewer1
@@ -148,17 +150,17 @@ local npcTable = {
     [hash("/sewer1Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Aww, so cute!"},
     [hash("/sewer1Exit")] = {"Me", "I guess I'll just go in.", {3, {"sewer2"}}},
     [hash("/sewer1Gate")] = {"Me", "I think this opens after I put a box on the plate."},
-    [hash("/sewer1Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "What..."},
+    [hash("/sewer1Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8}, {1, "Me"}, "What..."},
     [hash("/sewer1RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Aww, so cute!"},
     [hash("/sewer1Ball")] = {"Me", "I don't want to touch it."},
 
     --Sewer2
-    [hash("/sewer2Cutscene")] = {"Me", "Woah... Who knew.", "More... tunnels...", {7, "Explore the sewers.."}}, 
+    [hash("/sewer2Cutscene")] = {"Me", "Woah... Who knew.", "More. Tunnels.", {7, "Explore the sewers.."}},
     [hash("/sewer2Mattress")] = {{"Me", "Is that the same mattress?"}, {"Me", "It looks exactly the same"}, {"Me", "I'm not going insane am I?"}},
     [hash("/sewer2Chair")] = {"Me", "Same chair.", "How does it look even stiffer actually."},
     [hash("/sewer2Rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "Still cute!"},
     [hash("/sewer2Gate")] = {"Me", "I think this plate also needs a box."},
-    [hash("/sewer2Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8} --[[Disappears]], {1, "Me"}, "Wait, I've seen that..."},
+    [hash("/sewer2Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {8}, {1, "Me"}, "Wait, I've seen that..."},
     [hash("/sewer2RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Even cuter!"},
     [hash("/sewer2Ball")] = {"Me", "Still don't want to touch it."},
     [hash("/sewer2Exit")] = {"Me", "Why did this place seem familiar...", {3, {"sewer3"}}},
@@ -171,7 +173,7 @@ local npcTable = {
     [hash("/sewer3Gate")] = {"Me", "Another box.."},
     [hash("/sewer3Cake")] = {"Me", "Cake?", {1, "Cake..?"}, "Boo!", "Ha! gottem!", {1, "Me"}, "Wait no you did that three times", {8}},
     [hash("/sewer3RatQueen")] = {"Rat Queen", "*squeak squeak* (but louder)", {1, "Me"}, "Cute!!!!"},
-    [hash("/sewer3Ball")] = {"Me", "Still dirty."},
+    [hash("/sewer3Ball")] = {"Me", "Still not touching it."},
     [hash("/sewer3Exit")] = {"Me", "No. There has to be another way.", "*squeak squeak*", {1, "Me"}, "I think that came from the left...", {8}},
     [hash("/sewer3RatsEvil")] = {"Rats", "*squeak squeak*\n(talk to the queen)", {1, "Me"}, "Oh okay!"},
     [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, {"limbo1"}}},
@@ -179,10 +181,10 @@ local npcTable = {
     --Limbo1
     [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?"},
     [hash("/limbo1Sign")] = {{"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"}, {"Sign", "Hi!"}},
-    [hash("/limbo1Sign1")] = {"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {2, 10}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 levels.", "Have fun!"},
+    [hash("/limbo1Sign1")] = {{"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {2, 10}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 or 7 levels.\n(Heh, get it?)", "Let's get the audience to laugh!\nPlay the laugh track!", "I SAID PLAY THE LAUGH TRACK", "Oh we don't have that?\nWELL GET IT NEXT TIME.", "Sorry\nHave fun!"}, {"Sign", "You got this!", "We believe in you!!!\n(Another five dollars she falls for another portal)"}},
     [hash("/limbo1Ad1")] = {"Advertisement", "Hydrating. Refreshing.\nTakes your mind away.\nOnly 50 gold per drink.", {1, "Me"}, "Expensive."},
     [hash("/limbo1Sign2")] = {"Sign", "I think it is water :D"},
-    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice?"},
     [hash("/limbo1Ad2")] = {"Advertisement", "Premium. Juicy.\nGrown with love\nOnly 25 gold per leaf.", {1, "Me"}, "It's been so long since I've seen one of those."},
     [hash("/limbo1Sign4")] = {"Sign", "Hmm... Maybe oranges?"},
     [hash("/limbo1Sign5")] = {"Sign", "Lettuce? Perhaps?"},
