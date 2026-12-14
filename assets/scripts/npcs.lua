@@ -58,18 +58,18 @@ local npcTable = {
     [hash("/sign1")] = {"Sign", "Did you know, \"z\" can be used to interact with puzzle objects?", "Try it out on those levers behind you!"},
     [hash("/sign2")] = {"Sign", "Press \"z\" to pick up these boxes.\nPress \"z\" again to place them down.\nPlace them on these plates!", "They'll open up the wall."},
     [hash("/sign3")] = {"Sign", "Press \"Space\" to open a new perspective!", "This is called \"Astral\".\nIt'll be useful in later puzzles."},
-    [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should look at the boxes and use Astral.", "I'll probably show up later in the puzzle!\nSee ya then!"},
-    [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did with Astrals?", "I hope you did!\nThis puzzle has sorta the same concept :p", "Just remember to do the other room before you go too far :p"},
-    [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "Yes. You heard that right."}},
+    [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should use Astral and then look at the boxes.", "I'll probably show up later in the puzzle!\nSee ya then!"},
+    [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did with Astral?", "I hope you did!\nThis puzzle has sorta the same concept. :p", "Just remember to do the other room before you go too far!"},
+    [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky. :("}, {"Sign", "Yes. You heard that right."}},
     
     --Start 1-3 Sequence
-    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
-    [hash("/bed")] = {{"Me", "I sleep there."}, {"Me", "Not now. I have school"}, {"Me", "A few more seconds won't hurt...", {9, true}, "zzzzz", "zzzzzzzz", {9, false}, "Oh shoot 20 minutes passed. Gotta run"}, {"Me", "Never again."}},
-    [hash("/stool")] = {{"Me", "Uncomfortable"}, {"Me", "It hurts to sit on"}, {"Me", "No."}}, 
-    [hash("/wardrobe")] = {{"Me", "I only own purple"}, {"Me", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Me", "No more clean clothes"}},
-    [hash("/door1")] = {"Me", "My home", "Should I go inside?", {5, {{"Enter", {3, {"start1", 1}}}, {"Stay"}}}},
+    [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school."}, "Oh shoot, it's already 7:30, I have to go to school."},
+    [hash("/bed")] = {{"Me", "I sleep there."}, {"Me", "Not now. I have school."}, {"Me", "A few more seconds won't hurt...", {9, true}, "ZZZzzz", "ZZZzzzzz", {9, false}, "Oh no! Gotta run.\nI took too long of a nap!"}, {"Me", "Never again."}},
+    [hash("/stool")] = {{"Me", "Uncomfortable."}, {"Me", "It hurts to sit on."}, {"Me", "No."}}, 
+    [hash("/wardrobe")] = {{"Me", "I only own purple."}, {"Me", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Me", "No more clean clothes."}},
+    [hash("/door1")] = {"Me", "My home.", "Should I go inside?", {5, {{"Enter", {3, {"start1", 1}}}, {"Stay"}}}},
     [hash("/doors")] = {{"Me", "Not my home."}, {"Me", "It's a door."}, {"Me", "I think no one's home."}, {"Me", "Why am I checking these doors?"}, {"Me", "I need to go to school, not check these doors."}, {"Me", "Another door"}},
-    [hash("/Trevor")] = {{"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}}, {"Trevor", "Can you believe it?", "You're still the only customer.", "Business sucks nowadays."}, {"Trevor", "Don't you have to go?", "See you later!"}},
+    [hash("/Trevor")] = {{"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}}, {"Trevor", "Can you believe it?", "You're still the only customer in here.", "Business sucks nowadays."}, {"Trevor", "Don't you have to go?", "See you later!"}, {"Trevor", "Go! Shoo!\n(Kids these days)"}},
     [hash("/start3FlowerVase")] = {{"Me", "They were given to Trevor by May."}, {"Me", "Pretty"}},
     
     --The wall that is Start4 (Still not going to finish lol) 
