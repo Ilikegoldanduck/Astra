@@ -114,7 +114,7 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[hash("/togWal3")], "enable")
 		end
 	elseif message_id == hash("touched") then
-		if sender.path == interactables[7] and not sceneChange then
+		if sender.path == interactables[8] and not sceneChange then
 			sceneChange = true
 			msg.post("main:/gameHandler#gameHandler", "load", {"start1"})
 		end
