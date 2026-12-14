@@ -101,6 +101,8 @@ Updated:
       - While the update is sorta small, I want to slowly make the city feel more lively with the remaining asset time I have.
       - Just added more to the city asset-wise. Also added more interactions.
          - Rats, Flyers, Eviction Notice, etc..
+   - Hotfix for Dream2:
+      - Box portals didn't work lol
 
 Introduced (New section to list the new items added):
    - Portals
