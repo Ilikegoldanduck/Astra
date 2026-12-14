@@ -2,7 +2,7 @@
 
 Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with them.
 
-There's only ten levels with two puzzle levels and eight environmental levels at the moment. 
+There's only 16 levels with 2 puzzle levels, 9 environmental levels and 4 hybrid levels (both environmental and puzzle) at the moment. 
 Bugs may occur. 
 
 Controls:
@@ -32,7 +32,7 @@ Intended path (As of right now):
  - Cafeteria Scene
    - cafeteria
  - Alley Scene
-   - alley1 and alley2
+   - alley1 and alley2 
  - Sewer Scene
    - sewer1, sewer2, and sewer3
  - Limbo (End as of right now)
@@ -44,30 +44,49 @@ Whatever, lowk this week I tried doing more puzzles but got lazy.
 Uhh next week I don't know actually.
 
 Added:
-   - Levels:
+   - 6 Levels:
       - Alley1: 
          - Just an intro sequence from Cafeteria
-         - 
+         - ![Alley with Stella saying they want to go alley-diving](image-5.png)
       - Alley2: 
-         - Transition to a puzzle mechanic
-         - 
+         - Transition to a puzzle mechanics
+         - ![Stella telling the Player Character how fun it is to go alley-diving](image-6.png)
       - Sewer1: 
          - Introduction to sewers map
+         - ![Player character in the sewers](image-7.png)
       - Sewer2: 
          - Repetition to give players a sense of dejavu (Totally not because I was lazy :p)
          - Look to Sewers1
-      - Sewer3: 
+      - Sewer3:
          - Another repetition
          - Look to Sewers1
          - Talk to the Rat Queen to go to Limbo/next level
       - Limbo1:
          - Basically a small gameshow
          - Dunno where I took inspiration from but I sure did have inspiration for this.
-
-Added:
+         - There's 6 minigames with 7 rooms
+            - The last room sends you to the next level (which woudl be test because the game would end there)
+         - ![Gameshow :D](image-4.png) 
    - Following NPCS
-      - They follow your movement as well as moving wherever sent to.
-   - 
+      - They'll follow your player character
+      - Also has the function of moving to a place.
+      - Pretty simple, doing a direct path to a destination (basically just walks in a straight line to where they have to go instead of calculating collisions and all that.)
+      - Also has animations for the direction in which they're walking (If I remember correctly, the priority is right, left, up and then down)
+
+ 
+Updated:
+   - Fixed/Cleaned up text:
+      1. Fixed capitalization
+         - A capital z looked like an inverted S in the font I used which could confuse players playing for the first time
+      2. Added a repeat variation for longer pieces of text (excluding cutscenes)
+         - Some signs would have 3+ lines which could be a hassle if the player misclicked interact on the sign rather than interacting with something else
+         - This looks to solve that issue once the player has interacted with the text once
+         - Also sometimes found that repeat text wouldn't make sense
+      3. Fixed a few pieces of grammer
+         - Basically just fixed grammer on a few text pieces
+      4. Removed and added text
+         - Some places had too little text while others had too much
+         - This fix looks to solve that basically. 
 
 ## Week 7:
 

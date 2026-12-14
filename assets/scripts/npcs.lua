@@ -23,7 +23,7 @@ local npcIndex = {
     [hash("/SeatA2")] = 0,
     [hash("/SeatA4")] = 0,
     [hash("/SeatB")] = 0,
-    [hash("/SeatB2")] = 0,
+    [hash("/SeatB2")] = 0, 
     [hash("/SeatB3")] = 0,
     [hash("/SeatC")] = 0,
     [hash("/SeatC1")] = 0,
@@ -41,6 +41,8 @@ local npcIndex = {
     [hash("/CafeteriaFrost")] = 0,
     [hash("/CafeteriaGale")] = 0,
     [hash("/start4doors")] = 0,
+    [hash("/start4trash")] = 0,
+    [hash("/start4market")] = 0,
     [hash("/alleyButtonVar1")] = 0,
     [hash("/sewer1Mattress")] = 0,
     [hash("/sewer2Mattress")] = 0,
@@ -59,6 +61,7 @@ local npcTable = {
     [hash("/sign4")] = {"Sign", "Hi! Sorry sorry didn't finish the level yet..", "You should look at the boxes and use Astral.", "I'll probably show up later in the puzzle!\nSee ya then!"},
     [hash("/sign5")] = {"Sign", "Hi! Once again!", "Remember what we did with Astrals?", "I hope you did!\nThis puzzle has sorta the same concept :p", "Just remember to do the other room before you go too far :p"},
     [hash("/sign6")] = {{"Sign", "Just a rant but why my konjac snack stinky :("}, {"Sign", "Yes. You heard that right."}},
+    
     --Start 1-3 Sequence
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school"}, "Oh shoot it's already 7:30, I have to go to school."},
     [hash("/bed")] = {{"Me", "I sleep there."}, {"Me", "Not now. I have school"}, {"Me", "A few more seconds won't hurt...", {9, true}, "zzzzz", "zzzzzzzz", {9, false}, "Oh shoot 20 minutes passed. Gotta run"}, {"Me", "Never again."}},
@@ -68,15 +71,17 @@ local npcTable = {
     [hash("/doors")] = {{"Me", "Not my home."}, {"Me", "It's a door."}, {"Me", "I think no one's home."}, {"Me", "Why am I checking these doors?"}, {"Me", "I need to go to school, not check these doors."}, {"Me", "Another door"}},
     [hash("/Trevor")] = {{"Trevor", "Good morning!", "Want anything?", {5, {{"Nah"}, {"No thanks"}}}}, {"Trevor", "Can you believe it?", "You're still the only customer.", "Business sucks nowadays."}, {"Trevor", "Don't you have to go?", "See you later!"}},
     [hash("/start3FlowerVase")] = {{"Me", "They were given to Trevor by May."}, {"Me", "Pretty"}},
-    --The wall that is Start4 (Next week that is!) 
+    
+    --The wall that is Start4 (Still not going to finish lol) 
     [hash("/Apartment")] = {"Apartment", "I live here", {5, {{"Enter", {3, {"start3", 1}}}, {"Leave"}}}}, 
     [hash("/Botanica")] = {{"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}, {"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}},
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"Me", "That's school", "Enter?", {5, {{"Yeah", {3, {"school1"}}}, {"Maybe later."}}}},
     [hash("/start4")] = {{"", {7, "Follow the dots!"}}, {"", {1, ""}}}, 
     [hash("/start4doors")] = {{"Me", "It's a door.", "I don't think I'm supposed to go in there."}, {"Me", "Not too sure about it still.."}, {"Me", "Not halloween yet."}, {"Me", "I have to go to school!\nNot check doors out."}},
-    [hash("/start4trash")] = {"Me", "Not that desperate right now."},
-    [hash("/start4market")] = {"Me", "Not now.. No time for that."},
+    [hash("/start4trash")] = {{"Me", "Not that desperate right now."}, {"Me", "It's literally just trash"}, {"Me", "No."}},
+    [hash("/start4market")] = {{"Merchant", "Hi!!", "Do you want some goods?", "We sells lots!!!", {1, "Me"}, "I'm good."}, {"Me", "Not now.. No time for that."}},
+    
     --Botanica
     [hash("/May")] = {{"May", "Hi :D", {7, "Walk around and check out the shop!\nTalk to May when you're done!"}, "Hruu! It's been a while since I last saw you!\nI actually got new things!\nYou should check them out!"}, {"May", "Hi! I do have something for you...\nLet me find it....", ".................", "Here! It's a special elixer! \nDrink it when you want", {1, "Me"}, "I... have a bad feeling about this.", {1, "May"}, {7, "Go to school"}, {8}, "Oh yeah! Isn't it already time for you to go to school?\nYou should go right now!\nBye!!!"}, {"May", "What are you doing? Go to school!"}},
     [hash("/BotanicaObject")] = {{"Fish gill soup", "5 minutes underwater! Only 5 gold!", "Why would I even buy this? \nThere isn't any water anyways."}, {"Me", "Don't want it!"}},
@@ -154,7 +159,7 @@ local npcTable = {
     [hash("/alleyGenerator")] = {"Me", {2, 4}, "That sure is a generator..."},
     [hash("/alleyShadows2")] = {"Stella", "Go without me!", "I'll hold this button for you.", {1, "Me"}, "Wuh", {1, "Stella"}, "Just tell me how it goes!", {3, {"sewer1"}}},
     
-    --Sewer1
+    --Sewer1 
     [hash("/sewer1Cutscene")] = {"Me", "No wonder this is locked...", "So stinky.", "Whatever, still gotta explore", {7, "Explore the sewers"}},
     [hash("/sewer1Mattress")] = {{"Me", "I shouldn't lay on that..."}, {"Me", "Why is this even here?"}, {"Me", "Better question, why is it so small?"}},
     [hash("/sewer1Chair")] = {"Me", "Looks stiff.", "They need to make better chairs actually."},
