@@ -1,0 +1,86 @@
+go.property("interact_id", hash(""))
+
+local interactables
+
+local npcs = {
+	hash("/limbo1Ad1"),
+	hash("/limbo1Ad2"),
+	hash("/limbo1Ad3"),
+	hash("/limbo1Ad4"),
+	hash("/limbo1Ad5"),
+	hash("/limbo1Ad6"),
+	hash("/limbo1Ad7"),
+	hash("/limbo1Ad8"),
+	hash("/limbo1Sign"),
+	hash("/limbo1Sign1"),
+	hash("/limbo1Sign2"),
+	hash("/limbo1Sign3"),
+	hash("/limbo1Sign4"),
+	hash("/limbo1Sign5"),
+	hash("/limbo1Sign6"),
+	hash("/limbo1Sign7"),
+	hash("/limbo1Sign8"),
+	hash("/limbo1Sign9"),
+	hash("/limbo1Sign11"),
+	hash("/limbo1Sign12"),
+	hash("/limbo1Sign13"),
+	hash("/limbo1Sign14"),
+	hash("/limbo1Sign15"),
+	hash("/limbo1Sign16"),
+	hash("/limbo1Sign17"),
+	hash("/limbo1Cutscene")
+}
+
+local sceneChange = false
+
+function init(self) 
+	sceneChange = false
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+		interactables = {
+			self.interact_id[hash("/portal1")],
+			self.interact_id[hash("/portal2")],
+			self.interact_id[hash("/portal3")],
+			self.interact_id[hash("/portal4")],
+			self.interact_id[hash("/portal5")],
+			self.interact_id[hash("/portal6")],
+			self.interact_id[hash("/portal7")],
+			self.interact_id[hash("/portal8")],
+			self.interact_id[hash("/portal9")],
+			self.interact_id[hash("/portal10")],
+			self.interact_id[hash("/portal11")],
+			self.interact_id[hash("/portal12")],
+			self.interact_id[hash("/portal13")],
+			self.interact_id[hash("/portal14")]
+		}
+
+		for i, v in ipairs(npcs) do
+			msg.post(self.interact_id[v], "init", {v})
+		end
+	elseif message_id == hash("interact") then
+		for i, v in ipairs({2, 3, 6, 8, 9, 12, 13}) do
+			if sender.path == interactables[v] then
+				go.set_position(vmath.vector3(0, 0, 0), "/player")
+			end
+		end
+		if sender.path == interactables[1] then
+			go.set_position(vmath.vector3(720, 0, 0), "/player")
+		elseif sender.path == interactables[4] then 
+			go.set_position(vmath.vector3(1280, 0, 0), "/player")
+		elseif sender.path == interactables[5] then
+			go.set_position(vmath.vector3(0, -370, 0), "/player")
+		elseif sender.path == interactables[7] then
+			go.set_position(vmath.vector3(620, -370, 0), "/player")
+		elseif sender.path == interactables[10] then
+			go.set_position(vmath.vector3(1240, -370, 0), "/player")
+		elseif sender.path == interactables[11] then
+			go.set_position(vmath.vector3(0, -720, 0), "/player")
+		elseif sender.path == interactables[14] then
+			go.set_position(vmath.vector3(620, -720, 0), "/player")
+		end
+	elseif message_id == hash("npcInteraction") then
+	end
+end

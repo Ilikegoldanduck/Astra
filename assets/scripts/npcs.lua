@@ -32,7 +32,8 @@ local npcIndex = {
     [hash("/alleyButtonVar1")] = 0,
     [hash("/sewer1Mattress")] = 0,
     [hash("/sewer2Mattress")] = 0,
-    [hash("/sewer3Mattress")] = 0
+    [hash("/sewer3Mattress")] = 0,
+    [hash("/limbo1Sign")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -177,32 +178,32 @@ local npcTable = {
 
     --Limbo1
     [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?"},
-    [hash("/limbo1Sign")] = {"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"},
-    [hash("/limbo1Sign1")] = {"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {8}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 levels.", "Have fun!"},
+    [hash("/limbo1Sign")] = {{"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"}, {"Sign", "Hi!"}},
+    [hash("/limbo1Sign1")] = {"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {2, 10}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 levels.", "Have fun!"},
     [hash("/limbo1Ad1")] = {"Advertisement", "Hydrating. Refreshing.\nTakes your mind away.\nOnly 50 gold per drink.", {1, "Me"}, "Expensive."},
     [hash("/limbo1Sign2")] = {"Sign", "I think it is water :D"},
     [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
     [hash("/limbo1Ad2")] = {"Advertisement", "Premium. Juicy.\nGrown with love\nOnly 25 gold per leaf.", {1, "Me"}, "It's been so long since I've seen one of those."},
-    [hash("/limbo1Sign2")] = {"Sign", "Hmm... Maybe oranges?"},
-    [hash("/limbo1Sign3")] = {"Sign", "Lettuce? Perhaps?"},
+    [hash("/limbo1Sign4")] = {"Sign", "Hmm... Maybe oranges?"},
+    [hash("/limbo1Sign5")] = {"Sign", "Lettuce? Perhaps?"},
     [hash("/limbo1Ad3")] = {"Advertisement", "Grade A Meat.\nFreshly Cut Beef\n40 cuts a slab", {1, "Me"}, "Weren't they extinct 50 years ago?"},
-    [hash("/limbo1Sign2")] = {"Sign", "Ooh ooh! Beef!!"},
-    [hash("/limbo1Sign3")] = {"Sign", "Err lamb..?"},
+    [hash("/limbo1Sign6")] = {"Sign", "Ooh ooh! Beef!!"},
+    [hash("/limbo1Sign7")] = {"Sign", "Err lamb..?"},
     [hash("/limbo1Ad4")] = {"Advertisement", "Want somewhere peaceful?\nSomewhere to rest after a long day?\nVisit the park! Near you today!", {1, "Me"}, "They got removed for more houses."},
-    [hash("/limbo1Sign2")] = {"Sign", "Probably a park.\nI doubt myself tho.."},
-    [hash("/limbo1Sign3")] = {"Sign", "A beach!!! :D"},
+    [hash("/limbo1Sign8")] = {"Sign", "Probably a park.\nI doubt myself tho.."},
+    [hash("/limbo1Sign9")] = {"Sign", "A beach!!! :D"},
     [hash("/limbo1Ad5")] = {"Advertisement", "Search the mysteries of the world.\nReach a world of new understanding,\nJoin Magia Academy, (500 gold signup fee)", {1, "Me"}, "What a scam.\nThey only have party kids there."},
-    [hash("/limbo1Sign2")] = {"Sign", "Learn...\nI think it's a library"},
-    [hash("/limbo1Sign3")] = {"Sign", "School!!~"},
+    [hash("/limbo1Sign10")] = {"Sign", "Learn...\nI think it's a library"},
+    [hash("/limbo1Sign11")] = {"Sign", "School!!~"},
     [hash("/limbo1Ad6")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."},
-    [hash("/limbo1Sign2")] = {"Sign", "Exploration? I think!"},
-    [hash("/limbo1Sign3")] = {"Sign", "Home ^^"},
+    [hash("/limbo1Sign12")] = {"Sign", "Exploration? I think!"},
+    [hash("/limbo1Sign13")] = {"Sign", "Home ^^"},
     [hash("/limbo1Ad7")] = {"Advertisement", "Royal Treasury.\nDevote yourself to royalty.\nCoins that outnumber stars.", {1, "Me"}, "Royalty? That sounds 300 some years ago.."},
-    [hash("/limbo1Sign2")] = {"Sign", "Dreams *sparkles*"},
-    [hash("/limbo1Sign3")] = {"Sign", "Uhhh I don't know...\nMaybe money."},
+    [hash("/limbo1Sign14")] = {"Sign", "Dreams *sparkles*"},
+    [hash("/limbo1Sign15")] = {"Sign", "Uhhh I don't know...\nMaybe money."},
     [hash("/limbo1Ad8")] = {"Advertisement", "Come with us.\nDevote to the cause.\nJoin us in the next world.", {1, "Me"}, "Woah.. A cult?", {1, "Advertisement"}, "Yuh", {1, "Dev"}, "Yeah... uhhhhh that's about it.\nLowk gotta end this somehow and...\nThis sends us to the next level (not done)", "Thanks for playing!\nJust gonna send you to the test level!\ncya next week!", {3, {"test"}}},
-    [hash("/limbo1Sign2")] = {"Sign", "Idk man read the advertisement."},
-    [hash("/limbo1Sign3")] = {"Sign", "Me neither."}
+    [hash("/limbo1Sign16")] = {"Sign", "I don't know man.\nRead the advertisement."}, 
+    [hash("/limbo1Sign17")] = {"Sign", "I don't know either."}
 }
 
 function npcs.offNpc(toggle)

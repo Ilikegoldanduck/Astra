@@ -98,5 +98,11 @@ embedded_instances {
   "  data: \"collection: \\\"/assets/levelManager/sewer3.collection\\\"\\n"
   "\"\n"
   "}\n"
+  "embedded_components {\n"
+  "  id: \"limbo1\"\n"
+  "  type: \"collectionproxy\"\n"
+  "  data: \"collection: \\\"/assets/levelManager/limbo1.collection\\\"\\n"
+  "\"\n"
+  "}\n"
   ""
 }

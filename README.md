@@ -33,8 +33,10 @@ Intended path (As of right now):
    - cafeteria
  - Alley Scene
    - alley1 and alley2
- - Sewer Scene (end as of rn)
+ - Sewer Scene
    - sewer1, sewer2, and sewer3
+ - Limbo (End as of right now)
+   - limbo1
 
 ## Week 8:
 Holyy burnout D:
@@ -56,11 +58,16 @@ Added:
          - Look to Sewers1
       - Sewer3: 
          - Another repetition
-         - Look to Sewers1 
+         - Look to Sewers1
+         - Talk to the Rat Queen to go to Limbo/next level
+      - Limbo1:
+         - Basically a small gameshow
+         - Dunno where I took inspiration from but I sure did have inspiration for this.
 
 Added:
    - Following NPCS
       - They follow your movement as well as moving wherever sent to.
+   - 
 
 ## Week 7:
 
