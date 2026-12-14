@@ -87,13 +87,16 @@ Updated:
       4. Removed and added text
          - Some places had too little text while others had too much
          - This fix looks to solve that basically. 
+   - Start4:
+      - Just added more to the city asset-wise.
+      - Added more interactions within the city.
 
 ## Week 7:
 
 More environmental updates yippe yay hip hip horray :D
 I swear next week will have puzzle-related gameplay. :plead:
 
-Added: 
+Added:
    - Levels:
       - School1: Classroom scene
          - Scene where you first interact with your classmates
