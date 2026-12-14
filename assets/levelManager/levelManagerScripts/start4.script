@@ -37,7 +37,11 @@ local npcs = {
 	hash("/dots24"),
 	hash("/start4doors"),
 	hash("/start4trash"),
-	hash("/start4market")
+	hash("/start4market"),
+	hash("/start4vendor"),
+	hash("/start4evictionNotice"),
+	hash("/start4foodstand"),
+	hash("/start4rats")
 }
 
 local sceneChange = false

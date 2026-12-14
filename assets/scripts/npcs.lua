@@ -53,8 +53,9 @@ local npcIndex = {
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
-local npcTable = { 
-    --Dream Sequence0
+local npcTable = {
+
+    --Dream Sequence
     [hash("/dream1")] = {"Sign", "Hi! You should press \'z\' to open the next line of text.", "You should also press \"z\" to talk/interact with things!", {1, "Me"}, "What is this?", "The heck?", {1, "That voice in my head"}, {2, 5}, "Oooeoooeoo, I'm a voice in your head", {2, 5}, "You should use... your arrow keys to move...", {2, 5}, "You... should also like..... use your arrow keys\nwhen making choices......... ooeoeoe", {7, "Complete the puzzles"}, {5, {{"Yes I understand!"}, {"No i understand!"}}}},
     [hash("/sign1")] = {"Sign", "Did you know, \"z\" can be used to interact with puzzle objects?", "Try it out on those levers behind you!"},
     [hash("/sign2")] = {"Sign", "Press \"z\" to pick up these boxes.\nPress \"z\" again to place them down.\nPlace them on these plates!", "They'll open up the wall."},
@@ -77,13 +78,14 @@ local npcTable = {
     [hash("/Botanica")] = {{"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}, {"May's Shop", "Enter?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}},
     [hash("/BotanicaTaskBoard")] = {{"Me", "Oh wait! Thats May's shop!", {7, "Go inside May's shop"}, "I should take a visit!", {8}}, {"Me", "I have to say \"hi\" to May first.", {8}}},
     [hash("/School")] = {"Me", "That's school", "Enter?", {5, {{"Yeah", {3, {"school1"}}}, {"Maybe later."}}}},
-    [hash("/start4")] = {{"", {7, "Follow the dots!"}}, {"", {1, ""}}}, 
+    [hash("/start4")] = {{"", {7, "Follow the dots!"}}, {"", {1, ""}}},
     [hash("/start4doors")] = {{"Me", "It's a door.", "I don't think I'm supposed to go in there."}, {"Me", "Not too sure about it still.."}, {"Me", "Not halloween yet."}, {"Me", "I have to go to school!\nNot check doors out."}},
     [hash("/start4trash")] = {{"Me", "Not that desperate right now."}, {"Me", "It's literally just trash"}, {"Me", "No."}},
     [hash("/start4market")] = {{"Merchant", "Hi!!", "Do you want some goods?", "We sells lots!!!", {1, "Me"}, "I'm good."}, {"Me", "Not now.. No time for that."}},
     [hash("/start4flyer")] = {{"Me", "Wow... These flyers are like very interesting!"}, {"Me", "Mhm! Mhm!!\nThat's so true.."}, {"Me", "I have to stop looking at these actually.."}},
     [hash("/start4rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "aww so cute!"},
     [hash("/start4vendor")] = {"Mysterious Vendor", "Hi!\nWant goods?", {1, "Me"}, "No thanks!"}, 
+    [hash("/start4foodstand")] = {"Food Stand", "Hi!\nI'm selling breakfast!\nWant anything? Free of course!", {1, "Me"}, "Bagel please!", {1, "Food Stand"}, "One bagel. Coming up!", {1, "Me"}, "Thanks!"}, 
     [hash("/start4evictionNotice")] = {"Note", "You're short on rent.\nPlease vacate this building immediately.", {1, "Me"}, "Poor guys."},
 
     --Botanica
@@ -146,7 +148,7 @@ local npcTable = {
     [hash("/alleyChair")] = {"Me", "Looks stiff."},
     [hash("/alleyTable")] = {"Me", "Probably broken."},
     [hash("/alleyTrash")] = {"Me", "Left here."},
-    [hash("/alleyToilet")] = {"Me", "ew."},
+    [hash("/alleyToilet")] = {"Me", "Stinky."}, 
     [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, {"alley2"}}},
     
     --Alley2 
