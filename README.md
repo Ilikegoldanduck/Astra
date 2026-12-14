@@ -48,30 +48,33 @@ Uhh next week I don't know actually. Maybe I'll work more on limbo and expand it
 Added:
    - 6 Levels: 
       - Alley1: 
-         - Just an intro sequence from Cafeteria
-         - You're put in the alley entrance and about to enter with Stella
+         - Just an intro sequence from Cafeteria.
+         - You're put in the alley entrance and about to enter with Stella.
          - ![Alley with Stella saying they want to go alley-diving](image-5.png)
       - Alley2: 
-         - Transition into puzzle mechanics
-         - In here, you leave Stella behind and go into the next level because she "needs to press a button" for you to pass through
+         - Transition into puzzle mechanics.
+         - In here, you leave Stella behind and go into the next level because she "needs to press a button" for you to pass through.
+         - Two ways to complete the level:
+            - Stella pressed the first button and you press the second one.
+            - Stella presses the second button and the first one is a dud.
          - ![Stella telling the Player Character how fun it is to go alley-diving](image-6.png)
       - Sewer1: 
-         - Introduction to sewers map
-         - Very eerie and maze-like
+         - Introduction to sewers map.
+         - Very eerie and maze-like.
          - ![Player character in the sewers, currently undergoing a cutscene](image-7.png) 
       - Sewer2: 
-         - Repetition to give players a sense of dejavu (Totally not because I was lazy :p)
-         - Different text to make the players realize that it's the same map but a new level
-         - Just go through the level the same
+         - Repetition to give players a sense of dejavu (Totally not because I was lazy :p).
+         - Different text to make the players realize that it's the same map but a new level.
+         - Just go through the level the same.
       - Sewer3:
-         - Another repetition 
-         - Changed up text again just to make plaeyrs realize it's the same map with a different level
-         - Talk to the Rat Queen after attempting to go to the exit to enter Limbo(next level)
+         - Another repetition.
+         - Changed up text again just to make plaeyrs realize it's the same map with a different level.
+         - Talk to the Rat Queen after attempting to go to the exit to enter Limbo(next level).
       - Limbo1:
-         - Basically a small gameshow
+         - Basically a small gameshow.
          - Dunno where I took inspiration from but I sure did have inspiration for this.
-         - There's 6 minigames with 7 rooms
-            - The last room sends you to the next level (which woudl be test because the game would end there)
+         - There's 6 minigames with 7 rooms:
+            - The last room sends you to the next level (which woudl be test because the game would end there).
          - ![Gameshow :D](image-4.png)
    - Following NPCS
       - They'll follow your player character central position minus their movement (basically just behind the player character in the direction where they walk).
