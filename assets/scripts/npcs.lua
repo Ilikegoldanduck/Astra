@@ -183,10 +183,26 @@ local npcTable = {
     [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
     [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
     [hash("/limbo1Ad2")] = {"Advertisement", "Premium. Juicy.\nGrown with love\nOnly 25 gold per leaf.", {1, "Me"}, "It's been so long since I've seen one of those."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
     [hash("/limbo1Ad3")] = {"Advertisement", "Grade A Meat.\nFreshly Cut Beef\n40 cuts a slab", {1, "Me"}, "Weren't they extinct 50 years ago?"},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
     [hash("/limbo1Ad4")] = {"Advertisement", "Want somewhere peaceful?\nSomewhere to rest after a long day?\nVisit the park! Near you today!", {1, "Me"}, "They got removed for more houses."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
     [hash("/limbo1Ad5")] = {"Advertisement", "Search the mysteries of the world.\nReach a world of new understanding,\nJoin Magia Academy, (500 gold signup fee)", {1, "Me"}, "What a scam.\nThey only have party kids there."},
-    [hash("/limbo1Ad6")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."}
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
+    [hash("/limbo1Ad6")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
+    [hash("/limbo1Ad7")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"},
+    [hash("/limbo1Ad8")] = {"Advertisement", "Help needed.\nExplore past the border.\nReach the next world.", {1, "Me"}, "I heard they died."},
+    [hash("/limbo1Sign2")] = {"Sign", "I think this is referencing water :D"},
+    [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice :D"}
 }
 
 function npcs.offNpc(toggle)
