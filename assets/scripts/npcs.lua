@@ -198,9 +198,9 @@ local npcTable = {
     [hash("/sewer3RatQueenEvil")] = {"Rat Queen", "*squeak! squeak!*\n(Mwahahaha)", "*squeak! squeak!!\n(I'm Evil Rat Queen)", {1, "(evil) Rat Queen"}, "*squeak! squeak!! squeak!!!\n(You'll have to do my very evil puzzle)", {1, "Me"}, "Wha-", {3, {"limbo1"}}},
 
     --Limbo1
-    [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?"},
-    [hash("/limbo1Sign")] = {{"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!"}, {"Sign", "Hi!"}},
-    [hash("/limbo1Sign1")] = {{"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {2, 10}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 or 7 levels.\n(Heh, get it?)", "Let's get the audience to laugh!\nPlay the laugh track!", "I SAID PLAY THE LAUGH TRACK", "Oh we don't have that?\nWELL GET IT NEXT TIME.", "Sorry\nHave fun!"}, {"Sign", "You got this!", "We believe in you!!!\n(Another five dollars she falls for another portal)"}},
+    [hash("/limbo1Cutscene")] = {"Me", "What was that?", "Where am I?", "Cells?", {7, "Talk to the sign."}},
+    [hash("/limbo1Sign")] = {{"Sign", "Oh hi!\nWelcome back!!\nUhhh... Oh shoot where's my script...", "Wait I'm just a sign!", "Ummm so!\nYou see these portals?", "Go into one and you pop out another!", "That's really it.\nHave fun!", {7, "Talk to the next sign!"}}, {"Sign", "Hi!"}},
+    [hash("/limbo1Sign1")] = {{"Sign", "Okay okay, welcome to my gameshow!", "Basically. We. Have. Items!!!", "Sparkles please.", "I SAID SPARKLES PLEASE!!", {2, 10}, "Anyways!", "All YOU have to do is answer correctly!", "That's it!!", "There's 6 or 7 levels.\n(Heh, get it?)", "Let's get the audience to laugh!\nPlay the laugh track!", "I SAID PLAY THE LAUGH TRACK", "Oh we don't have that?\nWELL GET IT NEXT TIME.", "Sorry\nHave fun!", {7, "Play the minigame I guess..?"}}, {"Sign", "You got this!", "We believe in you!!!\n(Another five dollars she falls for another portal)"}},
     [hash("/limbo1Ad1")] = {"Advertisement", "Hydrating. Refreshing.\nTakes your mind away.\nOnly 50 gold per drink.", {1, "Me"}, "Expensive."},
     [hash("/limbo1Sign2")] = {"Sign", "I think it is water :D"},
     [hash("/limbo1Sign3")] = {"Sign", "Maybe Guava Juice?"},

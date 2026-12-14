@@ -2,8 +2,8 @@
 
 Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with them.
 
-There's only 16 levels with 2 puzzle levels, 9 environmental levels and 4 hybrid levels (both environmental and puzzle) at the moment. 
-Bugs may occur. 
+There's only 16 levels with 2 puzzle levels, 10 environmental levels and 4 hybrid levels (both environmental and puzzle) at the moment. 
+Bugs may occur.
 
 Controls:
  - Movement: 
@@ -44,23 +44,27 @@ Whatever, lowk this week I tried doing more puzzles but got lazy.
 Uhh next week I don't know actually.
 
 Added:
-   - 6 Levels:
+   - 6 Levels: 
       - Alley1: 
          - Just an intro sequence from Cafeteria
+         - You're put in the alley entrance and about to enter with Stella
          - ![Alley with Stella saying they want to go alley-diving](image-5.png)
       - Alley2: 
-         - Transition to a puzzle mechanics
+         - Transition into puzzle mechanics
+         - In here, you leave Stella behind and go into the next level because she "needs to press a button" for you to pass through
          - ![Stella telling the Player Character how fun it is to go alley-diving](image-6.png)
       - Sewer1: 
          - Introduction to sewers map
+         - Very eerie and maze-like
          - ![Player character in the sewers](image-7.png)
       - Sewer2: 
          - Repetition to give players a sense of dejavu (Totally not because I was lazy :p)
-         - Look to Sewers1
+         - Different text to make the players realize that it's the same map but a new level
+         - Just go through the level the same
       - Sewer3:
          - Another repetition
-         - Look to Sewers1
-         - Talk to the Rat Queen to go to Limbo/next level
+         - Changed up text again just to make plaeyrs realize it's the same map with a different level
+         - Talk to the Rat Queen after attempting to go to the exit to enter Limbo(next level)
       - Limbo1:
          - Basically a small gameshow
          - Dunno where I took inspiration from but I sure did have inspiration for this.
@@ -68,28 +72,33 @@ Added:
             - The last room sends you to the next level (which woudl be test because the game would end there)
          - ![Gameshow :D](image-4.png) 
    - Following NPCS
-      - They'll follow your player character
-      - Also has the function of moving to a place.
-      - Pretty simple, doing a direct path to a destination (basically just walks in a straight line to where they have to go instead of calculating collisions and all that.)
-      - Also has animations for the direction in which they're walking (If I remember correctly, the priority is right, left, up and then down)
+      - They'll follow your player character central position minus their movement (basically just behind the player character in the direction where they walk).
+      - Also has the function of moving to a place (Ends the follow function to move to a specific location; Not to be confused with straight up ending the pathfinding which is just a toggle off).
+      - Pretty simple, doing a direct path to a destination. (basically just walks in a straight line to where they have to go instead of calculating collisions and all that).
+      - Also has animations for the direction in which they're walking (If I remember correctly, the priority is right, left, up and then down for animations).
+         - Also includes idle animations for last input done
 
- 
 Updated:
    - Fixed/Cleaned up text:
       1. Fixed capitalization
-         - A capital z looked like an inverted S in the font I used which could confuse players playing for the first time
+         - A capital z looked like an inverted S in the font I used which could confuse players playing for the first time.
       2. Added a repeat variation for longer pieces of text (excluding cutscenes)
-         - Some signs would have 3+ lines which could be a hassle if the player misclicked interact on the sign rather than interacting with something else
-         - This looks to solve that issue once the player has interacted with the text once
-         - Also sometimes found that repeat text wouldn't make sense
+         - Some signs would have 3+ lines which could be a hassle if the player misclicked interact on the sign rather than interacting with something else.
+         - This looks to solve that issue once the player has interacted with the text once.
+         - Also sometimes found that repeat text wouldn't make sense.
       3. Fixed a few pieces of grammer
-         - Basically just fixed grammer on a few text pieces
+         - Basically just fixed grammer on a few text pieces.
       4. Removed and added text
-         - Some places had too little text while others had too much
+         - Some places had too little text while others had too much.
          - This fix looks to solve that basically. 
    - Start4:
       - Just added more to the city asset-wise.
       - Added more interactions within the city.
+
+Introduced (New section to list the new items added):
+   - Portals
+      - Teleports you to a specific location
+      - Not to be confused with Teleboxes, these guys are set to a specific location
 
 ## Week 7:
 
