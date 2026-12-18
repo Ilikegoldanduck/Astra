@@ -16,20 +16,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			self.interact_id[hash("/portal1")],
-			self.interact_id[hash("/portal2")],
-			self.interact_id[hash("/portal3")],
-			self.interact_id[hash("/portal4")],
-			self.interact_id[hash("/portal5")],
-			self.interact_id[hash("/portal6")],
-			self.interact_id[hash("/portal7")],
-			self.interact_id[hash("/portal8")],
-			self.interact_id[hash("/portal9")],
-			self.interact_id[hash("/portal10")],
-			self.interact_id[hash("/portal11")],
-			self.interact_id[hash("/portal12")],
-			self.interact_id[hash("/portal13")],
-			self.interact_id[hash("/portal14")]
+			
 		}
 
 		for i, v in ipairs(npcs) do

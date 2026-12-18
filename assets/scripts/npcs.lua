@@ -233,7 +233,13 @@ local npcTable = {
     [hash("/limbo1Sign15")] = {"Sign", "Uhhh I don't know...\nMaybe money."},
     [hash("/limbo1Ad8")] = {"Advertisement", "Come with us.\nDevote to the cause.\nJoin us in the next world.", {1, "Me"}, "Woah.. A cult?", {1, "Advertisement"}, "Yuh", {1, "Dev"}, "Yeah... uhhhhh that's about it.\nLowk gotta end this somehow and...\nThis sends us to the next level (not done)", "Thanks for playing!\nJust gonna send you to the test level!\ncya next week!", {3, {"test"}}},
     [hash("/limbo1Sign16")] = {"Sign", "I don't know man.\nRead the advertisement."}, 
-    [hash("/limbo1Sign17")] = {"Sign", "I don't know either."}
+    [hash("/limbo1Sign17")] = {"Sign", "I don't know either."},
+
+    --Limbo2: Gonna be some type of cult room area
+    [hash("/limbo2Cutscene")] = {"Me", "I think I saw this place before...", "Have I?", {7, "Explore the place."}},
+    [hash("/limbo2Bench")] = {"Me", "These seem just as uncomfortable as those seats.", "They might be more uncomfortable...", "How do people manage this?"},
+    [hash("/limbo2Circle")] = {"Me", "Scary.", "Is that real blood?", "I don't like this..."},
+    [hash("/limbo2Coffin")] = {"Me", "Are there dead bodies in here?"}
 }
 
 function npcs.offNpc(toggle)
