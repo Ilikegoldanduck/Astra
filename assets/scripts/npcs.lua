@@ -56,7 +56,8 @@ local npcIndex = {
     [hash("/sewer3Mattress")] = 0,
     [hash("/limbo1Sign")] = 0,
     [hash("/limbo1Sign1")] = 0,
-    [hash("/limbo2Bench")] = 0
+    [hash("/limbo2Bench")] = 0,
+    [hash("/apartment1Desk")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa), 10. Special GUI interactions (named)
@@ -250,11 +251,9 @@ local npcTable = {
     --I think over here, I'll probably just have like some type of idk reintroduction to Astral and fixing a few stuff perhaps.
     [hash("/apartment1Cutscene")] = {"Me", {10, hash("Nausea")}, "My head hurts...", {7, "Go sleep."}},
     [hash("/apartment1Bed")] = {"Me", "I need this."},
-    [hash("/apartment1Desk")] = {{"Me", "Not now.\nI don't want to do more work."}, {"Me", "No"}, {"Me", "You know what? Fine.", {10, hash("idek")}}, {"Me", "Done."}},
+    [hash("/apartment1Desk")] = {{"Me", "Not now.\nI don't want to do more work."}, {"Me", "No"}, {"Me", "You know what? Fine.", {10, hash("minesweeper")}}, {"Me", "Done."}},
     [hash("/apartment1Wardrobe")] = {"Me", "Too tired."},
-    [hash("/apartment1Stool")] = {"Me", "Ugh. No."}
-
-
+    [hash("/apartment1Stool")] = {"Me", "Ugh. No."} 
 }
 
 function npcs.offNpc(toggle)
