@@ -239,7 +239,11 @@ local npcTable = {
     [hash("/limbo2Cutscene")] = {"Me", "I think I saw this place before...", "Have I?", {7, "Explore the place."}},
     [hash("/limbo2Bench")] = {"Me", "These seem just as uncomfortable as those seats.", "They might be more uncomfortable...", "How do people manage this?"},
     [hash("/limbo2Circle")] = {"Me", "Scary.", "Is that real blood?", "I don't like this..."},
-    [hash("/limbo2Coffin")] = {"Me", "Are there dead bodies in here?"}
+    [hash("/limbo2Coffin")] = {"Me", "Are there dead bodies in here?"},
+    [hash("/limbo2Man")] = {"", {8}} -- basically just end of prologue start of actual game
+
+    -- Lowkey gonna change it from a city atmosphere to a forest atmosphere
+    
 }
 
 function npcs.offNpc(toggle)
