@@ -163,6 +163,14 @@ function setText(text, order)
 			else
 				gui.animate(gui.get_node("blackout"), "color.w", 0, gui.EASING_LINEAR, 2, 0)
 			end
+		elseif temptemp[1] == 10 then
+			local continue = true
+			if temptemp[2] == hash("Nausea") then
+				gui.animate(gui.get_node("nausea"), "color.w", .2, gui.EASING_INQUART, 1, 0, nil, gui.PLAYBACK_ONCE_PINGPONG)
+			end
+			if continue then
+				indexText()
+			end
 		end
 	end
 end

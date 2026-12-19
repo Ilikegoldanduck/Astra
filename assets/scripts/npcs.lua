@@ -246,7 +246,8 @@ local npcTable = {
     --Alley3: Basically that whole limbo/sewer sequence was just a dream where the freaking player character passes out. They wake up inside the alley where Stella's just standing over them
     [hash("/alley3Cutscene")] = {"Stella", "Hey, sleepyhead.\nAre you okay?", {1, "Me"}, "Wha- Where am I?", {1, "Stella"}, "You just fell asleep.\nDid anything happen?", "Was it the potion?\nWhatever it is, you better get home.", {1, "Me"}, "Right...", {3, "apartment1"}},
 
-    [hash("/apartment1Cutscene")] = {"Me", {10, "Nausea"}, "My head hurts..."} 
+    [hash("/apartment1Cutscene")] = {"Me", {10, hash("Nausea")}, "My head hurts...", {7, "Go sleep."}}
+    
 }
 
 function npcs.offNpc(toggle)
