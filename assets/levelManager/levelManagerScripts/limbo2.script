@@ -3,45 +3,30 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
-	
+	hash("/limbo2Cutscene"),
+    hash("/limbo2Bench"),
+    hash("/limbo2Circle"),
+    hash("/limbo2Coffin"),
+    hash("/limbo2Man")
 }
 
 local sceneChange = false
 
-function init(self) 
+function init(self)
 	sceneChange = false
-end
+end 
 
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-			
+
 		}
 
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
 	elseif message_id == hash("interact") then
-		for i, v in ipairs({2, 3, 6, 8, 9, 12, 13}) do
-			if sender.path == interactables[v] then
-				go.set_position(vmath.vector3(0, 0, 0), "/player")
-			end
-		end
-		if sender.path == interactables[1] then
-			go.set_position(vmath.vector3(720, 0, 0), "/player")
-		elseif sender.path == interactables[4] then 
-			go.set_position(vmath.vector3(1280, 0, 0), "/player")
-		elseif sender.path == interactables[5] then
-			go.set_position(vmath.vector3(0, -370, 0), "/player")
-		elseif sender.path == interactables[7] then
-			go.set_position(vmath.vector3(620, -370, 0), "/player")
-		elseif sender.path == interactables[10] then
-			go.set_position(vmath.vector3(1240, -370, 0), "/player")
-		elseif sender.path == interactables[11] then
-			go.set_position(vmath.vector3(0, -720, 0), "/player")
-		elseif sender.path == interactables[14] then
-			go.set_position(vmath.vector3(620, -720, 0), "/player")
 		end
 	elseif message_id == hash("npcInteraction") then
 	end

@@ -55,7 +55,8 @@ local npcIndex = {
     [hash("/sewer2Mattress")] = 0,
     [hash("/sewer3Mattress")] = 0,
     [hash("/limbo1Sign")] = 0,
-    [hash("/limbo1Sign1")] = 0
+    [hash("/limbo1Sign1")] = 0,
+    [hash("/limbo2Bench")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
@@ -231,18 +232,20 @@ local npcTable = {
     [hash("/limbo1Ad7")] = {"Advertisement", "Royal Treasury.\nDevote yourself to royalty.\nCoins that outnumber stars.", {1, "Me"}, "Royalty? That sounds 300 some years ago.."},
     [hash("/limbo1Sign14")] = {"Sign", "Dreams *sparkles*"},
     [hash("/limbo1Sign15")] = {"Sign", "Uhhh I don't know...\nMaybe money."},
-    [hash("/limbo1Ad8")] = {"Advertisement", "Come with us.\nDevote to the cause.\nJoin us in the next world.", {1, "Me"}, "Woah.. A cult?", {1, "Advertisement"}, "Yuh", {1, "Dev"}, "Yeah... uhhhhh that's about it.\nLowk gotta end this somehow and...\nThis sends us to the next level (not done)", "Thanks for playing!\nJust gonna send you to the test level!\ncya next week!", {3, {"test"}}},
+    [hash("/limbo1Ad8")] = {"Advertisement", "Come with us.\nDevote to the cause.\nJoin us in the next world.", {1, "Me"}, "Woah.. A cult?", {3, {"limbo2"}}},
     [hash("/limbo1Sign16")] = {"Sign", "I don't know man.\nRead the advertisement."}, 
     [hash("/limbo1Sign17")] = {"Sign", "I don't know either."},
 
     --Limbo2: Gonna be some type of cult room area
-    [hash("/limbo2Cutscene")] = {"Me", "I think I saw this place before...", "Have I?", {7, "Explore the place."}},
-    [hash("/limbo2Bench")] = {"Me", "These seem just as uncomfortable as those seats.", "They might be more uncomfortable...", "How do people manage this?"},
+    [hash("/limbo2Cutscene")] = {"Me", "Where am I? What happened?", "Wait... I think I saw this place before...", "Have I?", {7, "Explore the place."}},
+    [hash("/limbo2Bench")] = {{"Me", "These seem just as uncomfortable as those seats.", "They might be more uncomfortable...", "How do people manage this?"}, {"Me", "Goes on forever...", "Does it ever end?"}},
     [hash("/limbo2Circle")] = {"Me", "Scary.", "Is that real blood?", "I don't like this..."},
     [hash("/limbo2Coffin")] = {"Me", "Are there dead bodies in here?"},
-    [hash("/limbo2Man")] = {"", {8}} -- basically just end of prologue start of actual game
+    [hash("/limbo2Man")] = {"Me", "Who are you?", "???", {3, "alley3"}},
 
-    -- Lowkey gonna change it from a city atmosphere to a forest atmosphere
+    --Alley3: Basically that whole limbo/sewer sequence was just a dream where the freaking player character passes out. They wake up inside the alley where Stella's just standing over them
+    [hash("/alley3Cutscene")] = {"Stella", "Hey, sleepyhead.\nAre you okay?", {1, "Me"}, "Wha- Where am I?", {1, "Stella"}, "You just fell asleep.\nDid anything happen?", "Was it the potion?\nWhatever it is, you better get home.", {1, "Me"}, "Right...", {3, "apartment1"}},
+
     
 }
 
