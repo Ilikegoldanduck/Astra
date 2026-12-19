@@ -59,7 +59,7 @@ local npcIndex = {
     [hash("/limbo2Bench")] = 0
 }
 
---Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa)
+--Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa), 10. Special GUI interactions (named)
 local npcTable = {
 
     --Dream Sequence
@@ -246,7 +246,7 @@ local npcTable = {
     --Alley3: Basically that whole limbo/sewer sequence was just a dream where the freaking player character passes out. They wake up inside the alley where Stella's just standing over them
     [hash("/alley3Cutscene")] = {"Stella", "Hey, sleepyhead.\nAre you okay?", {1, "Me"}, "Wha- Where am I?", {1, "Stella"}, "You just fell asleep.\nDid anything happen?", "Was it the potion?\nWhatever it is, you better get home.", {1, "Me"}, "Right...", {3, "apartment1"}},
 
-    
+    [hash("/apartment1Cutscene")] = {"Me", {10, "Nausea"}, "My head hurts..."} 
 }
 
 function npcs.offNpc(toggle)
