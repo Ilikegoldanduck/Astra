@@ -7,22 +7,22 @@ local handler = require("assets.scripts.handler")
 local flagged = false
 
 function init(self)
-	go.set_position(vmath.vector3(34 * (self.x - 5), 34 * (self.y - 5), .3))
-	pprint(go.get_id())
+	go.set_position(vmath.vector3(40 * (self.x - 5), 40 * (self.y - 5), .3))
 end
 
 function on_message(self, message_id, message, sender)
+	pprint(message_id)
 	if message_id == hash("set_interact_id") then
-		self.interact_id = message.interact_id
-	elseif message_id == hash("interaction") and handler.minessweeperGetStatus() then
+		self.interact_id = message[1]
+	elseif message_id == hash("interact") and handler.minessweeperGetStatus() then
 		local url = msg.url(nil, self.interact_id, "handler")
-		msg.post("#collisionobject")
+		msg.post("#collisionobject", "disable") 
 		msg.post(url, "sweeper", {self.x, self.y})
-	elseif message_id == hash("reveal") then
+	elseif message_id == hash("reveal") then 
 		if message[4] then
 			sprite.play_flipbook("#sprite", "mine")
-		else
+		else 
 			sprite.play_flipbook("#sprite", tostring(message[3]))
 		end 
 	end
-end
+end 

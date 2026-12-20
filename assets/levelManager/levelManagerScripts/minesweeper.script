@@ -12,6 +12,7 @@ local npcs = {
 local sceneChange = false
 
 local board = {}
+local boardObj = {}
 local boardTrue = {}
 
 local clickedTiles = 0
@@ -23,28 +24,27 @@ function createSweeper(self)
 	msg.post(self.interact_id[npcs[4]], "disable")
 	for i = 1, 10 do
 		board[i] = {}
+		boardObj[i] = {}
 		boardTrue[i] = {}
 		for v = 1, 10 do
 			board[i][v] = 0
 			boardTrue[i][v] = 0 
 			local temp = factory.create("#minesweeperfactory", vmath.vector3(), nil, {x = i, y = v}, 1)
-			go.set_parent(temp, self.interact_id[hash("/interactables")])
-			pprint(temp)
-			table.insert(board, temp) 
-			msg.post(board[i][v], "set_interact_id", {board[i][v]}) 
+			boardObj[i][v] = temp
+			msg.post(temp, "set_interact_id", {self.interact_id})
 		end 
-	end 
+	end
 	local mines = 0
 	while mines < 10 do   
-		local x = math.random(1, 10) 
+		local x = math.random(1, 10)
 		local y = math.random(1, 10)
 		if board[x][y] == 0 then
 			board[x][y] = 1
 			mines = mines + 1
 		end
-	end
+	end 
 	handler.minessweeperChangeStatus(true)
-end
+end 
 
 function checkTile(x, y)
 	if boardTrue[x][y] then
@@ -93,8 +93,8 @@ function on_message(self, message_id, message, sender)
 			
 		}
 
-		for i, v in ipairs(npcs) do
-			msg.post(self.interact_id[v], "init", {v})
+		for i, v in ipairs(npcs) do 
+			msg.post(self.interact_id[v], "init", {v}) 
 		end
 		createSweeper(self)
 	elseif message_id == hash("minesweeper") then

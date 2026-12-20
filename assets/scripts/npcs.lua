@@ -53,11 +53,12 @@ local npcIndex = {
     [hash("/alleyGenerator")] = 0,
     [hash("/sewer1Mattress")] = 0,
     [hash("/sewer2Mattress")] = 0,
-    [hash("/sewer3Mattress")] = 0,
+    [hash("/sewer3Mattress")] = 0, 
     [hash("/limbo1Sign")] = 0,
     [hash("/limbo1Sign1")] = 0,
     [hash("/limbo2Bench")] = 0,
-    [hash("/apartment1Desk")] = 0
+    [hash("/apartment1Desk")] = 0,
+    [hash("/minesweeperCutscene")] = 0
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa), 10. Special GUI interactions (named)
@@ -255,7 +256,7 @@ local npcTable = {
     [hash("/apartment1Wardrobe")] = {"Me", "Too tired."},
 
     --Minesweeper: I'm like so tired I don't want to do more story-related actions please get me out of here :sob:
-    --I want to do something newww but I've already commited T^T
+    --I want to do something newww but I've already commited T^T 
     [hash("/minesweeperCutscene")] = {{"Me", "Wh- Okay what.", {1, "Flaggyflagger"}, "Hi! Welcome welcome.", "This is a... minesweeper game!", "We do minesweeper things here.", "Have fun!!"}, {"Flaggyflagger", "Welcome back!"}},
 	[hash("/minesweeperGiveup")] = {"Flaggyflagger", "Give up?", {5, {{"Yeah", {3, {"apartment1"}}}, {"Maybe later."}}}}, 
 	[hash("/minesweeperCongrats")] = {"Flaggyflagger", "Congrats on the win!", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}},
