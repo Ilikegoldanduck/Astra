@@ -251,9 +251,13 @@ local npcTable = {
     --I think over here, I'll probably just have like some type of idk reintroduction to Astral and fixing a few stuff perhaps.
     [hash("/apartment1Cutscene")] = {"Me", {10, hash("Nausea")}, "My head hurts...", {7, "Go sleep."}},
     [hash("/apartment1Bed")] = {"Me", "I need this."},
-    [hash("/apartment1Desk")] = {{"Me", "Not now.\nI don't want to do more work."}, {"Me", "No"}, {"Me", "You know what? Fine.", {10, hash("minesweeper")}}, {"Me", "Done."}},
+    [hash("/apartment1Desk")] = {{"Me", "Not now.\nI don't want to do more work."}, {"Me", "No"}, {"Me", "You know what? Fine.", {3, {"minesweeper"}}}, {"Me", "Done."}},
     [hash("/apartment1Wardrobe")] = {"Me", "Too tired."},
-    [hash("/apartment1Stool")] = {"Me", "Ugh. No."} 
+    [hash("/apartment1Stool")] = {"Me", "Ugh. No."},
+
+    --Minesweeper: I'm like so tired I don't want to do more story-related actions please get me out of here :sob:
+    --I want to do something newww but I've already commited T^T
+    [hash("/minesweeperCutscene")] = {"Me", "Wh- Okay what."}
 }
 
 function npcs.offNpc(toggle)
