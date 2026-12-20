@@ -1,6 +1,6 @@
 components {
   id: "minesweeperTIles"
-  component: "/assets/scripts/interactScripts/minesweeperTIles.script"
+  component: "/assets/scripts/interactScripts/minesweeperTiles.script"
 }
 embedded_components {
   id: "sprite"

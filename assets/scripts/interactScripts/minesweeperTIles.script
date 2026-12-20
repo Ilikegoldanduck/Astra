@@ -11,18 +11,17 @@ function init(self)
 end
 
 function on_message(self, message_id, message, sender)
-	pprint(message_id)
 	if message_id == hash("set_interact_id") then
-		self.interact_id = message[1]
+		self.interact_id = message[1][hash("/interactables")]
 	elseif message_id == hash("interact") and handler.minessweeperGetStatus() then
 		local url = msg.url(nil, self.interact_id, "handler")
 		msg.post("#collisionobject", "disable") 
 		msg.post(url, "sweeper", {self.x, self.y})
-	elseif message_id == hash("reveal") then 
+	elseif message_id == hash("reveal") then
 		if message[4] then
 			sprite.play_flipbook("#sprite", "mine")
 		else 
 			sprite.play_flipbook("#sprite", tostring(message[3]))
-		end 
+		end
 	end
-end 
+end

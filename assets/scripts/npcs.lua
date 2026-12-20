@@ -58,7 +58,7 @@ local npcIndex = {
     [hash("/limbo1Sign1")] = 0,
     [hash("/limbo2Bench")] = 0,
     [hash("/apartment1Desk")] = 0,
-    [hash("/minesweeperCutscene")] = 0
+    [hash("/minesweeperCutscene")] = 1
 }
 
 --Effects ig: 1. change name, 2. Shakey Shakey, 3. Change Scenes, 4. Play sound, 5. Choice thingy, 6. Moving textbox up and down because silly, 7. Change task, 8. Special Interaction, 9. Blackout/Blackin (true = blackout and vice versa), 10. Special GUI interactions (named)

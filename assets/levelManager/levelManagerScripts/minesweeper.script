@@ -20,6 +20,11 @@ local clickedTiles = 0
 local handler = require("assets.scripts.handler")
 
 function createSweeper(self)
+	for i, k in ipairs(boardObj) do
+		for u, j in ipairs(k) do
+			go.delete(j)
+		end
+	end
 	msg.post(self.interact_id[npcs[3]], "disable")
 	msg.post(self.interact_id[npcs[4]], "disable")
 	for i = 1, 10 do
@@ -28,7 +33,7 @@ function createSweeper(self)
 		boardTrue[i] = {}
 		for v = 1, 10 do
 			board[i][v] = 0
-			boardTrue[i][v] = 0 
+			boardTrue[i][v] = false
 			local temp = factory.create("#minesweeperfactory", vmath.vector3(), nil, {x = i, y = v}, 1)
 			boardObj[i][v] = temp
 			msg.post(temp, "set_interact_id", {self.interact_id})
@@ -46,39 +51,39 @@ function createSweeper(self)
 	handler.minessweeperChangeStatus(true)
 end 
 
-function checkTile(x, y)
+function checkTile(self, x, y)
 	if boardTrue[x][y] then
 		return
 	else
 		clickedTiles = clickedTiles + 1
 		boardTrue[x][y] = true
-		if board[x][y] ~= 1 then
-			msg.post(board[x][y], "reveal", {x, y, 0, true})
+		if board[x][y] == 1 then
+			msg.post(boardObj[x][y], "reveal", {x, y, 0, true})
 			msg.post(self.interact_id[npcs[4]], "enable")
 		else
 			local currMines = 0
 			for i = -1, 1 do
 				for v = -1, 1 do
-					if (x + i > 0 and y + v > 0) then
+					if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) then
 						currMines = currMines + board[x + i][y + v]
-					end
-				end
-			end
-			msg.post(board[x][y], "reveal", {x, y, currMines, false})
+					end 
+				end 
+			end 
+			msg.post(boardObj[x][y], "reveal", {x, y, currMines, false})
 			if currMines == 0 then
 				for i = -1, 1 do
-					for v = -1, 1 do
-						if (x + i > 0 and y + v > 0) then
-							checkTile(x + i, y + v)
+					for v = -1, 1 do 
+						if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) then
+							checkTile(self, x + i, y + v) 
 						end
 					end
 				end
 			end
-		end
+		end 
 		if clickedTiles == 40 then
 			handler.minessweeperChangeStatus(false)
 			msg.post(self.interact_id[npcs[3]], "enable")
-		end
+		end 
 	end
 end
 
@@ -97,7 +102,9 @@ function on_message(self, message_id, message, sender)
 			msg.post(self.interact_id[v], "init", {v}) 
 		end
 		createSweeper(self)
-	elseif message_id == hash("minesweeper") then
-		checkTile(message[1], message[2])
+	elseif message_id == hash("sweeper") then
+		checkTile(self, message[1], message[2])
+	else 
+		pprint(message_id)
 	end
 end
