@@ -5,17 +5,26 @@ local interactables
 local npcs = {
 	hash("/minesweeperCutscene"),
 	hash("/minesweeperGiveup"),
-	hash("/minesweeperCongrats")
+	hash("/minesweeperCongrats"),
+	hash("/minesweeperNOTCongrats")
 }
 
 local sceneChange = false
 
 local board = {}
+local boardTrue = {}
+
+local clickedTiles = 0
+
+local handler = require("assets.scripts.handler")
 
 function createSweeper()
 	for i = 1, 10 do
 		for v = 1, 10 do
 			board[i][v] = 0
+			boardTrue[i][v] = 0
+			table.insert(board, factory.create(self.interact_id[hash("/minesweeperFactory")], vmath.vector3(), nil, {x = i, y = v}, 1))
+			msg.post(board[i][v], "set_interact_id", {board[i][v]})
 		end
 	end
 	local mines = 0
@@ -27,7 +36,39 @@ function createSweeper()
 			mines = mines + 1
 		end
 	end
-	table.insert(board, factory.create(self.interact_id[hash("/minesweeperFactory")]))
+	handler.minessweeperChangeStatus(true)
+ends
+
+function checkTile(x, y)
+	if boardTrue[x][y] then
+		return
+	else
+		clickedTiles = clickedTiles + 1
+		boardTrue[x][y] = true
+		if board[x][y] ~= 1 then
+			msg.post(board[x][y], "reveal", {x, y, 0, true})
+			handler.minessweeperChangeStatus(false)
+		else
+			local currMines = 0
+			for i = -1, 1 do
+				for v = -1, 1 do
+					if (x + i > 0 and y + v > 0) then
+						currMines = currMines + board[x + i][y + v]
+					end
+				end
+			end
+			msg.post(board[x][y], "reveal", {x, y, currMines, false})
+			if currMines == 0 then
+				for i = -1, 1 do
+					for v = -1, 1 do
+						if (x + i > 0 and y + v > 0) then
+							checkTile(x + i, y + v)
+						end
+					end
+				end
+			end
+		end
+	end 
 end
 
 function init(self)
@@ -44,5 +85,8 @@ function on_message(self, message_id, message, sender)
 		for i, v in ipairs(npcs) do
 			msg.post(self.interact_id[v], "init", {v})
 		end
+		createSweeper()
+	elseif message_id == hash("minesweeper") then
+		checkTile(message[1], message[2])
 	end
-end 
+end
