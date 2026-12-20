@@ -15,9 +15,10 @@ function on_message(self, message_id, message, sender)
 		self.interact_id = message[1][hash("/interactables")]
 	elseif message_id == hash("interact") and handler.minessweeperGetStatus() then
 		local url = msg.url(nil, self.interact_id, "handler")
-		msg.post("#collisionobject", "disable") 
+		msg.post("#collisionobject", "disable")
 		msg.post(url, "sweeper", {self.x, self.y})
 	elseif message_id == hash("reveal") then
+		msg.post("#collisionobject", "disable") 
 		if message[4] then
 			sprite.play_flipbook("#sprite", "mine")
 		else 
