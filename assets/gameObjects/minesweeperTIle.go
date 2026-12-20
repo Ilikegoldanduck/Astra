@@ -5,11 +5,11 @@ components {
 embedded_components {
   id: "sprite"
   type: "sprite"
-  data: "default_animation: \"box\"\n"
+  data: "default_animation: \"empty\"\n"
   "material: \"/builtins/materials/sprite.material\"\n"
   "textures {\n"
   "  sampler: \"texture_sampler\"\n"
-  "  texture: \"/assets/imgbin/main.atlas\"\n"
+  "  texture: \"/assets/imgbin/interactAssets/mines.tilesource\"\n"
   "}\n"
   ""
 }

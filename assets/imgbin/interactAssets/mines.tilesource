@@ -1,0 +1,57 @@
+image: "/assets/imgbin/interactAssets/mines.png"
+tile_width: 32
+tile_height: 32
+collision_groups: "default"
+animations {
+  id: "0"
+  frames: 2
+}
+animations {
+  id: "1"
+  frames: 3
+}
+animations {
+  id: "2"
+  frames: 4
+}
+animations {
+  id: "3"
+  frames: 5
+}
+animations {
+  id: "4"
+  frames: 6
+}
+animations {
+  id: "5"
+  frames: 7
+}
+animations {
+  id: "6"
+  frames: 8
+}
+animations {
+  id: "7"
+  frames: 9
+}
+animations {
+  id: "8"
+  frames: 10
+}
+animations {
+  id: "9"
+  frames: 11
+}
+animations {
+  id: "empty"
+  frames: 1
+}
+animations {
+  id: "flag"
+  frames: 12
+}
+animations {
+  id: "mine"
+  frames: 13
+}
+extrude_borders: 2

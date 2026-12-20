@@ -4,6 +4,7 @@ go.property("x", 0)
 go.property("y", 0)
 
 local handler = require("assets.scripts.handler")
+local flagged = false
 
 function init(self)
 	self.position = go.get_position()
@@ -18,9 +19,9 @@ function on_message(self, message_id, message, sender)
 		msg.post(url, "sweeper", {self.x, self.y})
 	elseif message_id == hash("reveal") then
 		if message[4] then
-			sprite.play_flipbook()
+			sprite.play_flipbook("#sprite", "mine")
 		else
-			sprite.play_flipbook()
+			sprite.play_flipbook("#sprite", tostring(message[3]))
 		end 
 	end
 end
