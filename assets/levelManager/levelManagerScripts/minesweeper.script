@@ -66,25 +66,26 @@ function checkTile(self, x, y, mode)
 				for v = -1, 1 do
 					if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) then
 						currMines = currMines + board[x + i][y + v]
-					end 
+					end
 				end
 			end
 			msg.post(boardObj[x][y], "reveal", {x, y, currMines, false})
-			if (mode == 1 or (currMines == 0 and mode == 2)) then
-				if currMines == 0 then
-					for i = -1, 1 do
-						for v = -1, 1 do
-							if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) and board[x + i][y + i] ~= 1 then
-								checkTile(self, x + i, y + v, 1) 
-							end
+			if (currMines > 0 and mode == 2) then
+				return
+			end
+			if currMines == 0 then
+				for i = -1, 1 do
+					for v = -1, 1 do
+						if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) then
+							checkTile(self, x + i, y + v, 1)
 						end
 					end
-				else
-					for i = -1, 1 do
-						for v = -1, 1 do
-							if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) and board[x + i][y + i] ~= 1 then
-								checkTile(self, x + i, y + v, 2)
-							end
+				end
+			else
+				for i = -1, 1 do
+					for v = -1, 1 do
+						if (x + i > 0 and x + i < 11 and y + v > 0 and y + v < 11) and board[x + i][y + i] == 0 then
+							checkTile(self, x + i, y + v, 2)
 						end
 					end
 				end
@@ -93,7 +94,7 @@ function checkTile(self, x, y, mode)
 		if clickedTiles == 40 then
 			handler.minessweeperChangeStatus(false)
 			msg.post(self.interact_id[npcs[3]], "enable")
-		end 
+		end
 	end
 end
 
