@@ -257,7 +257,9 @@ local npcTable = {
 
     --Minesweeper: I'm like so tired I don't want to do more story-related actions please get me out of here :sob:
     --I want to do something newww but I've already commited T^T
-    [hash("/minesweeperCutscene")] = {"Me", "Wh- Okay what."}
+    [hash("/minesweeperCutscene")] = {{"Me", "Wh- Okay what.", {1, "Flaggyflagger"}, "Hi! Welcome welcome.", "This is a... minesweeper game!", "We do minesweeper things here.", "Have fun!!"}, {"Flaggyflagger", "Welcome back!"}},
+	[hash("/minesweeperGiveup")] = {"Flaggyflagger", "Give up?", {5, {{"Yeah", {3, {"apartment1"}}}, {"Maybe later."}}}},
+	[hash("/minesweeperCongrats")] = {"Flaggyflagger", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}
 }
 
 function npcs.offNpc(toggle)

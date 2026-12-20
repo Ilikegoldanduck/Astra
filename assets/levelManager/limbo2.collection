@@ -178,7 +178,7 @@ embedded_instances {
   children: "limbo2Man"
   data: "components {\n"
   "  id: \"handler\"\n"
-  "  component: \"/assets/levelManager/levelManagerScripts/limbo1.script\"\n"
+  "  component: \"/assets/levelManager/levelManagerScripts/limbo2.script\"\n"
   "}\n"
   ""
   position {

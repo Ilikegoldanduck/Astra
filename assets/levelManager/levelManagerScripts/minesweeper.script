@@ -3,6 +3,9 @@ go.property("interact_id", hash(""))
 local interactables
 
 local npcs = {
+	hash("/minesweeperCutscene"),
+	hash("/minesweeperGiveup"),
+	hash("/minesweeperCongrats")
 }
 
 local sceneChange = false
@@ -15,6 +18,16 @@ function createSweeper()
 			board[i][v] = 0
 		end
 	end
+	local mines = 0
+	while mines < 10 do
+		local x = math.random(1, 10)
+		local y = math.random(1, 10)
+		if board[x][y] == 0 then
+			board[x][y] = 1
+			mines = mines + 1
+		end
+	end
+	table.insert(board, factory.create(self.interact_id[hash("/minesweeperFactory")]))
 end
 
 function init(self)
@@ -25,7 +38,7 @@ function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
 		interactables = {
-
+			
 		}
 
 		for i, v in ipairs(npcs) do

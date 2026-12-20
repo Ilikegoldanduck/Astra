@@ -1,0 +1,23 @@
+go.property("npc_id", "/temp")
+
+go.property("interact_id", hash(""))
+go.property("position", vmath.vector3())
+
+local handler = require("assets.scripts.handler")
+
+function init(self)
+	self.position = go.get_position()
+end
+
+function on_message(self, message_id, message, sender)
+	if message_id == hash("set_interact_id") then
+		self.interact_id = message.interact_id
+	elseif message_id == hash("init") then
+		self.npc_id = message[1]
+	elseif message_id == hash("interaction") then
+		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post(url, "npcInteraction", {self.npc_id, message[1], message[2]})
+	elseif message_id == hash("interact") and message[1] then
+		msg.post("main:/gui#main", "talk", {self.npc_id, go.get_id()})
+	end
+end
