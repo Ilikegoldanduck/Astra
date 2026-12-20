@@ -253,12 +253,11 @@ local npcTable = {
     [hash("/apartment1Bed")] = {"Me", "I need this."},
     [hash("/apartment1Desk")] = {{"Me", "Not now.\nI don't want to do more work."}, {"Me", "No"}, {"Me", "You know what? Fine.", {3, {"minesweeper"}}}, {"Me", "Done."}},
     [hash("/apartment1Wardrobe")] = {"Me", "Too tired."},
-    [hash("/apartment1Stool")] = {"Me", "Ugh. No."},
 
     --Minesweeper: I'm like so tired I don't want to do more story-related actions please get me out of here :sob:
     --I want to do something newww but I've already commited T^T
     [hash("/minesweeperCutscene")] = {{"Me", "Wh- Okay what.", {1, "Flaggyflagger"}, "Hi! Welcome welcome.", "This is a... minesweeper game!", "We do minesweeper things here.", "Have fun!!"}, {"Flaggyflagger", "Welcome back!"}},
-	[hash("/minesweeperGiveup")] = {"Flaggyflagger", "Give up?", {5, {{"Yeah", {3, {"apartment1"}}}, {"Maybe later."}}}},
+	[hash("/minesweeperGiveup")] = {"Flaggyflagger", "Give up?", {5, {{"Yeah", {3, {"apartment1"}}}, {"Maybe later."}}}}, 
 	[hash("/minesweeperCongrats")] = {"Flaggyflagger", "Congrats on the win!", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}},
 	[hash("/minesweeperNOTCongrats")] = {"Flaggyflagger", "NO congrats on the loss.", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}},
     [hash("/minesweeperMine")] = {"Flaggyflagger", {5, {{"Flag", {8}}, {"Reveal"}}}, {8}} 

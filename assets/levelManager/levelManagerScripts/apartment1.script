@@ -6,11 +6,10 @@ local npcs = {
 	hash("/apartment1Cutscene"),
 	hash("/apartment1Bed"),
     hash("/apartment1Desk"),
-    hash("/apartment1Wardrobe"),
-    hash("/apartment1Stool")
+    hash("/apartment1Wardrobe")
 }
 
-local sceneChange = false
+local sceneChange = false 
 
 function init(self)
 	sceneChange = false

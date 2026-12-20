@@ -398,6 +398,26 @@ nodes {
   alpha: 0.0
   size_mode: SIZE_MODE_AUTO
 }
+nodes {
+  position {
+    x: 481.0
+    y: 319.0
+  }
+  size {
+    x: 1000.0
+    y: 700.0
+  }
+  color {
+    x: 0.6
+    y: 0.8
+    z: 0.8
+  }
+  type: TYPE_BOX
+  id: "nausea"
+  inherit_alpha: true
+  alpha: 0.0
+  size_mode: SIZE_MODE_AUTO
+}
 layers {
   name: "bottom"
 }

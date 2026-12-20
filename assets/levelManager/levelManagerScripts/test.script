@@ -59,7 +59,7 @@ function on_message(self, message_id, message, sender)
 		
 	elseif message_id == hash("tele") then
 		self.frameCheckTele = true
-		if self.offTele then
+		if self.offTele then 
 			self.offTele = false
 			if temp == interactables[7] then
 				go.set_position(go.get_position(interactables[8]), "/player")

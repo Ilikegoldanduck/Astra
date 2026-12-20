@@ -201,10 +201,10 @@ embedded_instances {
 }
 embedded_instances {
   id: "interactables"
+  children: "apartment1Bed"
   children: "apartment1Cutscene"
   children: "apartment1Desk"
   children: "apartment1Wardrobe"
-  children: "apartment1bed"
   data: "components {\n"
   "  id: \"handler\"\n"
   "  component: \"/assets/levelManager/levelManagerScripts/apartment1.script\"\n"
@@ -216,7 +216,7 @@ embedded_instances {
   }
 }
 embedded_instances {
-  id: "apartment1bed"
+  id: "apartment1Bed"
   data: "components {\n"
   "  id: \"npc\"\n"
   "  component: \"/assets/scripts/interactScripts/npc.script\"\n"
