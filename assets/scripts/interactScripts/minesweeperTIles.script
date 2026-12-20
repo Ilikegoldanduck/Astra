@@ -12,8 +12,9 @@ end
 function on_message(self, message_id, message, sender)
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message.interact_id
-	elseif message_id == hash("interaction") then
+	elseif message_id == hash("interaction") and handler.minessweeperGetStatus() then
 		local url = msg.url(nil, self.interact_id, "handler")
+		msg.post("#collisionobject")
 		msg.post(url, "sweeper", {self.x, self.y})
 	elseif message_id == hash("reveal") then
 		if message[4] then

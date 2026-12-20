@@ -19,6 +19,8 @@ local clickedTiles = 0
 local handler = require("assets.scripts.handler")
 
 function createSweeper()
+	msg.post(self.interact_id[npcs[3]], "disable")
+	msg.post(self.interact_id[npcs[4]], "disable")
 	for i = 1, 10 do
 		for v = 1, 10 do
 			board[i][v] = 0
@@ -37,7 +39,7 @@ function createSweeper()
 		end
 	end
 	handler.minessweeperChangeStatus(true)
-ends
+end
 
 function checkTile(x, y)
 	if boardTrue[x][y] then
@@ -47,7 +49,7 @@ function checkTile(x, y)
 		boardTrue[x][y] = true
 		if board[x][y] ~= 1 then
 			msg.post(board[x][y], "reveal", {x, y, 0, true})
-			handler.minessweeperChangeStatus(false)
+			msg.post(self.interact_id[npcs[4]], "enable")
 		else
 			local currMines = 0
 			for i = -1, 1 do
@@ -67,6 +69,10 @@ function checkTile(x, y)
 					end
 				end
 			end
+		end
+		if clickedTiles == 40 then
+			handler.minessweeperChangeStatus(false)
+			msg.post(self.interact_id[npcs[3]], "enable")
 		end
 	end 
 end
