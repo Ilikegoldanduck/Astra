@@ -72,7 +72,7 @@ function checkTile(x, y)
 		end
 		if clickedTiles == 40 then
 			handler.minessweeperChangeStatus(false)
-			msg.post(self.interact_id[npcs[3]], "enable")
+			msg.post(self.interact_id[npcs[3]], "enable") 
 		end
 	end 
 end

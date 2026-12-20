@@ -35,7 +35,7 @@ function handler.alternate()
     return alternate
 end
 
---Mine sweeper
+--Mine sweeper 
 local minesweeperInGame = false
 
 function handler.minessweeperGetStatus()

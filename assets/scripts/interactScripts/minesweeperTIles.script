@@ -7,7 +7,8 @@ local handler = require("assets.scripts.handler")
 local flagged = false
 
 function init(self)
-	self.position = go.get_position()
+	go.set_position(vmath.vector3(32 * (x - 5), 32 * (y - 5), .3))
+
 end
 
 function on_message(self, message_id, message, sender)

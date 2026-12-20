@@ -242,10 +242,10 @@ local npcTable = {
     [hash("/limbo2Bench")] = {{"Me", "These seem just as uncomfortable as those seats.", "They might be more uncomfortable...", "How do people manage this?"}, {"Me", "Goes on forever...", "Does it ever end?"}},
     [hash("/limbo2Circle")] = {"Me", "Scary.", "Is that real blood?", "I don't like this..."},
     [hash("/limbo2Coffin")] = {"Me", "Are there dead bodies in here?"},
-    [hash("/limbo2Man")] = {"Me", "Who are you?", "???", {3, "alley3"}},
+    [hash("/limbo2Man")] = {"Me", "Who are you?", "???", {3, {"alley3"}}},
 
     --Alley3: Basically that whole limbo/sewer sequence was just a dream where the freaking player character passes out. They wake up inside the alley where Stella's just standing over them
-    [hash("/alley3Cutscene")] = {"Stella", "Hey, sleepyhead.\nAre you okay?", {1, "Me"}, "Wha- Where am I?", {1, "Stella"}, "You just fell asleep.\nDid anything happen?", "Was it the potion?\nWhatever it is, you better get home.", {1, "Me"}, "Right...", {3, "apartment1"}},
+    [hash("/alley3Cutscene")] = {"Stella", "Hey, sleepyhead.\nAre you okay?", {1, "Me"}, "Wha- Where am I?", {1, "Stella"}, "You just fell asleep.\nDid anything happen?", "Was it the potion?\nWhatever it is, you better get home.", {1, "Me"}, "Right...", {3, {"apartment1"}}},
 
     --Apartment1: Uhh forced to go here right after Alley3 due to me being lazy :3
     --I think over here, I'll probably just have like some type of idk reintroduction to Astral and fixing a few stuff perhaps.
@@ -260,7 +260,8 @@ local npcTable = {
     [hash("/minesweeperCutscene")] = {{"Me", "Wh- Okay what.", {1, "Flaggyflagger"}, "Hi! Welcome welcome.", "This is a... minesweeper game!", "We do minesweeper things here.", "Have fun!!"}, {"Flaggyflagger", "Welcome back!"}},
 	[hash("/minesweeperGiveup")] = {"Flaggyflagger", "Give up?", {5, {{"Yeah", {3, {"apartment1"}}}, {"Maybe later."}}}},
 	[hash("/minesweeperCongrats")] = {"Flaggyflagger", "Congrats on the win!", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}},
-	[hash("/minesweeperNOTCongrats")] = {"Flaggyflagger", "NO congrats on the loss.", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}}
+	[hash("/minesweeperNOTCongrats")] = {"Flaggyflagger", "NO congrats on the loss.", "Restart?", {5, {{"Yeah", {8}}, {"Maybe later."}}}},
+    [hash("/minesweeperMine")] = {"Flaggyflagger", {5, {{"Flag", {8}}, {"Reveal"}}}, {8}} 
 }
 
 function npcs.offNpc(toggle)
