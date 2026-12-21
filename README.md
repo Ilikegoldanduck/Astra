@@ -2,7 +2,7 @@
 
 Puzzle game where you have a second state, Astral. Going through the puzzle, objects and walls may change according to your state, letting you pass through or interact with them.
 
-There's only 16 levels with 2 puzzle levels, 10 environmental levels and 4 hybrid levels (both environmental and puzzle) at the moment. 
+There's only 20 levels with 3 puzzle levels, 13 environmental levels and 4 hybrid levels (both environmental and puzzle) at the moment. 
 Bugs may occur.
 
 Controls:
@@ -32,22 +32,49 @@ Intended path (As of right now):
  - Cafeteria Scene
    - cafeteria
  - Alley Scene
-   - alley1 and alley2 
+   - alley1 & alley2 
  - Sewer Scene
    - sewer1, sewer2, and sewer3
- - Limbo (End as of right now)
-   - limbo1
- - Test (Basically just the ending/end of playtest)
-   - test
+ - Limbo
+   - limbo1 & limbo2
+ - Intermediate Area 
+   - alley3 & apartment1
+ - Minigame area (optional area)
+   - minesweeper
+
+## Week 9:
+Ughhhhhh I don't want to do this anymore T^T
+
+Added:
+   - 4 Levels:
+      - Limbo2:
+         - Story-based level
+         - Just the cult area after limbo1
+      - Alley3:
+         - Just text-based
+         - No movement
+      - Apartment1:
+         - A little menu area thing
+         - current end of game
+         - brings you to a small minigame area with minesweeper
+      - Minesweeper:
+         - Just minesweeper :p
+         - Uhhh in the center, there's a way to restart the level and stuff idk
+
+Updated:
+   - Visuals for Start4
+
+That's about it this week
+I don't want to do anything else :p
 
 ## Week 8:
 Holyy burnout D: This week was kinda horrible work-wise.
-Whatever, lowk this week I tried doing more puzzles but got lazy. I think I got to do only like half-puzzle levels. 
+Whatever, lowk this week I tried doing more puzzles but got lazy. I think I got to do only like half-puzzle levels.
 Uhh next week I don't know actually. Maybe I'll work more on limbo and expand it. (uhh evil cult/church arc? hopefully?)
 
 Added:
-   - 6 Levels: 
-      - Alley1: 
+   - 6 Levels:
+      - Alley1:
          - Just an intro sequence from Cafeteria.
          - You're put in the alley entrance and about to enter with Stella.
          - ![Alley with Stella saying they want to go alley-diving](image-5.png)
@@ -115,7 +142,7 @@ More environmental updates yippe yay hip hip horray :D
 I swear next week will have puzzle-related gameplay. :plead:
 
 Added:
-   - Levels:
+   - 4 Levels:
       - School1: Classroom scene
          - Scene where you first interact with your classmates
          - Lots of text interactions

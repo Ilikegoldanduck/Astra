@@ -10,7 +10,7 @@ function init(self)
 	go.set_position(vmath.vector3(40 * (self.x - 5), 40 * (self.y - 5), .3))
 end
 
-function on_message(self, message_id, message, sender)
+function on_message(self, message_id, message, sender) 
 	if message_id == hash("set_interact_id") then
 		self.interact_id = message[1][hash("/interactables")]
 	elseif message_id == hash("interact") and handler.minessweeperGetStatus() then

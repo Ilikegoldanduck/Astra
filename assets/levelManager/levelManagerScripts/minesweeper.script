@@ -110,12 +110,11 @@ function on_message(self, message_id, message, sender)
 
 		for i, v in ipairs(npcs) do 
 			msg.post(self.interact_id[v], "init", {v}) 
-		end
+		end 
 		createSweeper(self)
 	elseif message_id == hash("sweeper") then
 		checkTile(self, message[1], message[2])
 	elseif message_id == hash("npcInteraction") then
-		pprint(message)
 		if message[1] == npcs[3] or message[1] == npcs[4] then
 			createSweeper(self)
 		elseif message[1] == npcs[2] then

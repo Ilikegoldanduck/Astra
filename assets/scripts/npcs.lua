@@ -75,7 +75,7 @@ local npcTable = {
     --Start 1-3 Sequence 
     [hash("/start1")] = {"Alarm", {2, 5}, "*Ring! Ring! Ringgg!!!*", {1, "Me"}, {7, "Go to school."}, "Oh shoot, it's already 7:30, I have to go to school."},
     [hash("/bed")] = {{"Me", "I sleep there."}, {"Me", "Not now. I have school."}, {"Me", "A few more seconds won't hurt...", {9, true}, "ZZZzzz", "ZZZzzzzz", {9, false}, "Oh no! Gotta run.\nI took too long of a nap!"}, {"Me", "Never again."}},
-    [hash("/stool")] = {{"Me", "Uncomfortable."}, {"Me", "It hurts to sit on."}, {"Me", "No."}}, 
+    [hash("/stool")] = {{"Me", "Uncomfortable."}, {"Me", "It hurts to sit on."}, {"Me", "No."}},
     [hash("/wardrobe")] = {{"Me", "I only own purple."}, {"Me", "I mean.. I guess I can change.", {2, 10}, {6}, "Woosh there done happy?"}, {"Me", "No more clean clothes."}},
     [hash("/door1")] = {"Me", "My home.", "Should I go inside?", {5, {{"Enter", {3, {"start1", 1}}}, {"Stay"}}}},
     [hash("/doors")] = {{"Me", "Not my home."}, {"Me", "It's a door."}, {"Me", "I think no one's home."}, {"Me", "Why am I checking these doors?"}, {"Me", "I need to go to school, not check these doors."}, {"Me", "Another door"}},
@@ -92,9 +92,9 @@ local npcTable = {
     [hash("/start4trash")] = {{"Me", "Not that desperate right now."}, {"Me", "It's literally just trash"}, {"Me", "No."}},
     [hash("/start4market")] = {{"Merchant", "Hi!!", "Do you want some goods?", "We sells lots!!!", {1, "Me"}, "I'm good."}, {"Me", "Not now.. No time for that."}},
     [hash("/start4flyer")] = {{"Me", "Wow... These flyers are like very interesting!"}, {"Me", "Mhm! Mhm!!\nThat's so true.."}, {"Me", "I have to stop looking at these actually.."}},
-    [hash("/start4rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "aww so cute!"}, 
-    [hash("/start4vendor")] = {{"Mysterious Vendor", "Hi!\nWant goods?", {1, "Me"}, "No thanks!"}, {"Mysterious Vender", "I'm always here if you change your mind...", {1, "Me"}, "Yeah.. No. I'm good.", {1, "Mysterious Vender"}, "Whatever you say."}, {"Me", "Weirdo."}}, 
-    [hash("/start4foodstand")] = {{"Food Stand", "Hi!\nI'm selling breakfast!\nWant anything? Free of course!", {1, "Me"}, "Bagel please!", {1, "Food Stand"}, "One bagel. Coming up!", {1, "Me"}, "Thanks!"}, {"Food Stand", "Have a good breakfast!"}}, 
+    [hash("/start4rats")] = {"Rats", "*squeak squeak*", {1, "Me"}, "aww so cute!"},
+    [hash("/start4vendor")] = {{"Mysterious Vendor", "Hi!\nWant goods?", {1, "Me"}, "No thanks!"}, {"Mysterious Vender", "I'm always here if you change your mind...", {1, "Me"}, "Yeah.. No. I'm good.", {1, "Mysterious Vender"}, "Whatever you say."}, {"Me", "Weirdo."}},
+    [hash("/start4foodstand")] = {{"Food Stand", "Hi!\nI'm selling breakfast!\nWant anything? Free of course!", {1, "Me"}, "Bagel please!", {1, "Food Stand"}, "One bagel. Coming up!", {1, "Me"}, "Thanks!"}, {"Food Stand", "Have a good breakfast!"}},
     [hash("/start4evictionNotice")] = {"Note", "You're short on rent.\nPlease vacate this building immediately.", {1, "Me"}, "Poor guys."},
 
     --Botanica
@@ -107,7 +107,7 @@ local npcTable = {
     [hash("/BotanicaObject5")] = {"Me", "Nothing's here"},
     [hash("/BotanicaObject6")] = {{"Unidentified goop", "I honestly don't even know", {1, "Me"}, "Why is th- Why am I even asking"}, {"Me", "Not even going to look at it."}},
     [hash("/BotanicaObject7")] = {{"Replacement fertilizer", "Roots! Fertilizer for your crops! 50 gold!", {1, "Me"}, "I don't even want to touch this."}, {"Me", "Not for me."}},
-    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}}, 
+    [hash("/Botanica Exit Disable")] = {"Me", "I still need to talk to May!", {8}},
     [hash("/Botanica Exit Enable")] = {"Me", "Leave?", {5, {{"Yes", {3, {"start4", 1}}}, {"No"}}}},
     
     --School time
@@ -115,7 +115,7 @@ local npcTable = {
     [hash("/SeatA")] =  {"Me", "They're probably not here."},
     [hash("/SeatA1")] = {{"Gale", "I don't want to be here.", "The teacher teaches nothing important."}, {"Gale", "I swear if he talks about water magic one more time...", "He knows I use wind magic,\nI talk to him every day."}},
     [hash("/SeatA2")] = {{"Drew", "Heya.", "Please don't talk to your friend in class.\nIt's distracting for me.", "I can't hear the teacher and I can't pay attention", {1, "Me"}, "Deal with it", {1, "Drew"}, "Wh- That's not what you're supposed to say."}, {"Drew", "Please... Just one class...."}},
-    [hash("/SeatA3")] = {"Me", "Should I sit down?", {5, {{"Yeah", {8}}, {"No"}}}}, 
+    [hash("/SeatA3")] = {"Me", "Should I sit down?", {5, {{"Yeah", {8}}, {"No"}}}},
     [hash("/SeatA4")] = {{"Peony", "Oh hi! You sit right behind me right?"}, {"Peony", "You know that one flower shop near here?", "I like watching the flowers grow there."}, {"Peony", "One day, I want to become a botanist like May."}},
     [hash("/SeatB")] =  {{"Gabe", "Why did the teacher put me in the back.", "He knows I have bad eyesight."}, {"Gabe", "I think the teacher hates me."}},
     [hash("/SeatB1")] = {"Sonia", "*ZZZzzz*", {1, "Me"}, "I think she's asleep."},
@@ -161,8 +161,8 @@ local npcTable = {
     [hash("/alleyShadows1")] = {"Stella", "Do you see that?", {1, "Me"}, "No...", {1, "Stella"}, "Okay well obviously", "I meant, do you see the darkness?", {1, "Me"}, "I don't want to go down there...", {1, "Stella"}, "Well too bad!", {3, {"alley2"}}},
     
     --Alley2 
-    [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"}, 
-    [hash("/alleyStella2")] = {"Stella", "These places are nice.", "I love exploring the dark."}, 
+    [hash("/alley2Cutscene")] = {"Stella", "See how fun it is?", "So exciting!", {1, "Me"}, "I... don't like this"},
+    [hash("/alleyStella2")] = {"Stella", "These places are nice.", "I love exploring the dark."},
     [hash("/alleyRathole")] = {"Rats", "*squeak squeak*"},
     [hash("/alleyButtonVar1")] = {{"Stella", "Hmm... Weird.", "I never saw this here before.", "I'll press it!", {8}, {4, "click"}, "Maybe there's another one nearby.", {7, "Find the other button!"}}, {"Stella", "You got this!"}},
     [hash("/alleyButtonVar2")] = {"Me", {4, "click"}, "I don't think that button works."},
