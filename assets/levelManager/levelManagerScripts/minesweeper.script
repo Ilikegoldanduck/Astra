@@ -25,6 +25,7 @@ function createSweeper(self)
 			go.delete(j)
 		end
 	end
+	msg.post(self.interact_id[npcs[2]], "enable")
 	msg.post(self.interact_id[npcs[3]], "disable")
 	msg.post(self.interact_id[npcs[4]], "disable")
 	timer.delay(.1, false, function()
@@ -45,12 +46,15 @@ function createSweeper(self)
 		while mines < 10 do   
 			local x = math.random(1, 10)
 			local y = math.random(1, 10)
-			if board[x][y] == 0 then
+			if x == 5 and y == 5 then
+
+			elseif board[x][y] == 0 then
 				board[x][y] = 1
 				mines = mines + 1
 			end
 		end
 		handler.minessweeperChangeStatus(true)
+		checkTile(self, 5, 5)
 	end)
 end
 
@@ -61,7 +65,9 @@ function checkTile(self, x, y)
 		clickedTiles = clickedTiles + 1
 		boardTrue[x][y] = true
 		if board[x][y] == 1 then
+			handler.minessweeperChangeStatus(false)
 			msg.post(boardObj[x][y], "reveal", {x, y, 0, true})
+			msg.post(self.interact_id[npcs[2]], "disable")
 			msg.post(self.interact_id[npcs[4]], "enable")
 		else
 			local currMines = 0
@@ -83,9 +89,9 @@ function checkTile(self, x, y)
 				end
 			end
 		end
-		pprint(clickedTiles)
 		if clickedTiles >= 90 then
 			handler.minessweeperChangeStatus(false)
+			msg.post(self.interact_id[npcs[2]], "disable")
 			msg.post(self.interact_id[npcs[3]], "enable")
 		end
 	end
@@ -112,6 +118,13 @@ function on_message(self, message_id, message, sender)
 		pprint(message)
 		if message[1] == npcs[3] or message[1] == npcs[4] then
 			createSweeper(self)
+		elseif message[1] == npcs[2] then
+			for i, k in ipairs(boardObj) do
+				for u, j in ipairs(k) do
+					go.delete(j)
+				end
+			end
+			msg.post("main:/gameHandler#gameHandler", "load", {"apartment1"})
 		end
 	end
 end
